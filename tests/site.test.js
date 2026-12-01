@@ -38,7 +38,9 @@ test('both languages have the same structure', () => {
     assert.equal((html[lang].match(/class="wtab[ "]/g) || []).length, 4, `${lang}: 4 showcase tabs`);
     assert.equal((html[lang].match(/class="wslide( cur)?"/g) || []).length, 4, `${lang}: 4 showcase slides`);
     const vids = html[lang].match(/<video [\s\S]*?<\/video>/g) || [];
-    assert.equal(vids.length, 4, `${lang}: one video per slide`);
+    const showcase = vids.filter((v) => v.includes('class="vid"'));
+    assert.equal(showcase.length, 4, `${lang}: one video per slide`);
+    assert.equal(vids.filter((v) => v.includes('class="dvid"')).length, 1, `${lang}: the simulator recording in «En detalle»`);
     for (const v of vids) {
       for (const attr of ['muted', 'playsinline', 'poster=', 'data-poster-end=', 'type="video/mp4"', 'aria-label=']) assert.ok(v.includes(attr), `${lang}: video missing ${attr}`);
     }
@@ -54,6 +56,26 @@ test('language attributes and alternates are set', () => {
   }
   assert.match(html.es, /href="en\/"/, 'ES page links to the English page');
   assert.match(html.en, /href="\.\.\/"/, 'EN page links back to Spanish');
+});
+
+test('the menu holds only the four tools, each linking to its card', () => {
+  const TOOLS = ['tema2web', 'tema2anki', 'tema2simulation', 'exam2radar'];
+  for (const [lang, s] of Object.entries(html)) {
+    const header = s.match(/<header[\s\S]*?<\/header>/)[0];
+    const headerLinks = [...header.matchAll(/class="nl[^"]*" href="#([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(headerLinks, TOOLS, `${lang}: header menu`);
+    const mobile = s.match(/<nav class="mnav"[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual([...mobile.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]), TOOLS, `${lang}: mobile menu`);
+    const cards = [...s.matchAll(/<article id="([^"]+)" class="card lift reveal tool">/g)].map((m) => m[1]);
+    assert.deepEqual(cards, TOOLS, `${lang}: one card per tool, in menu order`);
+    const flow = s.match(/<figure class="flow[\s\S]*?<\/figure>/);
+    assert.ok(flow, `${lang}: tools diagram`);
+    for (const t of TOOLS) assert.ok(flow[0].includes(`href="#${t}"`), `${lang}: diagram links to ${t}`);
+    assert.ok(flow[0].includes('<figcaption class="sr-only">'), `${lang}: diagram has a text description`);
+    const details = [...s.matchAll(/<article id="detalle-([^"]+)" class="detail/g)].map((m) => m[1]);
+    assert.deepEqual(details, TOOLS, `${lang}: one detail row per tool`);
+    for (const t of TOOLS) assert.ok(s.includes(`href="#detalle-${t}"`), `${lang}: card links to its detail`);
+  }
 });
 
 test('no leftovers from the design canvas', () => {

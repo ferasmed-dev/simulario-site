@@ -8,6 +8,25 @@ The website of **Simulario**, a collection of interactive simulators for learnin
 
 ## What's on the page
 
+- **Menu**: the header (and the footer) lists only the four tools: `tema2web`, `tema2anki`, `tema2simulation` and `exam2radar`. Each one jumps to its card. Below 860 px the four sit in a 2 × 2 row under the header.
+- **Herramientas** (right after the hero):
+  - **An animated diagram**: a tema comes out as `tema2web`, `tema2anki` and `tema2simulation`. Below a divider, past exams go into `exam2radar` and come out as a tema × year heatmap whose hottest cell (the only mint) is marked «Lo que más cae».
+    - It is hand-written SVG and CSS with one 10 s timeline (the `fx-*` keyframes in `src/styles.css`). It plays only while on screen.
+    - Without JavaScript, or with *reduce motion*, it shows the finished state.
+    - Below 640 px a vertical version replaces it. Each tool in it links to that tool's card.
+    - The years and heat levels are illustrative.
+  - **One card per tool** below the diagram:
+    - `tema2web`: a tema becomes an interactive study page where hard terms explain themselves on hover, plus a PDF.
+    - `tema2anki`: a tema becomes a complete Anki deck (.apkg).
+    - `tema2simulation`: a tema becomes one simulator covering almost all of it.
+    - `exam2radar`: past exams become a tema × year heatmap, with repeated questions and practice.
+
+    None has a public URL yet, so the cards carry no outside link and the intro says they open soon. Each card ends with «Ver en detalle».
+- **En detalle** (after the cards): one row per tool, with four numbered steps beside a picture.
+  - `tema2web`: a hover-card mock-up.
+  - `tema2anki`: a cloze card, front and back.
+  - `tema2simulation`: the hiperfiltración recording from the hero. It plays while on screen and shows its last frame with *reduce motion*.
+  - `exam2radar`: a heatmap mock-up. The mock-ups are marked «Ejemplo ilustrativo».
 - **Hero showcase**: a browser window that plays smooth 24–30 fps screen recordings of the real apps, one tab each. They play at 1.6× speed; each clip starts mid-motion and the next tab's recording fades in 0.15 s after the previous one ends (no sliding):
   1. **Atlas TC** — the [whole-body CT atlas](https://github.com/ferasmed-dev/whole-body-ct-atlas) in triple view, scrolling from the aortic arch to the heart with its segmentations and labels, ending on the hover tooltip.
   2. **Neuroatlas** — the 3D brain model and the 7 T MRI slice from the neuroanatomy atlas (preview, not public yet, so this tab has no link).
@@ -37,7 +56,7 @@ Plain HTML, CSS and JavaScript: no build step, no frameworks. Fonts (Space Grote
 ## Editing
 
 - **Copy**: edit the text in `index.html` and `en/index.html` directly. Keep the two pages in step (the tests check that both have the same sections and showcase).
-- **Links**: the *Autorregulación renal* card still points to `#`; replace it with the simulator's URL when it is published.
+- **Links**: the *Autorregulación renal* card still points to `#`; replace it with the simulator's URL when it is published. When a tool goes live, add a link at the end of its card in both pages (e.g. a `tlink` after the `tool-flow` line).
 - **Showcase timing**: `RATE` (playback speed, 1.6×), `HOLD` (gap after each video, 150 ms) and `APPEAR` (fade-in, 220 ms) at the top of `src/main.js`; keep the `appear` animation on `.wslide.cur` in `src/styles.css` the same length.
 - **New recordings**: replace a video in `assets/video/` keeping its name (1280 × 800, H.264, muted, `-movflags +faststart`), and update its `-first.webp` / `-last.webp` posters. Any length works: the player waits for the video to end.
 

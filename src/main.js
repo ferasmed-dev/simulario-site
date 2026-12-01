@@ -108,3 +108,34 @@
     play(0, true);
   }
 })();
+
+// Herramientas: the tools diagram and the simulator recording in «En detalle» run only while they are on screen.
+// Without JavaScript, or with reduce motion, the diagram shows its finished state and the video its last frame.
+(function () {
+  'use strict';
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var canWatch = 'IntersectionObserver' in window;
+
+  var flow = document.querySelector('.flow');
+  if (flow && !reduce && canWatch) {
+    flow.classList.add('armed');   // pauses the animation on its first frame until it is seen
+    new IntersectionObserver(function (entries) {
+      flow.classList.toggle('play', entries[0].isIntersecting);
+    }, { threshold: 0.25 }).observe(flow);
+  }
+
+  var dv = document.querySelector('.dvid');
+  if (!dv) return;
+  if (reduce || !canWatch) { dv.poster = dv.dataset.posterEnd; return; }
+  dv.defaultPlaybackRate = 1.6; dv.playbackRate = 1.6;
+  new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      dv.playbackRate = 1.6;
+      var p = dv.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } else {
+      dv.pause();
+    }
+  }, { threshold: 0.35 }).observe(dv);
+})();
