@@ -10,7 +10,7 @@ import * as ai from '../ai.js';
 
 const MAX_MB = 40;
 
-export async function render(el, { subjectId }) {
+export async function render(el, { subjectId, pegar }) {
   setCrumbs([{ label: 'Mi mochila', href: '/' }, { label: 'Subir temas' }]);
   let subjects = await store.subjects();
   let current = subjectId || subjects[0]?.id || '';
@@ -49,7 +49,7 @@ export async function render(el, { subjectId }) {
     h('div.card.pad.stack',
       h('div.row', h('label.field', { style: { flex: 1 } }, 'Asignatura', sel), h('button.btn', { style: { alignSelf: 'end' }, onclick: async () => { const s = await createSubject(); if (s) { subjects = await store.subjects(); current = s.id; fillSel(); } }, html: `${icon('plus')}Nueva` })),
       drop, input, list,
-      h('details', h('summary', { style: { cursor: 'pointer', fontWeight: 600 } }, 'Pegar texto en lugar de subir un archivo'), h('div.stack', { style: { marginTop: '10px' } }, pasteTitle, paste)),
+      h('details', { open: !!pegar }, h('summary', { style: { cursor: 'pointer', fontWeight: 600 } }, 'Pegar texto en lugar de subir un archivo'), h('div.stack', { style: { marginTop: '10px' } }, pasteTitle, paste)),
       h('label.row', { style: { fontSize: '14px' } }, genNow, ai.available() ? `Generar web, examen y simulación al guardar (con ${ai.providerLabel()})` : h('span', 'Generar con IA al guardar: ', h('a', { href: '#/ajustes' }, 'conecta la IA en Ajustes'), '. Sin IA tendrás la vista estructurada del texto.')),
       h('div.row', { style: { justifyContent: 'flex-end' } }, h('a.btn.ghost', { href: current ? `#/s/${current}` : '#/' }, 'Cancelar'), save)));
 

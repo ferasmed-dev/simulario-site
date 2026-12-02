@@ -3,6 +3,8 @@
 import { h, icon, clamp, toast } from '../util.js';
 import { store } from '../store/index.js';
 import { setCrumbs, go, KIND } from '../app.js';
+import * as jobs from '../jobs.js';
+import * as ai from '../ai.js';
 
 const ORDER = ['web', 'exam', 'sim', 'radar'];
 const DEFAULT = { open: { web: true, exam: true, sim: true, radar: false }, size: { web: 1, exam: 1, sim: 1, radar: 1 } };
@@ -15,7 +17,7 @@ const PRESETS = {
 const RAIL = 0.14; // below 14 % of the width a pane folds into a rail
 const TOOLS = { web: () => import('../tools/web.js'), exam: () => import('../tools/exam.js'), sim: () => import('../tools/sim.js'), radar: () => import('../tools/radar.js') };
 
-export async function render(el, { temaId, focus }) {
+export async function render(el, { temaId, focus, resume, gen }) {
   const tema = await store.get('temas', temaId);
   if (!tema) { el.append(h('div.page.empty', h('h2', 'Este tema ya no está en tu mochila'), h('a.btn.primary', { href: '#/' }, 'Volver'))); return; }
   const subject = await store.get('subjects', tema.subjectId);
@@ -66,7 +68,7 @@ export async function render(el, { temaId, focus }) {
     mounted[k] = { pending: true };
     try {
       const mod = await TOOLS[k]();
-      mounted[k] = (await mod.mount(panes[k].body, { tema, subject, actions: panes[k].actions, go })) || {};
+      mounted[k] = (await mod.mount(panes[k].body, { tema, subject, actions: panes[k].actions, go, resume: k === 'exam' && !!resume })) || {};
     } catch (e) {
       console.error(e);
       panes[k].body.append(h('div.gen', h('h3', 'No se pudo abrir'), h('p', e.message)));
@@ -161,6 +163,10 @@ export async function render(el, { temaId, focus }) {
   }
 
   apply();
+  if (gen && ['web', 'exam', 'sim'].includes(focus)) {
+    const it = await store.get('items', jobs.itemId(tema.id, focus));
+    if (!(it && it.status === 'ready' && it.source !== 'offline') && ai.available() && !jobs.isRunning(tema.id, focus)) jobs.generate(focus, tema, subject, focus === 'exam' ? { style: 'exam', n: 30, cards: 15 } : {}).catch((e) => toast(e.message, 'bad'));
+  }
   const onResize = () => sizes();
   window.addEventListener('resize', onResize);
   return () => { window.removeEventListener('resize', onResize); for (const m of Object.values(mounted)) { try { m.destroy?.(); } catch (e) { /* */ } } };

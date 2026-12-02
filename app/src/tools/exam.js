@@ -1,6 +1,6 @@
 // tema2exam pane: the tema2exam app (tools/exam/) in a frame, fed with this subject's banks.
 // Finished exams come back through onResult → attempts + spaced-repetition cards for «Repasar».
-import { h, icon, bus, toast } from '../util.js';
+import { h, icon, bus, toast, debounce, now } from '../util.js';
 import { store } from '../store/index.js';
 import * as jobs from '../jobs.js';
 import * as ai from '../ai.js';
@@ -12,7 +12,7 @@ let seq = 0;
 const configs = {};
 window.__simExam = (name) => configs[name] || null;
 
-export async function mount(body, { tema, subject, actions }) {
+export async function mount(body, { tema, subject, actions, resume }) {
   const name = `exam-${++seq}`;
   let offs = [];
   let opts = { style: 'exam', n: 30, cards: 15 };
@@ -41,9 +41,18 @@ export async function mount(body, { tema, subject, actions }) {
     frame(all, bySlug, tema.slug, item.opts?.style || item.data.style);
   }
 
-  function frame(items, bySlug, current, style) {
+  const saveProgress = debounce(({ exam, answers, drafts, i }) => {
+    if (!exam) return;
+    const answered = answers.filter((a) => a != null).length;
+    store.patchTemaState(tema.id, { exam: { exam, answers, drafts, i, n: exam.questions.length, answered, settings: { style: exam.settings.style, difficulty: exam.settings.difficulty, options: exam.settings.options }, at: now() } });
+  }, 600);
+
+  async function frame(items, bySlug, current, style) {
     body.innerHTML = '';
+    const progress = resume ? (await store.temaState(tema.id)).exam : null;
     configs[name] = {
+      resume: progress && progress.exam ? progress : null,
+      onProgress: (p) => { if (p.answers.some((a) => a != null)) saveProgress(p); },
       banks: items.map((i) => i.data),
       defaults: { ...(current ? { temas: [current] } : {}), ...(style === 'exam' ? { style: 'exam', options: 5 } : style === 'study' ? { style: 'study', options: 4 } : {}) },
       tutor: ai.available() ? async (messages, system, onText) => ai.complete({ system: `${system}\n\n${tutorSystem({ subject: subject.name, tema })}`, messages, maxTokens: 1200, tier: 'quick', task: 'tutor', onText }) : undefined,
@@ -63,6 +72,7 @@ export async function mount(body, { tema, subject, actions }) {
         const cur = (await store.get('cards', id)) || newCard({ id, subjectId: subject.id, temaId: t.id, qid: q.id, bank: q.tema, stem: q.stem.slice(0, 300) });
         await store.put('cards', review(cur, p >= 1 ? 2 : p > 0 ? 1 : 0));
       }
+      await store.patchTemaState(tema.id, { exam: null });
       toast(`Guardado en tu mochila: ${String(score.ok).replace('.', ',')}/${score.total}. Las falladas vuelven en «Repasar».`);
     } catch (e) { console.error(e); toast('No se pudo guardar el resultado: ' + e.message, 'bad'); }
   }

@@ -1,9 +1,10 @@
 // Builds tools/exam/ (the tema2exam web app embedded in a workspace pane) from tema2exam's own sources.
 // Usage: node scripts/build-exam.mjs [path/to/tema2exam/tema2exam/web]
-// It copies engine/app/tutor/styles and applies three small, marked patches:
+// It copies engine/app/tutor/styles and applies small, marked patches:
 //   1. config bridge: the pane's parent hands over banks, the tutor and an onResult hook (window.parent.__simExam)
 //   2. tutor: use the platform's tutor function when given
 //   3. results: report each finished exam to the platform (attempts + spaced-repetition cards)
+//   4. progress + resume: report the exam in progress after every answer and reopen it where it was left
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,6 +25,10 @@ fs.writeFileSync(path.join(out, 'tutor.js'), tutor);
 let app = read('src/app.js');
 app = must(app, "function renderResults() {\n  const e = state.exam, sc = score(e, state.answers);\n",
   "function renderResults() {\n  const e = state.exam, sc = score(e, state.answers);\n  try { if (!e._reported && typeof (window.TEMA2EXAM || {}).onResult === 'function') { e._reported = true; window.TEMA2EXAM.onResult({ exam: e, answers: state.answers, score: sc, points: e.questions.map((q, i) => points(q, state.answers[i])) }); } } catch (err) { console.error(err); } // [simulario]\n");
+app = must(app, "function renderRun() {\n  if (state.settings.mode === 'flash') return renderFlash();\n",
+  "function renderRun() {\n  if (state.settings.mode === 'flash') return renderFlash();\n  try { const c = window.TEMA2EXAM || {}; if (typeof c.onProgress === 'function') c.onProgress({ exam: state.exam, answers: state.answers, drafts: state.drafts, i: state.i }); } catch (err) { console.error(err); } // [simulario]\n");
+app = must(app, "  show('setup');\n  tutor = await getTutor();",
+  "  const r = cfg.resume; // [simulario] reopen an exam in progress\n  if (r && r.exam && Array.isArray(r.answers)) { state.exam = r.exam; state.answers = r.answers; state.drafts = r.drafts || []; state.i = Math.min(r.i || 0, r.exam.questions.length - 1); state.settings.mode = 'test'; show('run'); }\n  else show('setup');\n  tutor = await getTutor();");
 fs.writeFileSync(path.join(out, 'app.js'), app);
 
 const css = read('src/styles.css') + `

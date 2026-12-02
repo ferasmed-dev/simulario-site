@@ -13,6 +13,7 @@ const routes = [
   [/^\/$/, () => import('./views/mochila.js')],
   [/^\/repasar(?:\/([\w-]+))?$/, () => import('./views/review.js'), ['subjectId']],
   [/^\/ajustes$/, () => import('./views/settings.js')],
+  [/^\/sesion$/, () => import('./views/sesion.js')],
   [/^\/nuevo(?:\/([\w-]+))?$/, () => import('./views/intake.js'), ['subjectId']],
   [/^\/s\/([\w-]+)$/, () => import('./views/subject.js'), ['subjectId']],
   [/^\/s\/([\w-]+)\/radar$/, () => import('./views/radar-page.js'), ['subjectId']],

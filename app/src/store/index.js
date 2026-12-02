@@ -32,12 +32,21 @@ export const store = {
   async pref(key, fallback = null) { return (await backend.get('prefs', key))?.value ?? fallback; },
   setPref: (key, value) => store.put('prefs', { id: key, value }),
 
+  /** Per-tema study state in one record: sections read, where the web was left, the exam in progress, the last simulation. */
+  async temaState(temaId) { return (await backend.get('prefs', `tema:${temaId}`))?.value || {}; },
+  async patchTemaState(temaId, patch, extra = {}) {
+    const cur = await store.temaState(temaId);
+    return store.put('prefs', { id: `tema:${temaId}`, temaId, ...extra, value: { ...cur, ...patch } });
+  },
+
   async deleteSubject(id) {
+    for (const t of await backend.list('temas', { subjectId: id })) await backend.del('prefs', `tema:${t.id}`).catch(() => {});
     for (const k of ['cards', 'attempts', 'items', 'temas']) for (const r of await backend.list(k, { subjectId: id })) await backend.del(k, r.id);
     await store.del('subjects', id);
   },
   async deleteTema(t) {
     for (const k of ['cards', 'attempts', 'items']) for (const r of await backend.list(k, { subjectId: t.subjectId, temaId: t.id })) await backend.del(k, r.id);
+    await backend.del('prefs', `tema:${t.id}`).catch(() => {});
     await store.del('temas', t.id);
   },
 
