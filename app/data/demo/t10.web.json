@@ -1,0 +1,450 @@
+{
+ "schema": "simulario/web@1",
+ "generatedBy": "demo",
+ "title": "Alteraciones hidroelectrolíticas",
+ "subtitle": "Sodio, agua y potasio: cómo se regulan y cómo se diagnostican y tratan sus alteraciones.",
+ "overview": "El **sodio** determina el **volumen extracelular (VEC)** y el **agua** determina la **natremia**. Por eso una hiponatremia es casi siempre un problema de agua (exceso relativo) y se diagnostica en tres pasos: osmolalidad plasmática, osmolalidad urinaria y VEC con sodio urinario. El potasio es sobre todo intracelular: sus cambios dependen tanto del balance externo como del reparto entre células y plasma.",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Agua corporal y compartimentos",
+   "summary": "El agua es el **60 % del peso en varones y el 50 % en mujeres**. Dos tercios están dentro de las células.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Reparto del agua en un adulto de 70 kg",
+     "columns": [
+      "Compartimento",
+      "Volumen aproximado",
+      "Catión principal"
+     ],
+     "rows": [
+      [
+       "Intracelular",
+       "25 L",
+       "K⁺"
+      ],
+      [
+       "Intersticial",
+       "10 L",
+       "Na⁺"
+      ],
+      [
+       "Intravascular (plasma)",
+       "5 L",
+       "Na⁺"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "text": "El agua se mueve libremente entre compartimentos siguiendo la osmolalidad: si el plasma se vuelve hipotónico, el agua entra en las células (edema cerebral)."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Qué catión determina el volumen extracelular?",
+     "a": "El sodio: el VEC depende del contenido total de Na⁺, no de su concentración."
+    },
+    {
+     "q": "¿Qué porcentaje del peso es agua en una mujer adulta?",
+     "a": "Alrededor del 50 %."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Osmolalidad y ADH",
+   "summary": "La osmolalidad plasmática normal es **280–295 mOsm/kg**. Por encima de ~290 se libera **ADH**, que actúa en el receptor **V2** del túbulo colector e inserta **acuaporinas 2**.",
+   "blocks": [
+    {
+     "type": "formula",
+     "label": "Osmolalidad plasmática calculada",
+     "expr": "2 × Na + glucosa/18 + urea/6",
+     "note": "Normal 280–295 mOsm/kg (glucosa y urea en mg/dl). Hiato osmolar = medida − calculada; > 10 indica osmoles no medidos (metanol, etilenglicol, manitol)."
+    },
+    {
+     "type": "points",
+     "items": [
+      "La sed y la ADH defienden la osmolalidad; el sistema renina-angiotensina-aldosterona, el péptido natriurético y la inervación simpática defienden el volumen.",
+      "Ante hipovolemia importante, la ADH se libera aunque la osmolalidad sea baja: el volumen manda sobre la osmolalidad.",
+      "Feedback tubuloglomerular: más Cl⁻ en la mácula densa → adenosina → vasoconstricción de la arteriola aferente."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Dónde actúa la ADH y cómo?",
+     "a": "En el túbulo colector, vía receptor V2, insertando acuaporinas 2 en la membrana luminal."
+    },
+    {
+     "q": "Osmolalidad medida 330 y calculada 290: ¿qué sospechas?",
+     "a": "Hiato osmolar de 40: osmoles no medidos, como metanol o etilenglicol."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Hiponatremia: diagnóstico en tres pasos",
+   "summary": "Hiponatremia es **Na < 135 mEq/L**. Antes de tratar hay que saber si el plasma es hipotónico y por qué no se elimina el agua.",
+   "blocks": [
+    {
+     "type": "steps",
+     "title": "Algoritmo",
+     "items": [
+      "**Osmolalidad plasmática.** Normal o alta: hiperglucemia, manitol, absorción de glicina en la RTU o pseudohiponatremia por lípidos o proteínas. Baja (< 275): hiponatremia hipotónica, sigue.",
+      "**Osmolalidad urinaria.** < 100 mOsm/kg: ADH suprimida (polidipsia primaria, potomanía de cerveza, dieta de «té y tostadas»). > 100: la ADH está actuando, sigue.",
+      "**VEC + sodio urinario (+ urato).** VEC bajo con uNa < 20: pérdidas extrarrenales; con uNa > 20: pérdidas renales (diuréticos, insuficiencia suprarrenal). VEC normal: SIADH, hipotiroidismo, déficit de glucocorticoides, tiazidas. VEC alto: insuficiencia cardiaca, cirrosis, síndrome nefrótico."
+     ]
+    },
+    {
+     "type": "formula",
+     "label": "Corrección del sodio por hiperglucemia",
+     "expr": "Na corregido = Na + 1,6 × (glucosa − 100)/100",
+     "note": "Algunos autores usan 2,4 por encima de 400 mg/dl."
+    },
+    {
+     "type": "callout",
+     "tone": "exam",
+     "text": "Caso típico: Na 128, glucosa 600 y osmolalidad alta: no es una hiponatremia hipotónica, es dilucional por la glucosa. No se trata con suero hipertónico."
+    }
+   ],
+   "check": [
+    {
+     "q": "Na 125 y uOsm 70 mOsm/kg: ¿qué indica?",
+     "a": "ADH suprimida: ingesta excesiva de agua o muy poco soluto (polidipsia, potomanía, té y tostadas)."
+    },
+    {
+     "q": "¿Qué dato urinario separa las pérdidas renales de las extrarrenales en la hiponatremia con VEC bajo?",
+     "a": "El sodio urinario: < 20 mEq/L extrarrenales, > 20 renales."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "SIADH",
+   "summary": "Secreción inadecuada de ADH: el riñón retiene agua sin estímulo osmótico ni de volumen.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Criterios diagnósticos",
+     "columns": [
+      "Criterio",
+      "Valor"
+     ],
+     "rows": [
+      [
+       "Osmolalidad plasmática",
+       "< 275 mOsm/kg"
+      ],
+      [
+       "Osmolalidad urinaria",
+       "> 100 mOsm/kg"
+      ],
+      [
+       "Sodio urinario",
+       "> 20–30 mEq/L con ingesta normal de sal"
+      ],
+      [
+       "Volumen extracelular",
+       "Normal (euvolemia clínica)"
+      ],
+      [
+       "Ácido úrico",
+       "< 4 mg/dl"
+      ],
+      [
+       "Exclusiones",
+       "Hipotiroidismo, insuficiencia suprarrenal, diuréticos"
+      ]
+     ]
+    },
+    {
+     "type": "points",
+     "items": [
+      "Causas: enfermedades del SNC, carcinomas (sobre todo **microcítico de pulmón**), enfermedades pulmonares, fármacos (ISRS, carbamazepina, ciclofosfamida), dolor, náuseas, posoperatorio, VIH."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "text": "Dato que no cuadra: la guía europea de 2014 habla de SIAD (síndrome de antidiuresis inadecuada) porque no siempre hay ADH elevada; el manejo es el mismo."
+    }
+   ],
+   "check": [
+    {
+     "q": "Hiponatremia euvolémica, uOsm 450, uNa 45, urato 3: ¿diagnóstico y qué descartar?",
+     "a": "SIADH; antes hay que descartar hipotiroidismo, déficit de glucocorticoides y uso de diuréticos."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Tratamiento de la hiponatremia",
+   "summary": "La urgencia la marcan los **síntomas**, no solo la cifra. El límite de corrección protege del **síndrome de desmielinización osmótica**.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Qué hacer según la situación",
+     "columns": [
+      "Situación",
+      "Tratamiento"
+     ],
+     "rows": [
+      [
+       "Grave (síntomas neurológicos o Na < 125 aguda)",
+       "Suero salino 3 %: bolos de 100 ml (hasta 3); cada bolo sube 1,5–2 mEq/L; objetivo inicial +4–6"
+      ],
+      [
+       "VEC bajo",
+       "Suero salino 0,9 %"
+      ],
+      [
+       "VEC alto",
+       "Restricción hídrica y diurético de asa"
+      ],
+      [
+       "SIADH",
+       "Restricción < 1 L/día; 2.ª línea: urea 30 g/día, tolvaptán 7,5–15 mg (sin restricción), diurético de asa con sal"
+      ]
+     ]
+    },
+    {
+     "type": "points",
+     "items": [
+      "Hiponatremia crónica: subir **6–8 mEq/L en 24 h**, nunca más de **10** (8 si hay alto riesgo).",
+      "Alto riesgo de desmielinización: hipopotasemia, alcoholismo, malnutrición, cirrosis, Na < 105.",
+      "Si se corrige demasiado: suero glucosado al 5 % ± desmopresina para volver a bajar."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "exam",
+     "text": "Na 118 crónica con convulsiones: bolos de SS 3 % hasta que ceda la clínica (+4–6), después no superar 10 mEq/L en las primeras 24 h."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Cuál es el límite de corrección en una hiponatremia crónica?",
+     "a": "No más de 10 mEq/L en 24 h (8 si hay factores de riesgo de desmielinización)."
+    },
+    {
+     "q": "¿Qué haces si has sobrecorregido?",
+     "a": "Volver a bajar el sodio con agua libre (glucosado 5 %) y desmopresina."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Hipernatremia",
+   "summary": "Na > 145 mEq/L: siempre hay **déficit relativo de agua** e hiperosmolaridad. La clínica es neurológica.",
+   "blocks": [
+    {
+     "type": "points",
+     "items": [
+      "Causas: pérdidas extrarrenales de agua (fiebre, diarrea osmótica, quemados), diabetes insípida central o nefrogénica, aporte de soluciones hipertónicas, falta de acceso al agua (ancianos, lactantes)."
+     ]
+    },
+    {
+     "type": "formula",
+     "label": "Déficit de agua libre",
+     "expr": "0,6 × peso × (Na/140 − 1)",
+     "note": "En litros; usa 0,5 en mujeres y ancianos."
+    },
+    {
+     "type": "points",
+     "items": [
+      "Tratamiento: agua oral o soluciones hipotónicas, corrigiendo en unas **48 h** (no más de 10 mEq/L al día en la crónica).",
+      "Diabetes insípida central: desmopresina. Nefrogénica: tiazidas, dieta pobre en sal y proteínas."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Cómo se trata la diabetes insípida nefrogénica?",
+     "a": "Corrigiendo la causa si es posible (litio), tiazidas y dieta pobre en sal y proteínas."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Potasio: reparto y regulación",
+   "summary": "El **98 % del K⁺ es intracelular**. Su paso entre células y plasma cambia la potasemia sin cambiar el total.",
+   "blocks": [
+    {
+     "type": "compare",
+     "title": "Qué mueve el potasio",
+     "items": [
+      {
+       "name": "Entra en la célula",
+       "points": [
+        "Alcalosis",
+        "Insulina",
+        "β2-agonistas",
+        "Aldosterona"
+       ]
+      },
+      {
+       "name": "Sale de la célula",
+       "points": [
+        "Acidosis",
+        "Hiperosmolaridad",
+        "β-bloqueantes",
+        "Lisis celular (rabdomiólisis, lisis tumoral)"
+       ]
+      }
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Por qué la insulina baja la potasemia?",
+     "a": "Porque activa la Na⁺/K⁺-ATPasa y mete K⁺ en las células."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Hiperpotasemia",
+   "summary": "K > 5,5 mEq/L. Es la alteración electrolítica **más peligrosa** por las arritmias.",
+   "blocks": [
+    {
+     "type": "points",
+     "items": [
+      "Causas: descenso del filtrado, ATR tipo IV (hipoaldosteronismo), fármacos (IECA, ARA II, antialdosterónicos, AINE, β-bloqueantes, trimetoprim), salida celular. Descarta antes la **pseudohiperpotasemia** por hemólisis de la muestra.",
+      "ECG: T picudas → PR largo y P aplanada → QRS ancho → onda sinusoidal."
+     ]
+    },
+    {
+     "type": "steps",
+     "title": "Tratamiento por orden",
+     "items": [
+      "**Gluconato cálcico IV**: estabiliza la membrana en 1–3 min (no baja el K).",
+      "**Insulina + glucosa** (y β2-agonistas nebulizados): meten K en las células en 15–30 min.",
+      "**Bicarbonato** solo si hay acidosis metabólica.",
+      "**Eliminar K**: diuréticos de asa, quelantes (patiromer, ciclosilicato de zirconio) o hemodiálisis."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "text": "Dato que no cuadra: algunos apuntes ponen el bicarbonato de rutina antes de la insulina; las guías actuales lo reservan para la acidosis metabólica."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Qué es lo primero ante una hiperpotasemia con cambios en el ECG?",
+     "a": "Gluconato cálcico IV para proteger el miocardio."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Hipopotasemia",
+   "summary": "K < 3,5 mEq/L, casi siempre por **pérdidas renales (diuréticos) o digestivas**.",
+   "blocks": [
+    {
+     "type": "points",
+     "items": [
+      "Clínica: debilidad, íleo, poliuria (DI nefrogénica adquirida), rabdomiólisis, arritmias.",
+      "ECG: ST descendido, T aplanada o difásica, **onda U**.",
+      "Diagnóstico: K en orina (< 20 extrarrenal, > 20 renal), presión arterial, renina y aldosterona, bicarbonato y Cl urinario."
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Reposición",
+     "columns": [
+      "Vía",
+      "Pauta"
+     ],
+     "rows": [
+      [
+       "Oral",
+       "De elección si es posible: 40–100 mEq/día repartidos"
+      ],
+      [
+       "Intravenosa",
+       "Si arritmia, parálisis o K < 2,5: concentración ≤ 40–60 mEq/L, ritmo ≤ 10 mEq/h (máx. 20 con monitorización). Nunca en bolo"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "exam",
+     "text": "Hipopotasemia con K urinario alto, HTA, renina baja y aldosterona alta: hiperaldosteronismo primario."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Cuál es el ritmo máximo habitual de K IV por vía periférica?",
+     "a": "10 mEq/h (20 con monitorización), nunca en bolo."
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "osmolalidad",
+   "def": "Concentración de partículas osmóticamente activas por kg de agua; en plasma, 280–295 mOsm/kg."
+  },
+  {
+   "term": "ADH",
+   "def": "Hormona antidiurética (vasopresina): retiene agua libre en el túbulo colector vía receptor V2."
+  },
+  {
+   "term": "acuaporinas 2",
+   "def": "Canales de agua que la ADH inserta en la membrana luminal del colector."
+  },
+  {
+   "term": "volumen extracelular",
+   "def": "Agua fuera de las células (intersticio + plasma); depende del sodio total."
+  },
+  {
+   "term": "SIADH",
+   "def": "Secreción inadecuada de ADH: hiponatremia hipotónica euvolémica con orina concentrada y natriuresis."
+  },
+  {
+   "term": "pseudohiponatremia",
+   "def": "Na bajo por artefacto de laboratorio con lípidos o proteínas muy altos; osmolalidad normal."
+  },
+  {
+   "term": "tolvaptán",
+   "def": "Antagonista del receptor V2 (vaptán); aumenta la eliminación de agua libre."
+  },
+  {
+   "term": "desmielinización osmótica",
+   "def": "Lesión de la sustancia blanca (mielinólisis pontina) por subir demasiado rápido el Na en hiponatremia crónica."
+  },
+  {
+   "term": "desmopresina",
+   "def": "Análogo de la ADH; trata la diabetes insípida central y frena una sobrecorrección de la hiponatremia."
+  },
+  {
+   "term": "pseudohiperpotasemia",
+   "def": "K alto en la muestra por hemólisis o leucocitosis, sin hiperpotasemia real."
+  },
+  {
+   "term": "onda U",
+   "def": "Onda tras la T en el ECG, típica de la hipopotasemia."
+  },
+  {
+   "term": "hiato osmolar",
+   "def": "Diferencia entre osmolalidad medida y calculada; > 10 indica osmoles no medidos."
+  }
+ ],
+ "highYield": [
+  "Na determina el VEC; el agua determina la natremia.",
+  "Hiponatremia: pOsm → uOsm → VEC + uNa.",
+  "SIADH: euvolemia, uOsm > 100, uNa > 20, urato < 4.",
+  "Corrección crónica: 6–8 mEq/L en 24 h, nunca > 10.",
+  "HiperK con ECG: calcio IV primero.",
+  "K IV: ≤ 10 mEq/h, nunca en bolo."
+ ],
+ "pitfalls": [
+  "Tratar con SS 3 % una hiponatremia por hiperglucemia (no es hipotónica).",
+  "Confundir SIADH con hipovolemia: en el SIADH el uNa es alto y el VEC normal.",
+  "Olvidar la pseudohiperpotasemia por hemólisis antes de tratar."
+ ]
+}

@@ -1,0 +1,1461 @@
+{
+ "schema": "tema2exam/bank@1",
+ "lang": "es",
+ "subject": "Nefrología",
+ "tema": {
+  "id": "nefro-t12",
+  "number": 12,
+  "title": "Tubulopatías"
+ },
+ "source": "Apuntes de Nefrología, Tema 12",
+ "notes": "Apuntes del Tema 12 Tubulopatías (Nefrología, 4º Medicina): tubulopatía = disfunción de transportadores tubulares, simples/complejas, primitivas/secundarias, sin afectación glomerular inicial. PROXIMALES: Fanconi (glucosuria normoglucémica, aminoaciduria, fosfaturia/raquitismo, ATR II, proteinuria tubular, hipoK, hipouricemia, poliuria; causas hereditarias cistinosis, Lowe, Wilson, Dent; secundarias cisplatino, ifosfamida, tenofovir, cidofovir, didanosina, mieloma, Sjögren, amiloidosis, cadmio, plomo, ácido aristolóquico, pegamento; tto bicarbonato/citrato, K, tiazidas, fosfato + vit D activa, agua). Glucosuria renal AD SGLT2, umbral 140–180, no progresa a IR, base de los iSGLT2. Hipercalciuria idiopática >4 mg/kg/d con calcemia normal, litiasis, hematuria, osteoporosis; tto líquidos, Ca moderado, tiazidas. Hipomagnesemia <1,4 mg/dl (NTI, Tx, Gitelman, diuréticos, CsA, omeprazol, alcohol), clínica como hipocalcemia, Mg oral. Cistinuria AR (cistina, lisina, ornitina, arginina), litiasis infantil hexagonal amarillenta radiotransparente dura; tto agua + alcalinizar orina de por vida (citrato potásico) + hiposódica, D-penicilamina, captopril (la cistina precipita en orina ácida). Hipouricemia renal <2 mg/dl, uricosuria >700, nefrolitiasis. Raquitismo hipofosfatémico ligado X (FGF-23), fosfato oral. Cistinosis AR gen CTNS, lisosomas, 1ª manifestación Fanconi, diálisis a los 9 años sin tto, cisteamina, Tx renal (persisten sistémicas). ATR II proximal: umbral HCO3 <20, EF HCO3 >15%, AG urinario negativo, pH urinario <5,3 tras carga ácida, hipoK, causas Na-HCO3, acetazolamida, tetraciclinas, ifosfamida, Fanconi; tto bicarbonato/citrato 10–20 mEq/kg/d + K. DISTALES: ATR I no acidifica (pH >5,3), hipoK, nefrocalcinosis, litiasis, citrato urinario bajo, umbral HCO3 normal, causas Sjögren, LES, anfotericina B, hiperPTH, vit D; tto 1–3 mEq/kg/d + K. ATR IV hipoaldosteronismo (DM, LES, SRAA, antialdo, CsA, tacrolimus, AINEs, trimetoprim, fluconazol), hiperK, pH urinario <5,5, ERC 3–5; tto causa + bicarbonato/citrato + fludrocortisona. Pseudohipoaldo I: resistencia a aldosterona, hiperK, renina/aldo altas, hipoNa, TA baja/normal, tto hidrosalina + fludrocortisona alta. Pseudohipoaldo II (Gordon): canales Na/Cl ↑, HTA, hiperK, acidosis, renina/aldo bajas, tiazidas. ASA Y COLECTOR: Bartter AR rama ascendente gruesa, neonatal (I, II, IV, V) y típico (III), poliuria, apetencia por la sal, alcalosis hipoclorémica, hipoK <2, renina/aldo altas con PA normal/baja, normo/hipercalciuria, nefrocalcinosis; tto volumen, Mg, K, AINEs, antialdo, IECA/ARA II, tiazidas para hipercalciuria. Gitelman: variante, hipoMg grave, hipermagnesiuria, hipocalciuria, sales de Mg. Liddle: alcalosis + hipoK con HTA y renina/aldo suprimidas. DI nefrogénica: colector no responde a ADH (V2, AQP2; litio, anfotericina B, NTI), poliuria, hipernatremia, test de sed sin respuesta a vasopresina, tto volemia + tiazidas (actúan en el TCD).",
+ "cases": [
+  {
+   "id": "caso-atr",
+   "title": "Caso 1",
+   "vignette": "Mujer de 41 años con artralgias, sequedad ocular y bucal y cólicos renales de repetición. PA 110/70 mmHg. Debilidad muscular leve. Eco: nefrocalcinosis medular bilateral.",
+   "labs": [
+    {
+     "label": "Na",
+     "value": "138 mEq/L"
+    },
+    {
+     "label": "K",
+     "value": "2,6 mEq/L"
+    },
+    {
+     "label": "Cl",
+     "value": "114 mEq/L"
+    },
+    {
+     "label": "HCO₃⁻",
+     "value": "14 mEq/L"
+    },
+    {
+     "label": "pH",
+     "value": "7,29"
+    },
+    {
+     "label": "pCO₂",
+     "value": "29 mmHg"
+    },
+    {
+     "label": "Cr",
+     "value": "0,8 mg/dl"
+    },
+    {
+     "label": "Glucosa",
+     "value": "92 mg/dl"
+    },
+    {
+     "label": "Albúmina",
+     "value": "4,1 g/dl"
+    },
+    {
+     "label": "Orina",
+     "value": "pH 6,8 · Na 40 · K 35 · Cl 45 mEq/L · citrato bajo"
+    }
+   ]
+  },
+  {
+   "id": "caso-gitelman",
+   "title": "Caso 2",
+   "vignette": "Mujer de 26 años con calambres y parestesias de meses de evolución. PA 100/65 mmHg. No toma diuréticos ni laxantes (cribado de diuréticos en orina negativo).",
+   "labs": [
+    {
+     "label": "K",
+     "value": "2,8 mEq/L"
+    },
+    {
+     "label": "Mg",
+     "value": "1,1 mg/dl"
+    },
+    {
+     "label": "pH",
+     "value": "7,47"
+    },
+    {
+     "label": "HCO₃⁻",
+     "value": "31 mEq/L"
+    },
+    {
+     "label": "Ca orina",
+     "value": "bajo"
+    },
+    {
+     "label": "Cl orina",
+     "value": "80 mEq/L"
+    },
+    {
+     "label": "Renina y aldosterona",
+     "value": "elevadas"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "nefro-t12-q01",
+   "difficulty": 1,
+   "topic": "Síndrome de Fanconi",
+   "stem": "¿Cuál de los siguientes NO forma parte del síndrome de Fanconi?",
+   "answer": {
+    "text": "Hiperglucemia",
+    "why": "Es la respuesta: la glucemia es NORMAL. La glucosuria se debe al defecto tubular, no a hiperglucemia."
+   },
+   "distractors": [
+    {
+     "text": "Glucosuria",
+     "why": "Sí forma parte: la glucosuria del Fanconi es normoglucémica, porque el TCP no reabsorbe la glucosa.",
+     "plausibility": 3
+    },
+    {
+     "text": "Aminoaciduria generalizada",
+     "why": "Sí: hay aminoaciduria generalizada, de escasa cuantía.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipofosfatemia con fosfaturia",
+     "why": "Sí: la fosfaturia causa hipofosfatemia, raquitismo u osteomalacia.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipouricemia",
+     "why": "Sí forma parte: el TCP no reabsorbe urato (hipouricemia hiperuricosúrica).",
+     "plausibility": 2
+    }
+   ],
+   "hint": "La glucosuria del Fanconi es normoglucémica.",
+   "type": "mcq",
+   "polarity": "negative"
+  },
+  {
+   "id": "nefro-t12-q02",
+   "difficulty": 2,
+   "topic": "Fanconi: causas",
+   "stem": "Paciente VIH en tratamiento antirretroviral con glucosuria normoglucémica, hipofosfatemia y acidosis hiperclorémica. ¿Fármaco más probablemente implicado?",
+   "answer": {
+    "text": "Tenofovir",
+    "why": "El tenofovir (como cidofovir y didanosina) es causa clásica de Fanconi secundario. También el cisplatino y la ifosfamida."
+   },
+   "distractors": [
+    {
+     "text": "Litio",
+     "why": "El litio causa diabetes insípida nefrogénica, no Fanconi.",
+     "plausibility": 2
+    },
+    {
+     "text": "Anfotericina B",
+     "why": "La anfotericina B causa ATR distal tipo I (y DI nefrogénica), no un Fanconi.",
+     "plausibility": 3
+    },
+    {
+     "text": "Trimetoprim",
+     "why": "El trimetoprim bloquea el ENaC y da hiperpotasemia tipo ATR IV.",
+     "plausibility": 2
+    },
+    {
+     "text": "Espironolactona",
+     "why": "Antialdosterónico: causa hiperK (patrón de ATR IV), no Fanconi.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Piensa qué fármaco daña el túbulo proximal entero.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q03",
+   "difficulty": 1,
+   "topic": "Glucosuria renal",
+   "stem": "Sobre la glucosuria renal familiar, ¿qué es correcto?",
+   "answer": {
+    "text": "Se debe a mutaciones de SGLT2, con umbral de glucosa de 140–180 mg/dl y sin progresión a IR",
+    "why": "Es una tubulopatía simple primitiva: SGLT2 con menor actividad, umbral bajado a 140–180 mg/dl (normal < 180–200), glucosuria constante con glucemia normal."
+   },
+   "distractors": [
+    {
+     "text": "Es autosómica recesiva y progresa a insuficiencia renal",
+     "why": "Es autosómica DOMINANTE y NO progresa a IR.",
+     "plausibility": 2
+    },
+    {
+     "text": "Cursa con hiperglucemia y otros defectos tubulares",
+     "why": "La glucemia es normal y no hay otros defectos tubulares.",
+     "plausibility": 2
+    },
+    {
+     "text": "Se trata con iSGLT2",
+     "why": "No necesita tratamiento. Al revés: es la base fisiológica de los iSGLT2 (gliflozinas).",
+     "plausibility": 3
+    },
+    {
+     "text": "Defecto de GLUT2 con hiperglucemia",
+     "why": "El gen afectado es SGLT2 y la glucemia es normal.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Es la base fisiológica de las gliflozinas.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q04",
+   "difficulty": 1,
+   "topic": "Hipercalciuria idiopática",
+   "stem": "Varón de 35 años con litiasis cálcica de repetición, calcemia normal y calciuria de 5 mg/kg/día. Tratamiento farmacológico de elección:",
+   "answer": {
+    "text": "Tiazidas",
+    "why": "Hipercalciuria idiopática (> 4 mg/kg/d con calcemia normal): líquidos abundantes, Ca moderado y tiazidas, que reducen mucho la pérdida de Ca."
+   },
+   "distractors": [
+    {
+     "text": "Furosemida",
+     "why": "Los diuréticos de asa AUMENTAN la calciuria.",
+     "plausibility": 2
+    },
+    {
+     "text": "Dieta sin calcio",
+     "why": "La ingesta de Ca debe ser moderada, no nula: restringirla empeora el hueso (osteoporosis) y aumenta la absorción de oxalato.",
+     "plausibility": 2
+    },
+    {
+     "text": "Bicarbonato sódico",
+     "why": "El bicarbonato no reduce la calciuria.",
+     "plausibility": 1
+    },
+    {
+     "text": "Alopurinol",
+     "why": "Es para la hiperuricosuria; no reduce la calciuria.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Un diurético que reduce el calcio urinario.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q05",
+   "difficulty": 1,
+   "topic": "Cistinuria",
+   "stem": "Niño con litiasis recidivante de cálculos amarillentos, hexagonales y radiotransparentes. ¿Qué aminoácidos estarán elevados en orina?",
+   "answer": {
+    "text": "Cistina, lisina, ornitina y arginina",
+    "why": "Cistinuria (AR): defecto de reabsorción de aminoácidos dibásicos, COLA: Cistina, Ornitina, Lisina, Arginina."
+   },
+   "distractors": [
+    {
+     "text": "Glicina, prolina e hidroxiprolina",
+     "why": "Es la iminoglicinuria, no da litiasis hexagonal.",
+     "plausibility": 2
+    },
+    {
+     "text": "Fenilalanina y tirosina",
+     "why": "Se elevan en sangre en la fenilcetonuria, que no es una tubulopatía.",
+     "plausibility": 1
+    },
+    {
+     "text": "Triptófano y aminoácidos neutros",
+     "why": "Es la enfermedad de Hartnup (aminoácidos neutros), sin cálculos de cistina.",
+     "plausibility": 1
+    },
+    {
+     "text": "Solo cistina, sin otros aminoácidos",
+     "why": "El defecto afecta a los cuatro dibásicos (COLA), aunque solo la cistina forma cálculos.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Mnemotecnia COLA.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q06",
+   "difficulty": 2,
+   "topic": "Cistinuria",
+   "stem": "Tratamiento de base de la cistinuria:",
+   "answer": {
+    "text": "Agua abundante + alcalinizar la orina (citrato potásico) de por vida + dieta hiposódica",
+    "why": "Agua abundante, citrato potásico de por vida y poca sal (el Na aumenta la excreción de cistina). Si no basta: D-penicilamina o captopril."
+   },
+   "distractors": [
+    {
+     "text": "Acidificar la orina con cloruro amónico",
+     "why": "Al contrario: la cistina precipita en orina ÁCIDA, acidificar favorece los cálculos.",
+     "plausibility": 3
+    },
+    {
+     "text": "Tiazidas y restricción de calcio",
+     "why": "Son el tratamiento de la hipercalciuria, no de la cistinuria.",
+     "plausibility": 2
+    },
+    {
+     "text": "Alopurinol",
+     "why": "El alopurinol es para la litiasis úrica/hiperuricosuria.",
+     "plausibility": 2
+    },
+    {
+     "text": "Restricción proteica estricta como único tratamiento",
+     "why": "La base es agua + alcalinizar + poca sal; la dieta sola no basta.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "La cistina precipita en orina ácida.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q07",
+   "difficulty": 2,
+   "topic": "Cistinosis",
+   "stem": "Niña con síndrome de Fanconi, fotofobia por depósitos corneales y retraso del crecimiento. ¿Cuál es correcto?",
+   "answer": {
+    "text": "Mutación de CTNS: la cistina queda atrapada en los lisosomas; tratamiento con cisteamina de por vida",
+    "why": "Cistinosis: la cistinosina (CTNS) no saca la cistina del lisosoma → cristales. El Fanconi es la 1.ª manifestación; sin tratamiento, diálisis hacia los 9 años. Cisteamina de por vida."
+   },
+   "distractors": [
+    {
+     "text": "Es autosómica dominante y se trata con D-penicilamina",
+     "why": "La cistinosis es autosómica RECESIVA; la D-penicilamina es para la cistinuria.",
+     "plausibility": 2
+    },
+    {
+     "text": "El trasplante renal cura también las manifestaciones sistémicas",
+     "why": "El trasplante corrige el riñón, pero persisten las manifestaciones sistémicas (ojo, músculo, endocrino).",
+     "plausibility": 2
+    },
+    {
+     "text": "Se debe a un defecto del transportador de aminoácidos dibásicos",
+     "why": "Eso es la cistinuria, una enfermedad distinta.",
+     "plausibility": 3
+    },
+    {
+     "text": "Se trata con alcalinización urinaria de por vida",
+     "why": "Eso es la cistinuria; la cistinosis se trata con cisteamina.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Enfermedad lisosomal; el fármaco termina en -amina.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q08",
+   "difficulty": 2,
+   "topic": "ATR: diagnóstico",
+   "stem": "Acidosis hiperclorémica con AG normal. Tras sobrecarga ácida el pH urinario baja a 5,0; la EF de HCO₃⁻ con bicarbonato IV es del 18%. Diagnóstico:",
+   "answer": {
+    "text": "ATR proximal tipo II",
+    "why": "ATR II: umbral de HCO₃⁻ bajo (< 20), EF HCO₃⁻ > 15% y acidificación distal conservada (pH < 5,3), AG urinario negativo."
+   },
+   "distractors": [
+    {
+     "text": "ATR distal tipo I",
+     "why": "En la tipo I la orina no se acidifica: pH > 5,3 tras sobrecarga ácida.",
+     "plausibility": 3
+    },
+    {
+     "text": "ATR tipo IV",
+     "why": "La tipo IV cursa con hiperpotasemia; no se caracteriza por EF HCO₃⁻ > 15%.",
+     "plausibility": 2
+    },
+    {
+     "text": "Diarrea crónica",
+     "why": "La diarrea no produce bicarbonaturia: el riñón conserva el HCO₃⁻ (EF baja).",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Bartter da alcalosis metabólica, no acidosis hiperclorémica.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Si la orina se acidifica bien, el defecto no es distal.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q09",
+   "difficulty": 2,
+   "topic": "ATR: diagnóstico",
+   "stem": "¿Qué dato apoya ATR distal tipo I frente a tipo II?",
+   "answer": {
+    "text": "Nefrocalcinosis con hipocitraturia",
+    "why": "La tipo I cursa con nefrocalcinosis y litiasis por hipercalciuria y citrato urinario bajo. pH urinario > 5,3."
+   },
+   "distractors": [
+    {
+     "text": "pH urinario < 5,3 tras sobrecarga ácida",
+     "why": "Eso indica acidificación distal conservada: es propio de la tipo II.",
+     "plausibility": 2
+    },
+    {
+     "text": "EF de HCO₃⁻ > 15%",
+     "why": "Es el sello de la tipo II (proximal).",
+     "plausibility": 3
+    },
+    {
+     "text": "Asociación con síndrome de Fanconi",
+     "why": "El Fanconi se asocia a la tipo II, no a la I.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiperpotasemia",
+     "why": "La hiperK es de la ATR IV; la tipo I cursa con hipoK.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Piensa en el calcio y el citrato de la orina.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q10",
+   "difficulty": 3,
+   "topic": "ATR: tratamiento",
+   "stem": "Mujer con síndrome de Sjögren, debilidad muscular, K 2,8, acidosis hiperclorémica y pH urinario 6,5. Tratamiento:",
+   "answer": {
+    "text": "Bicarbonato/citrato 1–3 mEq/kg/día + potasio",
+    "why": "ATR distal tipo I (Sjögren, LES, anfotericina B…): álcali a dosis bajas 1–3 mEq/kg/d y K."
+   },
+   "distractors": [
+    {
+     "text": "Bicarbonato 10–20 mEq/kg/día",
+     "why": "Esa dosis alta es para la tipo II, que pierde mucho bicarbonato.",
+     "plausibility": 3
+    },
+    {
+     "text": "Fludrocortisona",
+     "why": "La fludrocortisona es para la tipo IV (hipoaldosteronismo).",
+     "plausibility": 2
+    },
+    {
+     "text": "Tiazidas a dosis bajas",
+     "why": "Las tiazidas a dosis bajas son para el Gordon (pseudohipoaldosteronismo II).",
+     "plausibility": 1
+    },
+    {
+     "text": "Acetazolamida",
+     "why": "Causa ATR proximal: empeoraría la acidosis.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "La distal pierde poco bicarbonato: dosis bajas.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q11",
+   "difficulty": 2,
+   "topic": "ATR IV",
+   "stem": "Diabético con ERC 3, en tratamiento con IECA y espironolactona: K 6,1, acidosis hiperclorémica AG normal, pH urinario 5,2. ¿Qué es lo más probable?",
+   "answer": {
+    "text": "ATR tipo IV (hipoaldosteronismo)",
+    "why": "Tipo IV: hipoaldosteronismo (DM, bloqueo del SRAA, antialdosterónicos…) → hiperK; la hiperK inhibe la amoniogénesis pero la orina sigue ácida (< 5,5)."
+   },
+   "distractors": [
+    {
+     "text": "ATR tipo I",
+     "why": "La tipo I cursa con hipoK y pH urinario > 5,3.",
+     "plausibility": 2
+    },
+    {
+     "text": "ATR tipo II",
+     "why": "La tipo II cursa con K bajo o normal.",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Bartter da alcalosis metabólica con hipoK.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiperaldosteronismo primario",
+     "why": "Da hipoK y alcalosis, lo contrario.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Potasio alto + fármacos que bloquean la aldosterona.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q12",
+   "difficulty": 1,
+   "topic": "ATR IV",
+   "stem": "En la ATR tipo IV, además del tratamiento etiológico y el álcali, se indica:",
+   "answer": {
+    "text": "Fludrocortisona",
+    "why": "Sustituye el efecto mineralocorticoide deficiente."
+   },
+   "distractors": [
+    {
+     "text": "Espironolactona",
+     "why": "Es un antialdosterónico: empeoraría la hiperK (es causa de ATR IV).",
+     "plausibility": 3
+    },
+    {
+     "text": "Cisteamina",
+     "why": "Es el tratamiento de la cistinosis.",
+     "plausibility": 1
+    },
+    {
+     "text": "Desmopresina",
+     "why": "Es para la diabetes insípida central.",
+     "plausibility": 1
+    },
+    {
+     "text": "Amilorida",
+     "why": "Bloquea el ENaC: subiría aún más el K.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Sustituye el mineralocorticoide que falta.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q13",
+   "difficulty": 3,
+   "topic": "Pseudohipoaldosteronismo",
+   "stem": "Adolescente con HTA, hiperpotasemia y acidosis hiperclorémica AG normal, con renina y aldosterona bajas. Diagnóstico y tratamiento:",
+   "answer": {
+    "text": "Síndrome de Gordon (pseudohipoaldosteronismo II); tiazidas a dosis bajas",
+    "why": "Gordon: canales de Na/Cl sobreexpresados → expansión de volumen → HTA, SRAA frenado → hiperK y acidosis. Responde a tiazidas."
+   },
+   "distractors": [
+    {
+     "text": "Pseudohipoaldosteronismo tipo I; fludrocortisona a dosis altas",
+     "why": "El tipo I cursa con TA baja/normal, hiponatremia y renina/aldosterona ALTAS.",
+     "plausibility": 3
+    },
+    {
+     "text": "Síndrome de Liddle; amilorida",
+     "why": "Liddle da HTA pero con HIPOpotasemia y alcalosis.",
+     "plausibility": 3
+    },
+    {
+     "text": "Hiperaldosteronismo primario; espironolactona",
+     "why": "El hiperaldosteronismo 1.º da hipoK, alcalosis y aldosterona alta.",
+     "plausibility": 1
+    },
+    {
+     "text": "ATR tipo IV por fármacos; fludrocortisona",
+     "why": "La ATR IV no cursa con HTA; el Gordon sí, y responde a tiazidas.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "HTA + hiperK + SRAA frenado: responde a un diurético.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q14",
+   "difficulty": 2,
+   "topic": "Bartter y Gitelman",
+   "stem": "Niño con poliuria, apetencia por la sal, K 1,9, alcalosis hipoclorémica, TA normal, renina y aldosterona altas y calciuria elevada. Diagnóstico:",
+   "answer": {
+    "text": "Síndrome de Bartter",
+    "why": "Bartter (rama ascendente gruesa, AR): hiperaldosteronismo hiperreninémico con PA normal, hipoK, alcalosis y normo/hipercalciuria; puede haber nefrocalcinosis."
+   },
+   "distractors": [
+    {
+     "text": "Síndrome de Gitelman",
+     "why": "Gitelman cursa con HIPOcalciuria e hipoMg grave, y suele ser más tardío.",
+     "plausibility": 3
+    },
+    {
+     "text": "Síndrome de Liddle",
+     "why": "Liddle cursa con HTA y renina/aldosterona suprimidas.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiperaldosteronismo primario",
+     "why": "En el 1.º hay HTA y renina suprimida.",
+     "plausibility": 1
+    },
+    {
+     "text": "Abuso de diuréticos de asa",
+     "why": "Lo imita casi por completo, pero en un niño con apetencia por la sal desde la infancia el diagnóstico es Bartter.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Normotenso, SRAA alto y calcio urinario alto.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q15",
+   "difficulty": 2,
+   "topic": "Bartter y Gitelman",
+   "stem": "¿Qué combinación es típica del síndrome de Gitelman?",
+   "answer": {
+    "text": "HipoMg grave con hipermagnesiuria e hipocalciuria",
+    "why": "Variante de Bartter con hipoMg grave, hipermagnesiuria e hipocalciuria (como un tratamiento crónico con tiazidas). Se trata con sales de Mg."
+   },
+   "distractors": [
+    {
+     "text": "Hipercalciuria con nefrocalcinosis",
+     "why": "Eso es más propio de Bartter.",
+     "plausibility": 3
+    },
+    {
+     "text": "HTA con renina suprimida",
+     "why": "Eso es Liddle.",
+     "plausibility": 2
+    },
+    {
+     "text": "Acidosis metabólica con hiperK",
+     "why": "Gitelman cursa con alcalosis e hipoK.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hipermagnesemia con hipercalciuria",
+     "why": "Es justo lo contrario: hipoMg e HIPOcalciuria.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Se parece a tomar tiazidas de forma crónica.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q16",
+   "difficulty": 2,
+   "topic": "Liddle",
+   "stem": "Joven con HTA, hipopotasemia y alcalosis metabólica, con renina y aldosterona suprimidas. Diagnóstico más probable:",
+   "answer": {
+    "text": "Síndrome de Liddle",
+    "why": "Liddle: ENaC hiperactivo en el colector → reabsorbe Na sin aldosterona → HTA, hipoK, alcalosis y SRAA suprimido."
+   },
+   "distractors": [
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Bartter es normotenso con renina y aldosterona ALTAS.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiperaldosteronismo primario",
+     "why": "Aquí la aldosterona estaría ALTA con renina baja.",
+     "plausibility": 3
+    },
+    {
+     "text": "Estenosis de la arteria renal",
+     "why": "Renina y aldosterona ALTAS (hiperaldosteronismo 2.º).",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Gitelman",
+     "why": "Es normotenso, con hipoMg y renina alta.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Canal ENaC hiperactivo: no necesita aldosterona.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q17",
+   "difficulty": 2,
+   "topic": "DI nefrogénica",
+   "stem": "Paciente bipolar tratado con litio con poliuria, sed intensa y Na 150. Tras la restricción hídrica la uOsm no sube y tampoco cambia con desmopresina. Tratamiento:",
+   "answer": {
+    "text": "Asegurar volemia + tiazidas",
+    "why": "DI nefrogénica (litio, anfotericina B, genética V2/AQP2): volemia + tiazidas, que bloquean la reabsorción de ClNa en el TCD → contracción de volumen → más reabsorción proximal → menos agua libre."
+   },
+   "distractors": [
+    {
+     "text": "Desmopresina a dosis altas",
+     "why": "El colector no responde a la ADH (DI nefrogénica): la desmopresina no sirve.",
+     "plausibility": 3
+    },
+    {
+     "text": "Restricción hídrica estricta",
+     "why": "Empeoraría la deshidratación hipernatrémica.",
+     "plausibility": 1
+    },
+    {
+     "text": "Suero salino hipertónico",
+     "why": "Agravaría la hipernatremia.",
+     "plausibility": 1
+    },
+    {
+     "text": "Suspender el litio y dar desmopresina",
+     "why": "Retirar el litio puede ayudar, pero la desmopresina no actúa en la DI nefrogénica.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Si la desmopresina no hace nada, el problema es renal.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q18",
+   "difficulty": 3,
+   "topic": "Raquitismo hipofosfatémico",
+   "stem": "En el raquitismo hipofosfatémico ligado al X el mecanismo es:",
+   "answer": {
+    "text": "Acumulación de FGF-23 por fallo en su degradación → efecto fosfatúrico",
+    "why": "El FGF-23 no se degrada → hiperfosfaturia → hipofosfatemia. Se trata con fosfato oral."
+   },
+   "distractors": [
+    {
+     "text": "Déficit de vitamina D en la dieta",
+     "why": "Ese es el raquitismo carencial, no una fosfaturia renal.",
+     "plausibility": 2
+    },
+    {
+     "text": "Defecto del cotransportador Na-HCO₃",
+     "why": "Es la ATR II primaria.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hipercalciuria idiopática",
+     "why": "No causa raquitismo hipofosfatémico.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiperparatiroidismo primario",
+     "why": "Es causa secundaria de fosfaturia, no el mecanismo del raquitismo ligado al X.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Una hormona fosfatúrica que no se degrada.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q19",
+   "difficulty": 1,
+   "topic": "Hipouricemia renal",
+   "stem": "Hipouricemia renal hereditaria. ¿Cuál es correcto?",
+   "answer": {
+    "text": "Uricemia < 2 mg/dl con uricosuria > 700 mg/día y tendencia a nefrolitiasis",
+    "why": "Fallo del transportador de urato del TCP; puede ser aislada o con Fanconi; tiende a la litiasis úrica."
+   },
+   "distractors": [
+    {
+     "text": "Uricemia alta con gota",
+     "why": "Al contrario: el ácido úrico en sangre está BAJO.",
+     "plausibility": 1
+    },
+    {
+     "text": "Se debe a un defecto del túbulo colector",
+     "why": "El transportador afectado es del túbulo PROXIMAL.",
+     "plausibility": 2
+    },
+    {
+     "text": "Se trata con alopurinol de por vida",
+     "why": "Se trata como la litiasis úrica: líquidos y aumentar la solubilidad (alcalinizar).",
+     "plausibility": 2
+    },
+    {
+     "text": "Se asocia a gota tofácea",
+     "why": "Con el urato bajo en sangre no hay gota.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Ácido úrico bajo en sangre, alto en orina.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q20",
+   "difficulty": 2,
+   "topic": "Bartter: tratamiento",
+   "stem": "¿Cuál de estos fármacos NO forma parte del tratamiento del síndrome de Bartter?",
+   "answer": {
+    "text": "Furosemida",
+    "why": "Es la respuesta: Bartter es como tomar furosemida de forma crónica (defecto en la rama ascendente gruesa); empeoraría la hipoK y la alcalosis."
+   },
+   "distractors": [
+    {
+     "text": "AINEs",
+     "why": "Sí: reducen las prostaglandinas, muy elevadas en Bartter.",
+     "plausibility": 2
+    },
+    {
+     "text": "Antialdosterónicos",
+     "why": "Sí: frenan la pérdida de K.",
+     "plausibility": 2
+    },
+    {
+     "text": "IECA/ARA II",
+     "why": "Sí: bloquean el SRAA activado.",
+     "plausibility": 2
+    },
+    {
+     "text": "Suplementos de magnesio",
+     "why": "Sí se usan: la hipoMg es frecuente.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Bartter ya es como tomar este diurético.",
+   "type": "mcq",
+   "polarity": "negative"
+  },
+  {
+   "id": "nefro-t12-q21",
+   "difficulty": 1,
+   "topic": "Hipomagnesemia",
+   "stem": "Hipomagnesemia. ¿Qué afirmación es correcta según el tema?",
+   "answer": {
+    "text": "Se define como Mg < 1,4 mg/dl y su clínica se parece a la hipocalcemia (tetania, convulsiones)",
+    "why": "Mg < 1,4 mg/dl; favorece la hipocalcemia. Causas: NTI, trasplante, Gitelman, diuréticos, ciclosporina, omeprazol, alcohol. Tto: Mg oral."
+   },
+   "distractors": [
+    {
+     "text": "Los IBP (omeprazol) la protegen",
+     "why": "Al contrario: los IBP son causa de hipomagnesemia.",
+     "plausibility": 2
+    },
+    {
+     "text": "Siempre es de causa genética",
+     "why": "Hay causas primarias y secundarias.",
+     "plausibility": 1
+    },
+    {
+     "text": "Se trata con tiazidas",
+     "why": "Las tiazidas pueden causarla (aumentan la magnesiuria).",
+     "plausibility": 1
+    },
+    {
+     "text": "Se define como Mg < 2,5 mg/dl",
+     "why": "El punto de corte del tema es 1,4 mg/dl.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Su clínica recuerda a la hipocalcemia.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t12-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "ATR: diagnóstico",
+   "polarity": "positive",
+   "stem": "¿Qué trastorno ácido-base presenta?",
+   "answer": {
+    "text": "Acidosis metabólica con anión gap normal (hiperclorémica)",
+    "why": "AG = 138 − (114 + 14) = 10: normal. pCO₂ esperada (Winter) = 1,5 × 14 + 8 = 29 ± 2: compensación adecuada."
+   },
+   "distractors": [
+    {
+     "text": "Acidosis metabólica con AG normal y acidosis respiratoria asociada",
+     "why": "La pCO₂ de 29 es justo la esperada por Winter: no hay trastorno respiratorio añadido.",
+     "plausibility": 3
+    },
+    {
+     "text": "Acidosis metabólica con AG elevado",
+     "why": "El AG es 10, normal.",
+     "plausibility": 2
+    },
+    {
+     "text": "Acidosis con AG elevado y alcalosis respiratoria",
+     "why": "Ni el AG está alto ni la pCO₂ es menor de lo esperado.",
+     "plausibility": 2
+    },
+    {
+     "text": "Alcalosis metabólica",
+     "why": "El pH y el HCO₃⁻ están bajos.",
+     "plausibility": 1
+    },
+    {
+     "text": "Acidosis respiratoria",
+     "why": "La pCO₂ está baja, no alta.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Calcula el AG y aplica Winter.",
+   "case": "caso-atr",
+   "step": 1
+  },
+  {
+   "id": "nefro-t12-q23",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "ATR: diagnóstico",
+   "polarity": "positive",
+   "stem": "¿Cuál es la causa más probable?",
+   "answer": {
+    "text": "ATR distal tipo I secundaria a síndrome de Sjögren",
+    "why": "Sjögren + hipoK + pH urinario > 5,3 con acidosis + nefrocalcinosis e hipocitraturia + AG urinario positivo (40 + 35 − 45 = +30): ATR distal."
+   },
+   "distractors": [
+    {
+     "text": "ATR proximal tipo II",
+     "why": "La proximal acidifica bien la orina (pH < 5,3) y no da nefrocalcinosis.",
+     "plausibility": 3
+    },
+    {
+     "text": "ATR tipo IV",
+     "why": "Cursa con HIPERpotasemia.",
+     "plausibility": 2
+    },
+    {
+     "text": "Diarrea crónica",
+     "why": "El AG urinario sería negativo; aquí es +30.",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Fanconi",
+     "why": "No hay glucosuria ni datos de disfunción proximal global.",
+     "plausibility": 1
+    },
+    {
+     "text": "Acidosis de la insuficiencia renal crónica",
+     "why": "La creatinina es normal.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Sequedad ocular y bucal + orina que no se acidifica.",
+   "case": "caso-atr",
+   "step": 2
+  },
+  {
+   "id": "nefro-t12-q24",
+   "type": "mcq",
+   "difficulty": 3,
+   "topic": "ATR: tratamiento",
+   "polarity": "negative",
+   "stem": "En esta paciente, ¿cuál es FALSA?",
+   "answer": {
+    "text": "Necesitará bicarbonato a dosis de 10–20 mEq/kg/día",
+    "why": "Falsa: esas dosis altas son de la ATR proximal. En la distal bastan 1–3 mEq/kg/día."
+   },
+   "distractors": [
+    {
+     "text": "El AG urinario es positivo",
+     "why": "Cierta: +30, no se excreta NH₄⁺.",
+     "plausibility": 2
+    },
+    {
+     "text": "La hipocitraturia favorece la litiasis",
+     "why": "Cierta: el citrato inhibe la cristalización del calcio.",
+     "plausibility": 2
+    },
+    {
+     "text": "Tras sobrecarga ácida el pH urinario seguirá > 5,3",
+     "why": "Cierta: es el defecto de la ATR distal.",
+     "plausibility": 3
+    },
+    {
+     "text": "Debe recibir suplementos de potasio",
+     "why": "Cierta: tiene hipoK.",
+     "plausibility": 2
+    },
+    {
+     "text": "El citrato potásico corrige a la vez la acidosis y la hipopotasemia",
+     "why": "Cierta.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "¿Qué ATR pierde mucho bicarbonato?",
+   "case": "caso-atr",
+   "step": 3
+  },
+  {
+   "id": "nefro-t12-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Bartter y Gitelman",
+   "polarity": "positive",
+   "stem": "¿Cuál es el diagnóstico más probable?",
+   "answer": {
+    "text": "Síndrome de Gitelman",
+    "why": "Alcalosis + hipoK + hipoMg grave + hipocalciuria con TA baja y sin diuréticos: Gitelman."
+   },
+   "distractors": [
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Calciuria normal o alta, no baja; el hipoMg es leve.",
+     "plausibility": 3
+    },
+    {
+     "text": "Vómitos ocultos",
+     "why": "El Cl urinario estaría bajo; aquí es 80.",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Liddle",
+     "why": "Cursa con HTA y renina/aldosterona suprimidas.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiperaldosteronismo primario",
+     "why": "HTA con renina suprimida.",
+     "plausibility": 1
+    },
+    {
+     "text": "ATR distal tipo I",
+     "why": "Da acidosis, no alcalosis.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Mira el Mg y el calcio en orina.",
+   "case": "caso-gitelman",
+   "step": 1
+  },
+  {
+   "id": "nefro-t12-q26",
+   "type": "mcq",
+   "difficulty": 3,
+   "topic": "Bartter y Gitelman",
+   "polarity": "positive",
+   "stem": "¿Dónde está el defecto y cuál es el tratamiento principal?",
+   "answer": {
+    "text": "Cotransportador NaCl del túbulo contorneado distal; sales de magnesio (± K)",
+    "why": "Gitelman = mutación del cotransportador NaCl sensible a tiazidas del TCD. Se trata con Mg (y K)."
+   },
+   "distractors": [
+    {
+     "text": "Cotransportador Na-K-2Cl del asa; AINEs",
+     "why": "Es el Bartter.",
+     "plausibility": 3
+    },
+    {
+     "text": "ENaC del túbulo colector; amilorida",
+     "why": "Es el Liddle.",
+     "plausibility": 2
+    },
+    {
+     "text": "Receptor V2 del colector; tiazidas",
+     "why": "Es la DI nefrogénica.",
+     "plausibility": 1
+    },
+    {
+     "text": "Cotransportador Na-HCO₃ proximal; bicarbonato",
+     "why": "Es la ATR II.",
+     "plausibility": 1
+    },
+    {
+     "text": "Canal de Cl del asa; furosemida",
+     "why": "La furosemida empeoraría cualquier pérdida salina.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Se comporta como tomar tiazidas de forma crónica.",
+   "case": "caso-gitelman",
+   "step": 2
+  },
+  {
+   "id": "nefro-t12-q27",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "Clasificación",
+   "polarity": "negative",
+   "stem": "¿Cuál NO se debe a un defecto del túbulo proximal?",
+   "answer": {
+    "text": "Síndrome de Liddle",
+    "why": "Liddle afecta al ENaC del túbulo colector."
+   },
+   "distractors": [
+    {
+     "text": "Síndrome de Fanconi",
+     "why": "Proximal.",
+     "plausibility": 1
+    },
+    {
+     "text": "Cistinuria",
+     "why": "Proximal (aminoácidos dibásicos).",
+     "plausibility": 2
+    },
+    {
+     "text": "Glucosuria renal familiar",
+     "why": "Proximal (SGLT2).",
+     "plausibility": 2
+    },
+    {
+     "text": "ATR tipo II",
+     "why": "Proximal.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hipouricemia renal",
+     "why": "Proximal (transportador de urato).",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Una de ellas tiene HTA."
+  },
+  {
+   "id": "nefro-t12-q28",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "Fanconi: causas",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es causa de síndrome de Fanconi?",
+   "answer": {
+    "text": "Litio",
+    "why": "El litio causa diabetes insípida nefrogénica."
+   },
+   "distractors": [
+    {
+     "text": "Tenofovir",
+     "why": "Causa secundaria clásica.",
+     "plausibility": 2
+    },
+    {
+     "text": "Ifosfamida",
+     "why": "Causa secundaria.",
+     "plausibility": 2
+    },
+    {
+     "text": "Mieloma (cadenas ligeras)",
+     "why": "Causa secundaria por disproteinemia.",
+     "plausibility": 3
+    },
+    {
+     "text": "Cistinosis",
+     "why": "Causa hereditaria más frecuente en niños.",
+     "plausibility": 2
+    },
+    {
+     "text": "Enfermedad de Wilson",
+     "why": "Causa hereditaria.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "¿Qué fármaco afecta al colector y no al proximal?"
+  },
+  {
+   "id": "nefro-t12-q29",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "ATR IV",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es causa de ATR tipo IV?",
+   "answer": {
+    "text": "Acetazolamida",
+    "why": "La acetazolamida inhibe la anhidrasa carbónica proximal: causa ATR tipo II."
+   },
+   "distractors": [
+    {
+     "text": "Diabetes mellitus",
+     "why": "Hipoaldosteronismo hiporreninémico.",
+     "plausibility": 2
+    },
+    {
+     "text": "IECA o ARA II",
+     "why": "Bloquean el SRAA.",
+     "plausibility": 2
+    },
+    {
+     "text": "Trimetoprim",
+     "why": "Bloquea el ENaC.",
+     "plausibility": 3
+    },
+    {
+     "text": "Espironolactona",
+     "why": "Antialdosterónico.",
+     "plausibility": 1
+    },
+    {
+     "text": "Tacrolimus",
+     "why": "Causa ATR IV.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Una actúa en el túbulo proximal."
+  },
+  {
+   "id": "nefro-t12-q30",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Cistinosis",
+   "polarity": "negative",
+   "stem": "Sobre la cistinosis, ¿cuál es FALSA?",
+   "answer": {
+    "text": "Se trata alcalinizando la orina y con D-penicilamina",
+    "why": "Ese es el tratamiento de la cistinuria. La cistinosis se trata con cisteamina."
+   },
+   "distractors": [
+    {
+     "text": "Es autosómica recesiva",
+     "why": "Cierta.",
+     "plausibility": 1
+    },
+    {
+     "text": "El gen afectado es CTNS",
+     "why": "Cierta.",
+     "plausibility": 2
+    },
+    {
+     "text": "La cistina se acumula en los lisosomas",
+     "why": "Cierta.",
+     "plausibility": 2
+    },
+    {
+     "text": "El Fanconi suele ser la primera manifestación",
+     "why": "Cierta.",
+     "plausibility": 3
+    },
+    {
+     "text": "El trasplante renal no corrige la afectación extrarrenal",
+     "why": "Cierta.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "No la confundas con la cistinuria."
+  },
+  {
+   "id": "nefro-t12-q31",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Liddle",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es propio del síndrome de Liddle?",
+   "answer": {
+    "text": "Renina y aldosterona elevadas",
+    "why": "En Liddle el ENaC está hiperactivo sin aldosterona: renina y aldosterona están SUPRIMIDAS."
+   },
+   "distractors": [
+    {
+     "text": "Hipertensión arterial",
+     "why": "Propio.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hipopotasemia",
+     "why": "Propio.",
+     "plausibility": 2
+    },
+    {
+     "text": "Alcalosis metabólica",
+     "why": "Propio.",
+     "plausibility": 2
+    },
+    {
+     "text": "Respuesta a amilorida o triamtereno",
+     "why": "Propio: bloquean el ENaC.",
+     "plausibility": 3
+    },
+    {
+     "text": "Herencia autosómica dominante",
+     "why": "Propio.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "¿Qué hace el SRAA cuando hay expansión de volumen?"
+  },
+  {
+   "id": "nefro-t12-q32",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "DI nefrogénica",
+   "polarity": "positive",
+   "stem": "Sobre la diabetes insípida nefrogénica, señale la correcta:",
+   "answer": {
+    "special": "all",
+    "why": "Las cuatro afirmaciones son ciertas."
+   },
+   "distractors": [
+    {
+     "text": "Puede deberse a mutaciones del receptor V2 o de la AQP2",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "El litio es una causa adquirida frecuente",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "No responde a la desmopresina",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "Las tiazidas reducen la poliuria",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "special": "none",
+     "why": "Todas las afirmaciones son ciertas.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Comprueba cada afirmación por separado."
+  },
+  {
+   "id": "nefro-t12-q33",
+   "type": "match",
+   "difficulty": 2,
+   "topic": "Tratamientos",
+   "stem": "Relaciona cada tubulopatía con su tratamiento característico:",
+   "pairs": [
+    {
+     "left": "Cistinosis",
+     "right": "Cisteamina"
+    },
+    {
+     "left": "Síndrome de Gitelman",
+     "right": "Sales de magnesio"
+    },
+    {
+     "left": "ATR tipo IV",
+     "right": "Fludrocortisona"
+    },
+    {
+     "left": "Síndrome de Gordon",
+     "right": "Tiazidas a dosis bajas"
+    },
+    {
+     "left": "Cistinuria",
+     "right": "Alcalinizar la orina (citrato potásico)"
+    }
+   ],
+   "why": "Cisteamina saca la cistina del lisosoma; Mg en Gitelman; mineralocorticoide en el hipoaldosteronismo; tiazidas bloquean el NaCl sobreexpresado en Gordon; la cistina es más soluble en orina alcalina.",
+   "hint": "Cada tratamiento corrige justo lo que falta o sobra."
+  },
+  {
+   "id": "nefro-t12-q34",
+   "type": "order",
+   "difficulty": 1,
+   "topic": "Clasificación",
+   "stem": "Ordena estas tubulopatías según el segmento afectado, del glomérulo al túbulo colector:",
+   "items": [
+    "Síndrome de Fanconi (túbulo proximal)",
+    "Síndrome de Bartter (rama ascendente gruesa)",
+    "Síndrome de Gitelman (túbulo contorneado distal)",
+    "Síndrome de Liddle (túbulo colector)"
+   ],
+   "why": "Proximal → asa de Henle → túbulo contorneado distal → colector.",
+   "hint": "Sigue el recorrido del filtrado."
+  },
+  {
+   "id": "nefro-t12-q35",
+   "type": "open",
+   "difficulty": 2,
+   "topic": "ATR: diagnóstico",
+   "stem": "Explica cómo distinguirías una ATR proximal (tipo II) de una distal (tipo I): pruebas y resultados esperados.",
+   "modelAnswer": "Ambas son acidosis hiperclorémicas con AG normal e hipoK. Sobrecarga de bicarbonato IV: en la proximal el umbral está bajo (< 20 mEq/L) y la EF de HCO₃⁻ es > 15%; en la distal el umbral es normal. Sobrecarga ácida (ClNH₄): en la proximal el pH urinario baja de 5,3; en la distal sigue > 5,3. Además, la distal tiene AG urinario positivo, hipocitraturia, nefrocalcinosis y litiasis; la proximal suele asociarse a Fanconi y necesita mucho más bicarbonato (10–20 vs 1–3 mEq/kg/día).",
+   "keyPoints": [
+    "Sobrecarga de bicarbonato: umbral < 20 y EF HCO₃⁻ > 15% en la proximal",
+    "Sobrecarga ácida: pH urinario > 5,3 en la distal",
+    "Distal: nefrocalcinosis, hipocitraturia y AG urinario positivo",
+    "Proximal: asociación con Fanconi y dosis de álcali mucho mayores"
+   ],
+   "hint": "Hay dos pruebas de sobrecarga."
+  },
+  {
+   "id": "nefro-t12-q36",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "Bartter y Gitelman",
+   "polarity": "positive",
+   "stem": "En el esquema de la nefrona, ¿qué segmento está alterado en el síndrome de Bartter?",
+   "answer": {
+    "text": "Segmento 2",
+    "why": "El 2 es la rama ascendente gruesa del asa de Henle (cotransportador Na-K-2Cl), el segmento del Bartter."
+   },
+   "distractors": [
+    {
+     "text": "Segmento 1",
+     "why": "Es el túbulo proximal (Fanconi, ATR II).",
+     "plausibility": 2
+    },
+    {
+     "text": "Segmento 3",
+     "why": "Es el túbulo contorneado distal (Gitelman).",
+     "plausibility": 3
+    },
+    {
+     "text": "Segmento 4",
+     "why": "Es el túbulo colector (Liddle, DI nefrogénica).",
+     "plausibility": 2
+    },
+    {
+     "text": "El glomérulo (círculo sin número)",
+     "why": "El Bartter es una tubulopatía, no una enfermedad glomerular.",
+     "plausibility": 1
+    },
+    {
+     "special": "none",
+     "why": "El segmento 2 sí corresponde al Bartter.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Bartter = como tomar furosemida.",
+   "image": {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMzAwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjMwMCI+PHJlY3Qgd2lkdGg9IjQyMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNGRkZGRkYiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjYwIiByPSIzMCIgZmlsbD0iI0VDRUFGRSIgc3Ryb2tlPSIjNEIzRkUwIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNzAgMzAgQyAxMTAgMjAgMTUwIDQwIDE0MCA3MCBDIDEzMCAxMDAgMTcwIDExMCAxNzUgODAgQyAxODAgNTUgMjE1IDU1IDIxNSA4NSBMIDIxNSAyNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRCM0ZFMCIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjE1IDI0MCBDIDIxNSAyNzUgMjU1IDI3NSAyNTUgMjQwIEwgMjU1IDExMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkY2REI1IiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjU1IDExMCBDIDI1NSA3MCAzMDAgNjAgMzEwIDg1IEMgMzIwIDExMCAzNDAgMTAwIDM0MCA3MCBMIDM0MCA1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUZBMEU2IiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zNDAgNTAgTCAzODAgNTAgTCAzODAgMjg1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRkI1OEMiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjQ1IiByPSIxNSIgZmlsbD0iIzEyMTQyQiIvPjx0ZXh0IHg9IjE1MCIgeT0iNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNGRkZGRkYiPjE8L3RleHQ+PGNpcmNsZSBjeD0iMjc1IiBjeT0iMTkwIiByPSIxNSIgZmlsbD0iIzEyMTQyQiIvPjx0ZXh0IHg9IjI3NSIgeT0iMTk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE1IiBmaWxsPSIjRkZGRkZGIj4yPC90ZXh0PjxjaXJjbGUgY3g9IjMxOCIgY3k9IjEyMCIgcj0iMTUiIGZpbGw9IiMxMjE0MkIiLz48dGV4dCB4PSIzMTgiIHk9IjEyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNSIgZmlsbD0iI0ZGRkZGRiI+MzwvdGV4dD48Y2lyY2xlIGN4PSIzOTgiIGN5PSIyMjAiIHI9IjE1IiBmaWxsPSIjMTIxNDJCIi8+PHRleHQgeD0iMzk4IiB5PSIyMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNGRkZGRkYiPjQ8L3RleHQ+PC9zdmc+",
+    "alt": "Esquema de una nefrona con cuatro segmentos numerados: 1 túbulo proximal, 2 rama ascendente gruesa del asa, 3 túbulo contorneado distal, 4 túbulo colector",
+    "caption": "Segmentos numerados de la nefrona"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "nefro-t12-c01",
+   "type": "basic",
+   "topic": "Síndrome de Fanconi",
+   "front": "Síndrome de Fanconi: componentes",
+   "back": "Glucosuria normoglucémica, aminoaciduria, fosfaturia (raquitismo), ATR II, proteinuria tubular, hipoK, hipouricemia, poliuria."
+  },
+  {
+   "id": "nefro-t12-c02",
+   "type": "cloze",
+   "topic": "Fanconi: causas",
+   "text": "Causas farmacológicas de Fanconi: {{c1::tenofovir}}, {{c2::cisplatino}} e {{c3::ifosfamida}}.",
+   "extra": "También cidofovir, didanosina, mieloma, metales y ácido aristolóquico."
+  },
+  {
+   "id": "nefro-t12-c03",
+   "type": "cloze",
+   "topic": "Cistinuria",
+   "text": "Cistinuria: defecto de los aminoácidos dibásicos {{c1::cistina, ornitina, lisina y arginina}} (COLA).",
+   "extra": "Cálculos hexagonales, amarillentos, radiotransparentes; tratamiento: agua + alcalinizar."
+  },
+  {
+   "id": "nefro-t12-c04",
+   "type": "basic",
+   "topic": "Cistinuria",
+   "front": "Dato que no cuadra: «litiasis de cistina a pH alcalino»",
+   "back": "Al revés: la cistina precipita en orina ÁCIDA, por eso se alcaliniza."
+  },
+  {
+   "id": "nefro-t12-c05",
+   "type": "cloze",
+   "topic": "Cistinosis",
+   "text": "Cistinosis: gen {{c1::CTNS}}, depósito en {{c2::lisosomas}}, tratamiento con {{c3::cisteamina}}.",
+   "extra": "Sin tratamiento, diálisis hacia los 9 años."
+  },
+  {
+   "id": "nefro-t12-c06",
+   "type": "basic",
+   "topic": "ATR: diagnóstico",
+   "front": "ATR II frente a ATR I: las dos pruebas",
+   "back": "Sobrecarga de bicarbonato: umbral < 20 y EF HCO₃ > 15% → proximal. Sobrecarga ácida: pH urinario > 5,3 → distal."
+  },
+  {
+   "id": "nefro-t12-c07",
+   "type": "cloze",
+   "topic": "ATR IV",
+   "text": "ATR IV: hipoaldosteronismo con {{c1::hiperpotasemia}} y pH urinario {{c2::< 5,5}}; se trata con {{c3::fludrocortisona}}.",
+   "extra": ""
+  },
+  {
+   "id": "nefro-t12-c08",
+   "type": "basic",
+   "topic": "Bartter y Gitelman",
+   "front": "Bartter vs Gitelman vs Liddle",
+   "back": "Bartter: normotenso, SRAA alto, normo/hipercalciuria. Gitelman: hipoMg grave + hipocalciuria. Liddle: HTA con renina y aldosterona suprimidas."
+  },
+  {
+   "id": "nefro-t12-c09",
+   "type": "cloze",
+   "topic": "Pseudohipoaldosteronismo",
+   "text": "Síndrome de Gordon: HTA + {{c1::hiperpotasemia}} con renina baja; responde a {{c2::tiazidas}}.",
+   "extra": ""
+  },
+  {
+   "id": "nefro-t12-c10",
+   "type": "basic",
+   "topic": "DI nefrogénica",
+   "front": "Dato que no cuadra: «las tiazidas bloquean el ClNa en el asa de Henle»",
+   "back": "Las tiazidas actúan en el túbulo contorneado distal."
+  }
+ ]
+}

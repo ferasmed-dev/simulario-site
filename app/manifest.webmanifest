@@ -1,0 +1,11 @@
+{
+  "name": "Simulario",
+  "short_name": "Simulario",
+  "description": "Tu mochila de estudio: temas como web, examen y simulación.",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#F5F6FB",
+  "theme_color": "#4B3FE0",
+  "lang": "es",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

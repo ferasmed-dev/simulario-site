@@ -1,0 +1,396 @@
+{
+ "schema": "simulario/sim@1",
+ "title": "Natremia, osmolalidad y potasio",
+ "summary": "Mueve el sodio, la glucosa, la orina y el volumen extracelular y mira cómo cambia la osmolalidad y qué diagnóstico sugiere el algoritmo de la hiponatremia. Incluye el déficit de agua y el efecto esperado de un litro de suero salino al 3 %.",
+ "inputs": [
+  {
+   "key": "na",
+   "label": "Na plasmático",
+   "unit": "mEq/L",
+   "min": 100,
+   "max": 175,
+   "step": 1,
+   "value": 140,
+   "normal": [
+    135,
+    145
+   ],
+   "help": "Sodio sérico"
+  },
+  {
+   "key": "glu",
+   "label": "Glucosa",
+   "unit": "mg/dl",
+   "min": 50,
+   "max": 1200,
+   "step": 10,
+   "value": 100,
+   "normal": [
+    70,
+    110
+   ]
+  },
+  {
+   "key": "urea",
+   "label": "Urea",
+   "unit": "mg/dl",
+   "min": 10,
+   "max": 300,
+   "step": 2,
+   "value": 30,
+   "normal": [
+    15,
+    45
+   ]
+  },
+  {
+   "key": "osm_med",
+   "label": "Osmolalidad medida",
+   "unit": "mOsm/kg",
+   "min": 240,
+   "max": 380,
+   "step": 1,
+   "value": 290,
+   "normal": [
+    280,
+    295
+   ]
+  },
+  {
+   "key": "uosm",
+   "label": "Osmolalidad urinaria",
+   "unit": "mOsm/kg",
+   "min": 50,
+   "max": 1200,
+   "step": 10,
+   "value": 500
+  },
+  {
+   "key": "una",
+   "label": "Na urinario",
+   "unit": "mEq/L",
+   "min": 5,
+   "max": 200,
+   "step": 1,
+   "value": 60
+  },
+  {
+   "key": "vec",
+   "label": "Volumen extracelular (−2 bajo · 0 normal · +2 alto)",
+   "unit": "",
+   "min": -2,
+   "max": 2,
+   "step": 1,
+   "value": 0
+  },
+  {
+   "key": "urato",
+   "label": "Ácido úrico",
+   "unit": "mg/dl",
+   "min": 1,
+   "max": 10,
+   "step": 0.1,
+   "value": 5,
+   "normal": [
+    3.5,
+    7
+   ]
+  },
+  {
+   "key": "k",
+   "label": "Potasio",
+   "unit": "mEq/L",
+   "min": 1.5,
+   "max": 8.5,
+   "step": 0.1,
+   "value": 4.2,
+   "normal": [
+    3.5,
+    5
+   ]
+  },
+  {
+   "key": "peso",
+   "label": "Peso",
+   "unit": "kg",
+   "min": 40,
+   "max": 120,
+   "step": 1,
+   "value": 70
+  }
+ ],
+ "outputs": [
+  {
+   "key": "posm",
+   "label": "Osmolalidad calculada",
+   "unit": "mOsm/kg",
+   "expr": "2*na + glu/18 + urea/6",
+   "normal": [
+    280,
+    295
+   ],
+   "digits": 0,
+   "help": "2 × Na + glucosa/18 + urea/6"
+  },
+  {
+   "key": "tonic",
+   "label": "Osmolalidad eficaz (tonicidad)",
+   "unit": "mOsm/kg",
+   "expr": "2*na + glu/18",
+   "normal": [
+    275,
+    290
+   ],
+   "digits": 0,
+   "help": "La urea atraviesa membranas: no mueve agua"
+  },
+  {
+   "key": "gap",
+   "label": "Hiato osmolar",
+   "unit": "mOsm/kg",
+   "expr": "osm_med - posm",
+   "normal": [
+    -10,
+    10
+   ],
+   "digits": 0
+  },
+  {
+   "key": "nacorr",
+   "label": "Na corregido por glucosa",
+   "unit": "mEq/L",
+   "expr": "na + 1.6*max(glu-100,0)/100",
+   "normal": [
+    135,
+    145
+   ],
+   "digits": 1
+  },
+  {
+   "key": "deficit",
+   "label": "Déficit de agua libre",
+   "unit": "L",
+   "expr": "na > 145 ? 0.6*peso*(na/140 - 1) : 0",
+   "digits": 1
+  },
+  {
+   "key": "ss3",
+   "label": "Δ Na por 1 L de SS 3 %",
+   "unit": "mEq/L",
+   "expr": "(513 - na)/(0.6*peso + 1)",
+   "digits": 1,
+   "help": "Fórmula de Adrogué-Madias"
+  }
+ ],
+ "rules": [
+  {
+   "when": "na < 135 && tonic >= 275",
+   "tone": "info",
+   "text": "Hiponatremia no hipotónica: busca hiperglucemia, manitol o glicina (RTU), o pseudohiponatremia por lípidos o proteínas. No es un exceso de agua."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm < 100",
+   "tone": "warn",
+   "text": "Hiponatremia hipotónica con ADH suprimida (uOsm < 100): polidipsia primaria, potomanía de cerveza o dieta de «té y tostadas»."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm >= 100 && vec < 0 && una < 20",
+   "tone": "warn",
+   "text": "VEC bajo con uNa < 20: pérdidas extrarrenales (vómitos, diarrea, tercer espacio). Tratamiento: suero salino 0,9 %."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm >= 100 && vec < 0 && una >= 20",
+   "tone": "warn",
+   "text": "VEC bajo con uNa > 20: pérdidas renales (diuréticos, insuficiencia suprarrenal, nefropatía pierde-sal)."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm >= 100 && vec == 0 && una >= 20 && urato < 4",
+   "tone": "warn",
+   "text": "Euvolemia, orina concentrada, uNa > 20 y urato < 4: compatible con SIADH. Descarta hipotiroidismo, déficit de glucocorticoides y tiazidas."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm >= 100 && vec == 0 && !(una >= 20 && urato < 4)",
+   "tone": "info",
+   "text": "Hiponatremia euvolémica: piensa en SIADH, hipotiroidismo, déficit de glucocorticoides o tiazidas; completa uNa y urato."
+  },
+  {
+   "when": "na < 135 && tonic < 275 && uosm >= 100 && vec > 0",
+   "tone": "warn",
+   "text": "VEC alto: insuficiencia cardiaca, cirrosis o síndrome nefrótico (uNa < 20), o insuficiencia renal (uNa > 20). Restricción de agua y diurético de asa."
+  },
+  {
+   "when": "na < 125",
+   "tone": "warn",
+   "text": "Na < 125: si hay síntomas neurológicos, suero salino 3 % en bolos de 100 ml (hasta 3) buscando +4–6 mEq/L. En la crónica no superes 10 mEq/L en 24 h."
+  },
+  {
+   "when": "na < 135 && k < 3.5",
+   "tone": "warn",
+   "text": "Hipopotasemia asociada: aumenta el riesgo de desmielinización osmótica; corrige el sodio aún más despacio (≤ 8 mEq/L/día)."
+  },
+  {
+   "when": "na > 145",
+   "tone": "warn",
+   "text": "Hipernatremia: falta agua libre. Repón el déficit con agua oral o soluciones hipotónicas en unas 48 h."
+  },
+  {
+   "when": "na > 145 && uosm < 300",
+   "tone": "info",
+   "text": "Hipernatremia con orina diluida: diabetes insípida (central si responde a desmopresina; nefrogénica si no)."
+  },
+  {
+   "when": "gap > 10",
+   "tone": "warn",
+   "text": "Hiato osmolar > 10: hay osmoles no medidos (metanol, etilenglicol, manitol, alcohol)."
+  },
+  {
+   "when": "k > 5.5",
+   "tone": "warn",
+   "text": "Hiperpotasemia: haz un ECG. Si hay cambios, gluconato cálcico IV primero; después insulina con glucosa y β2-agonistas."
+  },
+  {
+   "when": "k < 3.5",
+   "tone": "warn",
+   "text": "Hipopotasemia: busca pérdidas renales o digestivas (K urinario). Por vía IV, ≤ 10 mEq/h y nunca en bolo."
+  },
+  {
+   "when": "na >= 135 && na <= 145 && k >= 3.5 && k <= 5.5 && gap <= 10",
+   "tone": "ok",
+   "text": "Natremia, potasio y osmolalidad dentro de la normalidad."
+  }
+ ],
+ "presets": [
+  {
+   "key": "siadh",
+   "label": "SIADH",
+   "values": {
+    "na": 124,
+    "uosm": 450,
+    "una": 45,
+    "vec": 0,
+    "urato": 3,
+    "osm_med": 255
+   },
+   "explain": "Euvolemia, orina concentrada y natriuresis con urato bajo."
+  },
+  {
+   "key": "hiperglu",
+   "label": "Hiperglucemia",
+   "values": {
+    "na": 128,
+    "glu": 600,
+    "osm_med": 300
+   },
+   "explain": "La glucosa saca agua de las células: Na bajo con osmolalidad alta."
+  },
+  {
+   "key": "polidipsia",
+   "label": "Polidipsia",
+   "values": {
+    "na": 126,
+    "uosm": 70,
+    "una": 15,
+    "osm_med": 258
+   },
+   "explain": "La ADH está suprimida y la orina sale máximamente diluida."
+  },
+  {
+   "key": "diarrea",
+   "label": "Diarrea",
+   "values": {
+    "na": 129,
+    "vec": -2,
+    "una": 10,
+    "uosm": 550,
+    "k": 3,
+    "osm_med": 266
+   },
+   "explain": "Hipovolemia con riñón ahorrador de sodio."
+  },
+  {
+   "key": "tiazidas",
+   "label": "Tiazidas",
+   "values": {
+    "na": 127,
+    "vec": -1,
+    "una": 45,
+    "uosm": 400,
+    "k": 3.1,
+    "osm_med": 262
+   },
+   "explain": "Pérdida renal de sal con hipopotasemia."
+  },
+  {
+   "key": "ic",
+   "label": "Insuficiencia cardiaca",
+   "values": {
+    "na": 128,
+    "vec": 2,
+    "una": 12,
+    "uosm": 420,
+    "osm_med": 266
+   },
+   "explain": "VEC alto con volumen circulante eficaz bajo: ADH y aldosterona activadas."
+  },
+  {
+   "key": "di",
+   "label": "Diabetes insípida",
+   "values": {
+    "na": 156,
+    "uosm": 110,
+    "vec": -1,
+    "una": 30,
+    "osm_med": 318
+   },
+   "explain": "Hipernatremia con orina diluida."
+  },
+  {
+   "key": "hiperk",
+   "label": "Hiperpotasemia",
+   "values": {
+    "k": 7.1
+   },
+   "explain": "Riesgo de arritmia: el calcio IV va primero."
+  },
+  {
+   "key": "metanol",
+   "label": "Metanol",
+   "values": {
+    "osm_med": 330
+   },
+   "explain": "Hiato osmolar alto por un osmol no medido."
+  }
+ ],
+ "chart": {
+  "x": "na",
+  "y": [
+   "posm",
+   "tonic"
+  ],
+  "from": 110,
+  "to": 165
+ },
+ "questions": [
+  {
+   "q": "¿Qué pasa con la tonicidad si sube la urea a 250 mg/dl?",
+   "a": "Sube la osmolalidad calculada pero no la eficaz: la urea atraviesa las membranas y no mueve agua entre compartimentos.",
+   "preset": ""
+  },
+  {
+   "q": "En el SIADH, ¿por qué el sodio urinario es alto si el sodio plasmático es bajo?",
+   "a": "Porque el volumen está normal o algo expandido por el agua retenida; el riñón no tiene motivo para ahorrar sodio.",
+   "preset": "siadh"
+  },
+  {
+   "q": "¿Cuánto subiría el Na un litro de SS 3 % en esta paciente de 70 kg con Na 124?",
+   "a": "Según Adrogué-Madias unos 9 mEq/L: por eso se usan bolos de 100 ml y se mide a menudo.",
+   "preset": "siadh"
+  },
+  {
+   "q": "¿Por qué en la hiperglucemia el Na corregido es más alto que el medido?",
+   "a": "La glucosa arrastra agua de las células al plasma y diluye el sodio; corregido, la natremia real es mayor.",
+   "preset": "hiperglu"
+  }
+ ],
+ "notes": "Modelo: el VEC es una escala clínica de −2 a +2, no un volumen medido. Las reglas siguen el algoritmo de la hiponatremia en tres pasos; los umbrales son los habituales en las guías (Spasovski 2014) y no sustituyen la valoración clínica."
+}

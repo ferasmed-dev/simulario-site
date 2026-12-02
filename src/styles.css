@@ -216,3 +216,6 @@ html{scroll-behavior:auto}
 .mk-opt b{color:#3127B8;font-weight:600}
 .mk-opt.mk-ok{border-color:#3DDCB0;background:#DDF8EF}
 .mk-why{margin:2px 0 0;font-size:14px;line-height:20px;color:#12142B}
+
+/* Entrar button: the hero CTA covers it on narrow phones, where the header has no room */
+@media (max-width:480px){.btn-enter{display:none}}

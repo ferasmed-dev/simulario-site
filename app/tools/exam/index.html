@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tema2exam · Simulario</title>
+<meta name="theme-color" content="#4B3FE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234B3FE0'/%3E%3Cpath d='M20 66 50 52 80 66 50 80Z' fill='%23fff' opacity='.4'/%3E%3Cpath d='M20 53 50 39 80 53 50 67Z' fill='%23fff' opacity='.65'/%3E%3Cpath d='M20 40 50 26 80 40 50 54Z' fill='%233DDCB0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="lock" href="#" aria-label="Simulario">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 66 50 52 80 66 50 80Z" fill="#fff" opacity=".4"/><path d="M20 53 50 39 80 53 50 67Z" fill="#fff" opacity=".65"/><path d="M20 40 50 26 80 40 50 54Z" fill="#fff"/><path d="M31 40H41L45 33 50 47 55 33 59 40H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><span class="wm">Simulario</span><span class="tl" style="display:block">El futuro de aprender</span></span>
+  </a>
+  <div class="theme" role="group" aria-label="Tema de color">
+    <button data-t="">Auto</button><button data-t="light">Claro</button><button data-t="dark">Noche</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <header>
+    <div><p class="lbl" id="kicker">tema2exam</p><h1 id="title">Prepara tu examen</h1>
+    <p class="sub" id="subtitle">Elige temas, dificultad y número de opciones.</p></div>
+    <div class="hd-r" id="hdr"></div>
+  </header>
+
+  <!-- setup -->
+  <section id="v-setup" class="setup">
+    <div class="panel pad">
+      <div class="field">
+        <span class="flabel">Temas</span>
+        <div class="temas" id="temas"></div>
+        <label class="upload"><input type="file" id="bankFile" accept=".json,application/json" multiple>+ Añadir banco de preguntas (.json)</label>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbl-style">Estilo</span>
+        <div class="seg" role="group" aria-labelledby="lbl-style" id="style"><button data-v="study">Estudio</button><button data-v="exam">Examen</button></div>
+        <p class="seg-note" id="styleNote"></p>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbl-mode">Modo</span>
+        <div class="seg" role="group" aria-labelledby="lbl-mode" id="mode"><button data-v="test">Test</button><button data-v="flash">Flashcards</button></div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbl-diff">Dificultad</span>
+        <div class="seg" role="group" aria-labelledby="lbl-diff" id="difficulty"><button data-v="easy">Fácil</button><button data-v="medium">Media</button><button data-v="hard">Difícil</button><button data-v="mixed">Mixta</button></div>
+        <p class="seg-note" id="diffNote"></p>
+      </div>
+      <div class="field" id="f-options">
+        <span class="flabel" id="lbl-opt">Opciones por pregunta</span>
+        <div class="seg" role="group" aria-labelledby="lbl-opt" id="options"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+      </div>
+      <div class="field" id="f-count">
+        <label class="flabel" for="count">Número de preguntas</label>
+        <div class="range-row"><input type="range" id="count" min="1" max="20" step="1"><output id="countOut" class="mono" for="count"></output></div>
+        <p class="seg-note" id="availNote"></p>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="special" checked> Incluir relacionar, ordenar y preguntas abiertas</label>
+      </div>
+      <div class="field hide" id="f-cards">
+        <label class="check"><input type="checkbox" id="includeCards" checked> Incluir tarjetas extra (definiciones, cloze, datos que no cuadran)</label>
+      </div>
+      <details class="adv">
+        <summary>Repetir un examen concreto</summary>
+        <div class="seed"><label for="seed" class="meta">Semilla</label><input id="seed" inputmode="numeric" placeholder="aleatoria"></div>
+        <p class="seg-note">Con la misma semilla y los mismos ajustes sale el mismo examen: útil para compartirlo en clase.</p>
+      </details>
+    </div>
+    <aside class="summary">
+      <svg viewBox="0 0 150 70" aria-hidden="true" style="position:absolute;right:-6px;top:0;width:150px;height:70px"><g fill="#3DDCB0"><path d="M60 14 70 9 80 14 70 19Z"/><path d="M90 14 100 9 110 14 100 19Z"/><path d="M120 14 130 9 140 14 130 19Z"/></g><g fill="#4B3FE0"><path d="M75 30 85 25 95 30 85 35Z"/><path d="M105 30 115 25 125 30 115 35Z"/><path d="M135 30 145 25 155 30 145 35Z"/><path d="M90 46 100 41 110 46 100 51Z"/><path d="M120 46 130 41 140 46 130 51Z"/></g></svg>
+      <h2>Tu examen</h2>
+      <dl id="summary"></dl>
+      <button class="btn pri" id="start">Empezar</button>
+      <p class="err" id="setupErr" role="alert"></p>
+    </aside>
+  </section>
+
+  <!-- run -->
+  <section id="v-run" class="hide">
+    <div class="grid">
+      <section class="panel q" id="card" aria-live="polite"></section>
+      <aside class="panel chat" id="chatPanel" aria-label="Chat sobre la pregunta">
+        <div class="ch"><svg viewBox="0 0 150 70" aria-hidden="true"><g fill="#3DDCB0"><path d="M60 14 70 9 80 14 70 19Z"/><path d="M90 14 100 9 110 14 100 19Z"/><path d="M120 14 130 9 140 14 130 19Z"/></g><g fill="#4B3FE0"><path d="M75 30 85 25 95 30 85 35Z"/><path d="M105 30 115 25 125 30 115 35Z"/><path d="M135 30 145 25 155 30 145 35Z"/><path d="M90 46 100 41 110 46 100 51Z"/><path d="M120 46 130 41 140 46 130 51Z"/></g><g fill="#2C2F7A"><path d="M105 62 115 57 125 62 115 67Z"/><path d="M135 62 145 57 155 62 145 67Z"/></g></svg><h2>Pregunta a Claude</h2><p id="ctx">Sabe en qué pregunta estás y lo que has respondido.</p></div>
+        <div class="log" id="log"><div class="m sys">Pregunta cualquier duda sobre esta pregunta o el tema.</div></div>
+        <div class="chips" id="chips"></div>
+        <form id="f"><textarea id="t" placeholder="Escribe tu duda…" aria-label="Tu pregunta"></textarea><button class="btn pri" id="send">Enviar</button></form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section id="v-results" class="hide"></section>
+</main>
+<script>
+// [simulario] config bridge: banks, tutor and onResult come from the workspace that hosts this frame.
+try {
+  var host = window.parent !== window && window.parent.__simExam;
+  var cfg = host ? window.parent.__simExam(window.name) : null;
+  if (cfg) { window.TEMA2EXAM = cfg; document.documentElement.classList.add('embedded'); }
+  var th = window.parent !== window && window.parent.document.documentElement.dataset.theme;
+  if (th) document.documentElement.dataset.theme = th;
+} catch (e) { /* opened on its own */ }
+window.TEMA2EXAM = window.TEMA2EXAM || {};
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

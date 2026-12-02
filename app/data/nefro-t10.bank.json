@@ -1,0 +1,1492 @@
+{
+ "schema": "tema2exam/bank@1",
+ "lang": "es",
+ "subject": "Nefrología",
+ "tema": {
+  "id": "nefro-t10",
+  "number": 10,
+  "title": "Alteraciones hidroelectrolíticas"
+ },
+ "source": "Apuntes de Nefrología, Tema 10",
+ "notes": "Apuntes del Tema 10 (Nefrología, 4º Medicina, UV): Na→VEC, agua→natremia. Agua 60%♂/50%♀ (5 L intravascular, 10 intersticial, 25 intracelular). pOsm 280–295; calculada 2Na+glucosa/18+urea/6; hiato >10 = osmoles no medidos. ADH si pOsm>290 → V2 → AQP2 en colector. Feedback tubuloglomerular: Cl→adenosina→vasoconstricción aferente. Hiponatremia <135: paso 1 pOsm (normal/alta: hiperglucemia, manitol, RTU, pseudohipoNa); paso 2 uOsm (<100 ADH inhibida: polidipsia, potomanía, té y tostadas; >100 exceso ADH); paso 3 VEC+uNa+urato (VEC bajo: pérdidas GI uNa<20, renales >20; VEC normal: SIADH, hipotiroidismo, déficit glucocorticoide, tiazidas; VEC alto: IC, cirrosis, nefrótico). SIADH: pOsm<270, uOsm>100, uNa>20, euvolemia, urato<4; causas SNC, carcinomas (pulmón), pulmonares, SIDA. Tratamiento: grave (Na<125 o clínica) SS 3% hasta 3 bolos 100 ml (sube 4–6); crónica 6–8 mEq/24h, nunca >10; riesgo desmielinización: hipoK, alcohol, malnutrición, cirrosis, Na<105; sobrecorrección: glucosado±desmopresina; VEC bajo SS 0,9%; VEC alto restricción+asa; SIAD restricción <1 L, 2ª línea tolvaptán (7,5 mg, sin restricción), urea 30 g (con restricción), empagliflozina, NaCl±asa. Hipernatremia >145: SNC; causas pérdidas extrarrenales, DI, soluciones tónicas; agua oral/hipotónicas; corregir en 48 h; tiazidas DI nefrogénica, desmopresina DI central. Potasio 98% intracelular; entran con alcalosis, insulina, β-agonistas, aldosterona; salen con acidosis, hiperosmolaridad, β-bloqueantes, lisis. HiperK >5,5 la más grave; causas ↓FG, ATR IV, IC, IECA/ARA II/antialdo/AINEs/β-bloq, pseudohiperK por hemólisis; ECG T picudas, PR largo, QRS ancho; tto Ca IV (1–3 min) → bicarbonato (10–15) → β2+glucosa-insulina (30) → quelantes/HD. HipoK: pérdidas renales (diuréticos) y digestivas; poliuria, debilidad, rabdomiólisis; ECG ST descendido, T difásica, onda U; dx K orina (TTKG), TA/renina/aldo, HCO3, Cl orina; IV si arritmia, parálisis o K<2: ≤40–60 mEq/L, ≤10 (máx 20) mEq/h, nunca bolo; oral 100–150 mEq/d.",
+ "cases": [
+  {
+   "id": "caso-siadh",
+   "title": "Caso 1",
+   "vignette": "Varón de 76 años con carcinoma microcítico de pulmón, traído a UMED por síndrome confusional de 2 días. Peso 75 kg. Euvolémico en la exploración, PA 128/74 mmHg, sin edemas. No toma diuréticos.",
+   "labs": [
+    {
+     "label": "Na",
+     "value": "115 mEq/L"
+    },
+    {
+     "label": "K",
+     "value": "4,1 mEq/L"
+    },
+    {
+     "label": "Glucosa",
+     "value": "98 mg/dl"
+    },
+    {
+     "label": "Urea",
+     "value": "30 mg/dl"
+    },
+    {
+     "label": "pOsm medida",
+     "value": "246 mOsm/kg"
+    },
+    {
+     "label": "Urato",
+     "value": "2,6 mg/dl"
+    },
+    {
+     "label": "uOsm",
+     "value": "420 mOsm/kg"
+    },
+    {
+     "label": "uNa",
+     "value": "58 mEq/L"
+    },
+    {
+     "label": "TSH y cortisol",
+     "value": "normales"
+    },
+    {
+     "label": "Hb",
+     "value": "13,2 g/dl"
+    },
+    {
+     "label": "PCR",
+     "value": "4 mg/L"
+    }
+   ]
+  },
+  {
+   "id": "caso-hipok",
+   "title": "Caso 2",
+   "vignette": "Mujer de 22 años, IMC 18 kg/m², remitida por hipopotasemia persistente. PA 90/60 mmHg. Niega tomar fármacos. Asintomática salvo cansancio.",
+   "labs": [
+    {
+     "label": "K",
+     "value": "2,0 mEq/L"
+    },
+    {
+     "label": "Na",
+     "value": "139 mEq/L"
+    },
+    {
+     "label": "pH",
+     "value": "7,48"
+    },
+    {
+     "label": "HCO₃⁻",
+     "value": "35 mEq/L"
+    },
+    {
+     "label": "Mg",
+     "value": "1,9 mg/dl"
+    },
+    {
+     "label": "Cr",
+     "value": "0,7 mg/dl"
+    },
+    {
+     "label": "GTTK",
+     "value": "8"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "nefro-t10-q01",
+   "difficulty": 1,
+   "topic": "Sodio y agua",
+   "stem": "Los trastornos del balance de SODIO alteran fundamentalmente…",
+   "answer": {
+    "text": "El volumen extracelular (VEC)",
+    "why": "El Na (con sus aniones) es el principal soluto extracelular y determina el VEC: exceso = HTA/edema, déficit = hipovolemia."
+   },
+   "distractors": [
+    {
+     "text": "La natremia",
+     "why": "La natremia la alteran sobre todo los trastornos del AGUA (exceso → hipoNa, déficit → hiperNa).",
+     "plausibility": 3
+    },
+    {
+     "text": "El volumen intracelular",
+     "why": "El intracelular se afecta solo de forma secundaria, por desplazamiento osmótico de agua.",
+     "plausibility": 2
+    },
+    {
+     "text": "La osmolalidad urinaria",
+     "why": "La uOsm es una herramienta diagnóstica, no el compartimento que se altera.",
+     "plausibility": 1
+    },
+    {
+     "text": "La kaliemia",
+     "why": "El balance de Na no fija el K plasmático: el K depende de su redistribución y de la excreción renal.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "El sodio va con el volumen; el agua, con la concentración.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q02",
+   "difficulty": 1,
+   "topic": "Agua corporal",
+   "stem": "Varón de 70 kg. ¿Distribución aproximada del agua corporal según los apuntes?",
+   "answer": {
+    "text": "60% del peso; 5 L intravascular, 10 L intersticial, 25 L intracelular",
+    "why": "Agua = 60% en el hombre; 5 L intravascular, 10 L intersticial, 25 L intracelular."
+   },
+   "distractors": [
+    {
+     "text": "50% del peso; 25 L intravascular",
+     "why": "50% corresponde a la mujer, y 25 L es el intracelular, no el intravascular.",
+     "plausibility": 2
+    },
+    {
+     "text": "60% del peso; 25 L intersticial, 10 L intracelular",
+     "why": "Invierte intersticial e intracelular.",
+     "plausibility": 3
+    },
+    {
+     "text": "70% del peso; 15 L intravascular",
+     "why": "Ni 70% ni 15 L intravascular son cifras del tema.",
+     "plausibility": 1
+    },
+    {
+     "text": "60% del peso; 10 L intravascular, 5 L intersticial, 25 L intracelular",
+     "why": "Invierte intravascular e intersticial: el plasma es el compartimento más pequeño (≈ 5 L).",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Regla 60/50; el intracelular es el compartimento mayor.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q03",
+   "difficulty": 2,
+   "topic": "Osmolalidad",
+   "stem": "Na 140 mEq/L, glucosa 90 mg/dl, urea 30 mg/dl, pOsm medida 320 mOsm/kg. ¿Interpretación?",
+   "answer": {
+    "text": "Hiato ≈ 30: sugiere osmoles no medidos (p. ej. etilenglicol, metanol)",
+    "why": "Calculada = 280 + 5 + 5 = 290 → hiato = 30 (> 10) → osmoles no medibles: tóxicos, cetoacidosis, acidosis láctica, IR, manitol."
+   },
+   "distractors": [
+    {
+     "text": "Hiato osmolar normal; no hay osmoles no medidos",
+     "why": "Un hiato > 10 ya es patológico.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiato ≈ 30 compatible con pseudohiponatremia",
+     "why": "La pseudohiponatremia cursa con Na bajo y pOsm normal; aquí el Na es normal.",
+     "plausibility": 3
+    },
+    {
+     "text": "El hiato es negativo, típico de la hiperlipidemia",
+     "why": "El hiato es positivo (30), no negativo.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiato ≈ 30: indica una hiponatremia hipotónica verdadera",
+     "why": "El Na es normal (140) y la pOsm medida está alta, no baja.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "pOsm calculada = 2Na + glucosa/18 + urea/6.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q04",
+   "difficulty": 1,
+   "topic": "ADH",
+   "stem": "¿Cómo actúa la ADH (vasopresina) para reabsorber agua?",
+   "answer": {
+    "text": "Receptor V2 en el túbulo colector → inserción de AQP2",
+    "why": "El colector es impermeable al agua; la ADH se une al receptor V2 → AQP2 → se vuelve permeable (antidiuresis). Se libera cuando la pOsm sube (≈ > 290)."
+   },
+   "distractors": [
+    {
+     "text": "Receptor V1 en el túbulo proximal → AQP1",
+     "why": "V1 es vasoconstrictor; la AQP1 del proximal no depende de la ADH.",
+     "plausibility": 3
+    },
+    {
+     "text": "Activa el ENaC en el colector para reabsorber Na",
+     "why": "El ENaC lo regula la aldosterona, no la ADH.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hace permeable al agua la rama ascendente gruesa",
+     "why": "La rama ascendente gruesa es el segmento dilutor, siempre impermeable al agua.",
+     "plausibility": 2
+    },
+    {
+     "text": "Receptor V2 en el túbulo proximal → AQP2",
+     "why": "V2 y AQP2 están en el colector; el proximal reabsorbe agua sin depender de la ADH.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "¿Qué receptor tiene el colector y qué acuaporina se inserta?",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q05",
+   "difficulty": 2,
+   "topic": "Regulación del volumen",
+   "stem": "Ante una expansión de volumen llega más Cl⁻ a la mácula densa. ¿Qué ocurre de inmediato?",
+   "answer": {
+    "text": "Adenosina → vasoconstricción de la arteriola aferente (feedback tubuloglomerular)",
+    "why": "↑ Cl en mácula densa → adenosina inmediata → vasoconstricción aferente → limita la pérdida de volumen."
+   },
+   "distractors": [
+    {
+     "text": "Liberación de renina y vasodilatación aferente",
+     "why": "La renina sube con flujo BAJO y ↓ Na en el TD (hipovolemia), no con expansión.",
+     "plausibility": 3
+    },
+    {
+     "text": "Vasoconstricción eferente por angiotensina II",
+     "why": "La vasoconstricción eferente por AII se asocia a hipoperfusión, no a este reflejo.",
+     "plausibility": 2
+    },
+    {
+     "text": "Liberación de ADH desde la mácula densa",
+     "why": "La ADH viene del hipotálamo/neurohipófisis, no de la mácula densa.",
+     "plausibility": 1
+    },
+    {
+     "text": "Prostaglandinas → vasodilatación de la arteriola eferente",
+     "why": "No es el mediador del feedback tubuloglomerular: el ↑ Cl en la mácula densa libera adenosina y contrae la aferente.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Es un reflejo local e inmediato, con un nucleósido como mensajero.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q06",
+   "difficulty": 2,
+   "topic": "Hiponatremia: diagnóstico",
+   "stem": "Diabético descompensado: Na 126 mEq/L, glucosa 650 mg/dl, pOsm elevada. ¿Qué tipo de hiponatremia es?",
+   "answer": {
+    "text": "No hipotónica (hipertónica) por hiperglucemia",
+    "why": "Con pOsm alta no es hipotónica: la glucosa arrastra agua al extracelular y diluye el Na (paso 1). También manitol, RTU."
+   },
+   "distractors": [
+    {
+     "text": "Hipotónica por SIADH",
+     "why": "El SIADH exige hipoosmolaridad (pOsm < 270).",
+     "plausibility": 2
+    },
+    {
+     "text": "Pseudohiponatremia por hiperlipidemia",
+     "why": "La pseudohiponatremia tiene pOsm NORMAL y se debe a lípidos/proteínas.",
+     "plausibility": 3
+    },
+    {
+     "text": "Hipovolémica de origen renal",
+     "why": "No se clasifica por volemia sin confirmar antes la hipoosmolaridad.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiponatremia euvolémica por hipotiroidismo",
+     "why": "Exige hipoosmolaridad; aquí la pOsm está alta.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Paso 1 del algoritmo: ¿hay realmente hipoosmolaridad?",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q07",
+   "difficulty": 2,
+   "topic": "Hiponatremia: diagnóstico",
+   "stem": "Hiponatremia hipoosmolar con uOsm 70 mOsm/kg. ¿Qué indica?",
+   "answer": {
+    "text": "ADH inhibida (respuesta normal): exceso de aporte",
+    "why": "uOsm < 100 = orina máximamente diluida → ADH suprimida como debe; el problema es el aporte (polidipsia, potomanía de cerveza, «té y tostadas»)."
+   },
+   "distractors": [
+    {
+     "text": "Exceso de ADH: SIADH",
+     "why": "En el SIADH la uOsm es > 100 (orina inapropiadamente concentrada).",
+     "plausibility": 3
+    },
+    {
+     "text": "Hiponatremia por tiazidas",
+     "why": "Las tiazidas impiden diluir en el segmento dilutor → la uOsm no baja tanto.",
+     "plausibility": 2
+    },
+    {
+     "text": "Insuficiencia cardiaca",
+     "why": "En la IC la ADH está elevada (VEC efectivo bajo) → uOsm > 100.",
+     "plausibility": 1
+    },
+    {
+     "text": "Insuficiencia suprarrenal",
+     "why": "El déficit de glucocorticoides estimula la ADH: la uOsm sería > 100.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "uOsm < 100 significa orina máximamente diluida.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q08",
+   "difficulty": 2,
+   "topic": "Hiponatremia: diagnóstico",
+   "stem": "Hiponatremia: pOsm 255, uOsm 450, uNa 45 mEq/L, urato 3 mg/dl, paciente euvolémico. ¿Diagnóstico más probable?",
+   "answer": {
+    "text": "SIADH",
+    "why": "Hipoosmolar + uOsm > 100 + uNa > 20–30 + euvolemia + urato < 4 = SIADH."
+   },
+   "distractors": [
+    {
+     "text": "Pérdidas digestivas",
+     "why": "VEC bajo extrarrenal: uNa < 20 y paciente hipovolémico.",
+     "plausibility": 2
+    },
+    {
+     "text": "Cirrosis hepática",
+     "why": "VEC alto (edemas, ascitis) y uNa bajo por avidez de Na.",
+     "plausibility": 1
+    },
+    {
+     "text": "Polidipsia primaria",
+     "why": "La uOsm sería < 100.",
+     "plausibility": 3
+    },
+    {
+     "text": "Insuficiencia cardiaca",
+     "why": "Cursa con VEC alto (edemas) y uNa bajo por avidez de Na.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Euvolemia + Na urinario alto + urato bajo.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q09",
+   "difficulty": 2,
+   "topic": "SIADH",
+   "stem": "Hiponatremia euvolémica con sospecha de SIADH: ¿qué es obligado descartar?",
+   "answer": {
+    "text": "Hipotiroidismo y déficit de glucocorticoides",
+    "why": "Dan una hiponatremia euvolémica idéntica: medir hormonas tiroideas y cortisol (y si toma tiazidas, en principio son las responsables)."
+   },
+   "distractors": [
+    {
+     "text": "Hiperaldosteronismo primario",
+     "why": "Retiene Na y da hipopotasemia, no hiponatremia euvolémica.",
+     "plausibility": 2
+    },
+    {
+     "text": "Diabetes insípida central",
+     "why": "La DI produce HIPERnatremia.",
+     "plausibility": 1
+    },
+    {
+     "text": "Síndrome de Cushing",
+     "why": "El Cushing retiene Na (hipernatremia hipervolémica, hipoK).",
+     "plausibility": 2
+    },
+    {
+     "text": "Potomanía de cerveza",
+     "why": "Cursa con uOsm < 100 y no se descarta con analítica hormonal.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Dos déficits hormonales imitan el SIADH.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q10",
+   "difficulty": 3,
+   "topic": "Hiponatremia: tratamiento",
+   "stem": "Hiponatremia crónica (Na 118) con convulsiones. ¿Tratamiento correcto?",
+   "answer": {
+    "text": "SS 3% (hasta 3 bolos de 100 ml); subir 6–8 mEq/24 h sin pasar de 10",
+    "why": "Grave (Na < 125 o clínica) → SS 3%, hasta 3 bolos de 100 ml (sube 4–6). Crónica: 6–8 mEq/24 h, nunca > 10 (desmielinización)."
+   },
+   "distractors": [
+    {
+     "text": "Restricción hídrica exclusiva",
+     "why": "Demasiado lenta; con convulsiones hay que actuar ya.",
+     "plausibility": 2
+    },
+    {
+     "text": "SS 0,9% en bolo de 1 L",
+     "why": "El SS 0,9% es para VEC bajo; en un SIADH puede empeorar el Na.",
+     "plausibility": 2
+    },
+    {
+     "text": "SS 3% hasta normalizar el Na en 24 h",
+     "why": "Subir 17 mEq en 24 h supera el límite → desmielinización osmótica.",
+     "plausibility": 3
+    },
+    {
+     "text": "Tolvaptán oral como primera medida",
+     "why": "Es segunda línea en el SIAD crónico; con convulsiones hace falta SS 3% IV.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Grave = bolos hipertónicos; crónica = vigila el límite de 24 h.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q11",
+   "difficulty": 3,
+   "topic": "Desmielinización osmótica",
+   "stem": "¿Cuál NO es factor de alto riesgo de desmielinización osmótica?",
+   "answer": {
+    "text": "Hiperpotasemia",
+    "why": "La hiperpotasemia no figura como factor de riesgo."
+   },
+   "distractors": [
+    {
+     "text": "Hipopotasemia",
+     "why": "La hipopotasemia SÍ es factor de riesgo.",
+     "plausibility": 3
+    },
+    {
+     "text": "Alcoholismo",
+     "why": "El alcoholismo SÍ (con malnutrición y cirrosis).",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiponatremia crónica < 105 mEq/L",
+     "why": "La hiponatremia crónica muy profunda (< 105) SÍ.",
+     "plausibility": 2
+    },
+    {
+     "text": "Malnutrición",
+     "why": "Sí es factor de alto riesgo de desmielinización.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Busca el ion que va en sentido contrario al de la lista de riesgo.",
+   "type": "mcq",
+   "polarity": "negative"
+  },
+  {
+   "id": "nefro-t10-q12",
+   "difficulty": 2,
+   "topic": "Hiponatremia: tratamiento",
+   "stem": "Durante la corrección el Na ha subido 13 mEq en 24 h. ¿Qué haces?",
+   "answer": {
+    "text": "Suero glucosado ± desmopresina",
+    "why": "Sobrecorrección → aportar agua libre (glucosado 5%) ± desmopresina para frenar la acuaresis y volver a bajar el Na."
+   },
+   "distractors": [
+    {
+     "text": "Continuar con SS 3%",
+     "why": "Seguir con hipertónico agrava la sobrecorrección.",
+     "plausibility": 1
+    },
+    {
+     "text": "Iniciar tolvaptán",
+     "why": "El tolvaptán produce acuaresis → sube aún más el Na.",
+     "plausibility": 2
+    },
+    {
+     "text": "Añadir furosemida",
+     "why": "El diurético de asa elimina agua libre y puede subir el Na.",
+     "plausibility": 2
+    },
+    {
+     "text": "Restricción hídrica estricta",
+     "why": "Restringir agua sube aún más el Na; hay que aportar agua libre.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Hay que volver a bajar el Na: ¿qué aporta agua libre?",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q13",
+   "difficulty": 3,
+   "topic": "SIADH: tratamiento",
+   "stem": "SIAD refractario a la restricción hídrica (< 1 L/día). Sobre la segunda línea, ¿qué es correcto?",
+   "answer": {
+    "text": "Tolvaptán 7,5 mg con ingesta libre de líquidos, vigilando sobrecorrección",
+    "why": "Antagonista V2: se inicia con ingesta libre; restringir a la vez aumenta el riesgo de sobrecorrección."
+   },
+   "distractors": [
+    {
+     "text": "Urea 30 g/día suspendiendo la restricción",
+     "why": "Con urea (30 g con zumo de naranja) se MANTIENE la restricción.",
+     "plausibility": 3
+    },
+    {
+     "text": "Desmopresina diaria",
+     "why": "La desmopresina es agonista V2 → empeoraría la hiponatremia.",
+     "plausibility": 1
+    },
+    {
+     "text": "SS 3% de mantenimiento ambulatorio",
+     "why": "El SS 3% es para casos graves agudos. Otras opciones: iSGLT2, NaCl en comprimidos ± asa.",
+     "plausibility": 1
+    },
+    {
+     "text": "Furosemida sola, sin aporte de sal",
+     "why": "El diurético de asa se usa junto a comprimidos de NaCl; solo provoca depleción de volumen.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Con uno de estos fármacos no se restringe el agua; con otro, sí.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q14",
+   "difficulty": 2,
+   "topic": "Hipernatremia",
+   "stem": "Hipernatremia por diabetes insípida NEFROGÉNICA. Tratamiento etiológico:",
+   "answer": {
+    "text": "Tiazidas",
+    "why": "Tiazidas en la DI nefrogénica."
+   },
+   "distractors": [
+    {
+     "text": "Desmopresina",
+     "why": "La desmopresina es para la DI CENTRAL; en la nefrogénica el riñón no responde a ADH.",
+     "plausibility": 3
+    },
+    {
+     "text": "SS 0,9%",
+     "why": "La hipernatremia se repone con agua oral o soluciones hipotónicas, no isotónicas.",
+     "plausibility": 2
+    },
+    {
+     "text": "Tolvaptán",
+     "why": "Bloquea V2 → más pérdida de agua → empeora.",
+     "plausibility": 1
+    },
+    {
+     "text": "Restricción hídrica",
+     "why": "En una hipernatremia hay que reponer agua, no restringirla.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "El riñón no responde a la ADH: ¿qué diurético reduce la poliuria?",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q15",
+   "difficulty": 2,
+   "topic": "Hipernatremia",
+   "stem": "Hipernatremia crónica: ¿en cuánto tiempo se corrige y cuál es su clínica principal?",
+   "answer": {
+    "text": "En 48 h; clínica del SNC (estupor, convulsiones, hiperreflexia)",
+    "why": "Corregir en 48 h; clínica neurológica: alteración mental, irritabilidad, estupor, convulsiones, hiperreflexia, espasticidad."
+   },
+   "distractors": [
+    {
+     "text": "En 6 h; arritmias",
+     "why": "Demasiado rápido; las arritmias son típicas del potasio.",
+     "plausibility": 2
+    },
+    {
+     "text": "En 24 h; parálisis flácida",
+     "why": "La parálisis flácida es de la hiperpotasemia.",
+     "plausibility": 2
+    },
+    {
+     "text": "En 72 h; poliuria y rabdomiólisis",
+     "why": "Poliuria y rabdomiólisis son de la hipopotasemia.",
+     "plausibility": 1
+    },
+    {
+     "text": "En 12 h; clínica del SNC",
+     "why": "La clínica es correcta, pero 12 h es demasiado rápido: la crónica se corrige en 48 h por riesgo de edema cerebral.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Corrige despacio; la clínica es del cerebro.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q16",
+   "difficulty": 1,
+   "topic": "Hiperpotasemia: tratamiento",
+   "stem": "K 7,2 mEq/L con T picudas y QRS ancho. ¿PRIMERA medida?",
+   "answer": {
+    "text": "Calcio IV",
+    "why": "Calcio IV (1–3 min) antagoniza el efecto de membrana: lo más eficaz e inmediato (no baja el K)."
+   },
+   "distractors": [
+    {
+     "text": "Hemodiálisis urgente",
+     "why": "Es el último escalón para eliminar K; tarda en montarse.",
+     "plausibility": 1
+    },
+    {
+     "text": "Glucosa con insulina IV",
+     "why": "Desplaza K a la célula (≈ 30 min), va después del calcio y el bicarbonato.",
+     "plausibility": 3
+    },
+    {
+     "text": "Resincalcio oral",
+     "why": "Los quelantes tardan 1–2 h. Orden: Calcio → Bicarbonato → Insulina/β2 → Saca.",
+     "plausibility": 1
+    },
+    {
+     "text": "Bicarbonato sódico IV",
+     "why": "Mete K en la célula (10–15 min) pero va después del calcio: no protege la membrana.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Mnemotecnia CBIS: primero proteger el corazón.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q17",
+   "difficulty": 1,
+   "topic": "Potasio: fármacos",
+   "stem": "¿Qué fármaco NO causa hiperpotasemia?",
+   "answer": {
+    "text": "Furosemida",
+    "why": "El diurético de asa aumenta la pérdida renal de K → HIPOpotasemia."
+   },
+   "distractors": [
+    {
+     "text": "IECA",
+     "why": "Reducen la aldosterona → hiperK.",
+     "plausibility": 1
+    },
+    {
+     "text": "Espironolactona",
+     "why": "Antialdosterónico → hiperK.",
+     "plausibility": 2
+    },
+    {
+     "text": "AINEs",
+     "why": "Reducen renina/aldosterona y FG → hiperK.",
+     "plausibility": 2
+    },
+    {
+     "text": "Trimetoprim",
+     "why": "Bloquea el ENaC y causa hiperpotasemia.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Busca el diurético que hace perder potasio.",
+   "type": "mcq",
+   "polarity": "negative"
+  },
+  {
+   "id": "nefro-t10-q18",
+   "difficulty": 1,
+   "topic": "Potasio: distribución",
+   "stem": "¿Cuál favorece la ENTRADA de K⁺ en la célula?",
+   "answer": {
+    "text": "Insulina",
+    "why": "Estimula la Na⁺/K⁺ ATPasa → mete K. También alcalosis, β-adrenérgicos y aldosterona."
+   },
+   "distractors": [
+    {
+     "text": "Acidosis metabólica",
+     "why": "La acidosis saca K de la célula.",
+     "plausibility": 2
+    },
+    {
+     "text": "β-bloqueantes",
+     "why": "Favorecen la salida (bloquean el efecto β2).",
+     "plausibility": 3
+    },
+    {
+     "text": "Hiperosmolaridad",
+     "why": "Arrastra agua y K fuera de la célula.",
+     "plausibility": 1
+    },
+    {
+     "text": "Lisis celular",
+     "why": "Rompe células y libera K al plasma.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Es la hormona que se usa para tratar la hiperK.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q19",
+   "difficulty": 2,
+   "topic": "Hipopotasemia: tratamiento",
+   "stem": "Hipopotasemia (K 1,9) con parálisis. Sobre el ClK IV, ¿qué es correcto?",
+   "answer": {
+    "text": "≤ 40–60 mEq/L, a ≤ 10 (máx. 20) mEq/h, nunca en bolo",
+    "why": "IV si arritmias, parálisis, K < 2 o sin vía oral: ≤ 40–60 mEq/L y ≤ 10 (máx. 20) mEq/h."
+   },
+   "distractors": [
+    {
+     "text": "Ampolla en bolo para corregir rápido",
+     "why": "Nunca en bolo (riesgo de parada).",
+     "plausibility": 1
+    },
+    {
+     "text": "100 mEq/L a 40 mEq/h",
+     "why": "Concentración y ritmo excesivos.",
+     "plausibility": 2
+    },
+    {
+     "text": "No está indicada la IV; siempre oral",
+     "why": "La oral es más segura (100–150 mEq/d), pero con parálisis y K < 2 está indicada la IV.",
+     "plausibility": 2
+    },
+    {
+     "text": "≤ 40–60 mEq/L, a 40 mEq/h por vía periférica",
+     "why": "Concentración correcta pero ritmo excesivo: ≤ 10 (máx. 20) mEq/h.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Nunca en bolo; piensa en mEq por litro y por hora.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q20",
+   "difficulty": 2,
+   "topic": "Hipopotasemia: diagnóstico",
+   "stem": "HipoK con K urinario alto, HTA, renina BAJA y aldosterona ALTA. ¿Causa?",
+   "answer": {
+    "text": "Adenoma suprarrenal (hiperaldosteronismo primario)",
+    "why": "Aldosterona autónoma que suprime la renina: adenoma, hiperplasia bilateral, suprimible con glucocorticoides."
+   },
+   "distractors": [
+    {
+     "text": "Estenosis de arteria renal",
+     "why": "Renina ALTA y aldosterona alta (secundario).",
+     "plausibility": 3
+    },
+    {
+     "text": "Síndrome de Liddle",
+     "why": "Liddle: renina baja Y aldosterona baja.",
+     "plausibility": 2
+    },
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Bartter: TA normal-baja y Cl urinario alto.",
+     "plausibility": 1
+    },
+    {
+     "text": "Síndrome de Cushing",
+     "why": "Puede dar HTA e hipoK, pero por exceso de cortisol, sin aldosterona autónoma elevada.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Aldosterona autónoma que frena la renina.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q21",
+   "difficulty": 3,
+   "topic": "Hipopotasemia: diagnóstico",
+   "stem": "HipoK, TA normal, HCO₃⁻ ALTO y Cl⁻ urinario BAJO. ¿Causa más probable?",
+   "answer": {
+    "text": "Vómitos",
+    "why": "Alcalosis + Cl urinario bajo = vómitos (pérdida de HCl; el riñón ahorra Cl)."
+   },
+   "distractors": [
+    {
+     "text": "Diuréticos tiazídicos",
+     "why": "Los diuréticos dan Cl urinario ALTO.",
+     "plausibility": 3
+    },
+    {
+     "text": "Síndrome de Gitelman",
+     "why": "Gitelman (y Bartter) → Cl urinario ALTO.",
+     "plausibility": 2
+    },
+    {
+     "text": "ATR distal",
+     "why": "La ATR da HCO₃ BAJO.",
+     "plausibility": 1
+    },
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Da alcalosis e hipoK con Cl urinario ALTO, no bajo.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Mira el Cl urinario: el riñón ahorra cloro.",
+   "type": "mcq",
+   "polarity": "positive"
+  },
+  {
+   "id": "nefro-t10-q22",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "SIADH",
+   "polarity": "positive",
+   "stem": "¿Qué tipo de hiponatremia presenta?",
+   "answer": {
+    "text": "Hipotónica euvolémica por SIADH paraneoplásico",
+    "why": "pOsm baja (hipotónica), uOsm > 100 (ADH activa), uNa > 30, urato < 4, euvolemia, tiroides y cortisol normales: SIADH; el carcinoma microcítico es causa clásica."
+   },
+   "distractors": [
+    {
+     "text": "Hipotónica hipovolémica por pérdidas renales",
+     "why": "Daría uNa alto, pero el paciente no está hipovolémico ni toma diuréticos.",
+     "plausibility": 3
+    },
+    {
+     "text": "Hipotónica hipervolémica por insuficiencia cardiaca",
+     "why": "Habría edemas y uNa bajo por avidez de Na.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hiponatremia por potomanía",
+     "why": "La potomanía cursa con uOsm < 100 (ADH suprimida); aquí es 420.",
+     "plausibility": 2
+    },
+    {
+     "text": "Pseudohiponatremia",
+     "why": "En la pseudohiponatremia la pOsm es normal; aquí está baja.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiponatremia hipertónica por hiperglucemia",
+     "why": "La glucemia es normal y la pOsm baja.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Sigue los 3 pasos: pOsm, uOsm y VEC + uNa.",
+   "case": "caso-siadh",
+   "step": 1
+  },
+  {
+   "id": "nefro-t10-q23",
+   "type": "mcq",
+   "difficulty": 3,
+   "topic": "Hiponatremia: tratamiento",
+   "polarity": "positive",
+   "stem": "¿Qué tratamiento inicial indicarías?",
+   "answer": {
+    "text": "SS 3% con objetivo de subir 6–8 mEq/L en 24 h (nunca > 10), con control de Na cada 4–6 h",
+    "why": "Síntomas neurológicos con hiponatremia crónica: suero hipertónico. Si son graves (convulsiones, coma), bolos de 100–150 ml; con síntomas moderados basta una perfusión lenta (≈ 0,3–0,5 ml/kg/h, unos 25–40 ml/h en 75 kg). El límite de 24 h no cambia."
+   },
+   "distractors": [
+    {
+     "text": "Suero salino 0,9% 2000 ml/24 h",
+     "why": "En el SIADH el riñón excreta el Na y retiene el agua: el SS isotónico puede bajar aún más la natremia.",
+     "plausibility": 3
+    },
+    {
+     "text": "Restricción hídrica aislada",
+     "why": "Es el tratamiento del SIADH leve; con síndrome confusional es insuficiente y lenta.",
+     "plausibility": 3
+    },
+    {
+     "text": "SS 3% a 100 ml/h en perfusión continua",
+     "why": "Unos 7,5 L/día de hipertónico: subiría el Na muy por encima de 10 mEq/L en 24 h (desmielinización).",
+     "plausibility": 2
+    },
+    {
+     "text": "Tolvaptán como primera medida",
+     "why": "Es segunda línea en el SIAD crónico, no el tratamiento de una hiponatremia sintomática.",
+     "plausibility": 2
+    },
+    {
+     "text": "Furosemida sola",
+     "why": "El asa sin aporte de sal provoca depleción de volumen y no corrige la hiponatremia sintomática.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Hay síntomas neurológicos: ¿qué suero sube el Na? Y ojo con la velocidad.",
+   "case": "caso-siadh",
+   "step": 2
+  },
+  {
+   "id": "nefro-t10-q24",
+   "type": "mcq",
+   "difficulty": 3,
+   "topic": "Hiponatremia: tratamiento",
+   "polarity": "negative",
+   "stem": "A las 24 h el Na ha pasado de 115 a 127 mEq/L. ¿Cuál de las siguientes medidas NO es adecuada?",
+   "answer": {
+    "text": "Mantener el SS 3% al mismo ritmo",
+    "why": "Ha subido 12 mEq/L (> 10): hay sobrecorrección y riesgo de desmielinización osmótica. Seguir con hipertónico es lo único que NO se debe hacer."
+   },
+   "distractors": [
+    {
+     "text": "Suspender el suero hipertónico",
+     "why": "Es adecuado: lo primero es parar lo que sube el Na.",
+     "plausibility": 2
+    },
+    {
+     "text": "Pautar suero glucosado al 5%",
+     "why": "Es adecuado: el agua libre vuelve a bajar el Na.",
+     "plausibility": 3
+    },
+    {
+     "text": "Valorar desmopresina para frenar la acuaresis",
+     "why": "Es adecuado: evita que siga subiendo por la diuresis acuosa.",
+     "plausibility": 3
+    },
+    {
+     "text": "Controlar el Na cada 2–4 h",
+     "why": "Es adecuado mientras se vuelve a bajar el Na.",
+     "plausibility": 1
+    },
+    {
+     "text": "Vigilar síntomas neurológicos en los días siguientes",
+     "why": "Es adecuado: la desmielinización aparece días después.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "¿Cuánto ha subido en 24 h y cuál es el límite?",
+   "case": "caso-siadh",
+   "step": 3
+  },
+  {
+   "id": "nefro-t10-q25",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hipopotasemia: diagnóstico",
+   "polarity": "positive",
+   "stem": "¿Qué prueba solicitarías a continuación?",
+   "answer": {
+    "text": "Cloro urinario",
+    "why": "HipoK con alcalosis metabólica y TA baja/normal: el Cl urinario separa la pérdida digestiva (Cl < 20) de diuréticos o tubulopatías (Cl alto)."
+   },
+   "distractors": [
+    {
+     "text": "Actividad de renina y aldosterona",
+     "why": "Útil si hubiera HTA; con TA baja, el primer paso es el Cl urinario.",
+     "plausibility": 3
+    },
+    {
+     "text": "Estudio genético de tubulopatías",
+     "why": "Se pide después, si el Cl urinario es alto y no hay diuréticos.",
+     "plausibility": 2
+    },
+    {
+     "text": "Cortisol libre en orina de 24 h",
+     "why": "El Cushing cursa con HTA, no con TA baja.",
+     "plausibility": 1
+    },
+    {
+     "text": "Osmolalidad urinaria",
+     "why": "Orienta las alteraciones del agua y el Na, no la hipopotasemia con alcalosis.",
+     "plausibility": 1
+    },
+    {
+     "special": "all",
+     "why": "No hace falta todo: el Cl urinario orienta primero y decide qué más pedir.",
+     "plausibility": 2,
+     "text": "Todas las anteriores"
+    }
+   ],
+   "hint": "HipoK + alcalosis + TA normal/baja: ¿qué ion de la orina separa las causas?",
+   "case": "caso-hipok",
+   "step": 1
+  },
+  {
+   "id": "nefro-t10-q26",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hipopotasemia: diagnóstico",
+   "polarity": "positive",
+   "stem": "El Cl urinario es de 12 mEq/L. ¿Cuál es el diagnóstico más probable?",
+   "answer": {
+    "text": "Vómitos (pérdida digestiva de HCl)",
+    "why": "Alcalosis con Cl urinario < 20: el riñón ahorra cloro porque se pierde por vía digestiva."
+   },
+   "distractors": [
+    {
+     "text": "Síndrome de Bartter",
+     "why": "Cursa con Cl urinario ALTO.",
+     "plausibility": 3
+    },
+    {
+     "text": "Síndrome de Gitelman",
+     "why": "Cl urinario alto, con hipoMg e hipocalciuria; aquí el Mg es normal.",
+     "plausibility": 3
+    },
+    {
+     "text": "Uso actual de diuréticos",
+     "why": "Mientras actúa el diurético el Cl urinario está alto.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipomagnesemia",
+     "why": "El Mg es normal.",
+     "plausibility": 1
+    },
+    {
+     "text": "ATR distal",
+     "why": "Da acidosis, no alcalosis.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Cl urinario bajo = el riñón está ahorrando cloro.",
+   "case": "caso-hipok",
+   "step": 2
+  },
+  {
+   "id": "nefro-t10-q27",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "ADH",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es un estímulo para la secreción de ADH?",
+   "answer": {
+    "text": "Hipervolemia",
+    "why": "La expansión de volumen inhibe la ADH (barorreceptores de baja presión). El resto la estimulan."
+   },
+   "distractors": [
+    {
+     "text": "Aumento de la osmolalidad plasmática",
+     "why": "Es el estímulo osmótico principal (pOsm > 290).",
+     "plausibility": 1
+    },
+    {
+     "text": "Hipovolemia",
+     "why": "Es el principal estímulo NO osmótico de la ADH y de la sed.",
+     "plausibility": 3
+    },
+    {
+     "text": "Náuseas",
+     "why": "Estimulan la ADH (causa de hiponatremia postoperatoria).",
+     "plausibility": 2
+    },
+    {
+     "text": "Dolor y estrés quirúrgico",
+     "why": "Estimulan la ADH.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipotensión",
+     "why": "Estimula la ADH a través de los barorreceptores.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Piensa en qué detectan los barorreceptores."
+  },
+  {
+   "id": "nefro-t10-q28",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "SIADH",
+   "polarity": "negative",
+   "stem": "¿Cuál de los siguientes datos NO es compatible con un SIADH?",
+   "answer": {
+    "text": "Urato sérico de 8 mg/dl",
+    "why": "En el SIADH la expansión leve de volumen aumenta la excreción de urato: el urato está bajo (< 4 mg/dl)."
+   },
+   "distractors": [
+    {
+     "text": "uOsm > 100 mOsm/kg",
+     "why": "Compatible: la ADH concentra la orina de forma inapropiada.",
+     "plausibility": 2
+    },
+    {
+     "text": "uNa > 30 mEq/L",
+     "why": "Compatible: el aporte de Na se excreta.",
+     "plausibility": 2
+    },
+    {
+     "text": "Euvolemia clínica",
+     "why": "Compatible: es un criterio del SIADH.",
+     "plausibility": 1
+    },
+    {
+     "text": "pOsm < 270 mOsm/kg",
+     "why": "Compatible: la hiponatremia es hipotónica.",
+     "plausibility": 1
+    },
+    {
+     "text": "Función tiroidea y suprarrenal normales",
+     "why": "Compatible: es requisito para diagnosticarlo.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Uno de los datos va en la dirección contraria a la esperada."
+  },
+  {
+   "id": "nefro-t10-q29",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "Hiperpotasemia",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es un hallazgo ECG de la hiperpotasemia?",
+   "answer": {
+    "text": "Onda U prominente",
+    "why": "La onda U es de la HIPOpotasemia."
+   },
+   "distractors": [
+    {
+     "text": "Ondas T picudas",
+     "why": "Es el primer signo de hiperK.",
+     "plausibility": 1
+    },
+    {
+     "text": "Alargamiento del PR",
+     "why": "Aparece al progresar la hiperK.",
+     "plausibility": 2
+    },
+    {
+     "text": "Ensanchamiento del QRS",
+     "why": "Signo de hiperK grave.",
+     "plausibility": 2
+    },
+    {
+     "text": "Aplanamiento o desaparición de la onda P",
+     "why": "Aparece en hiperK moderada-grave.",
+     "plausibility": 3
+    },
+    {
+     "text": "Patrón en onda sinusoidal",
+     "why": "Fase final antes de la FV/asistolia.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Hay un signo que es del trastorno contrario."
+  },
+  {
+   "id": "nefro-t10-q30",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hipopotasemia",
+   "polarity": "negative",
+   "stem": "Sobre la hipopotasemia, ¿cuál es FALSA?",
+   "answer": {
+    "text": "La vía IV es siempre de elección porque es más segura",
+    "why": "Falsa: la vía oral es más segura; la IV se reserva para arritmias, parálisis, K < 2 o imposibilidad de vía oral."
+   },
+   "distractors": [
+    {
+     "text": "Puede causar poliuria",
+     "why": "Cierta: la hipoK reduce la capacidad de concentrar.",
+     "plausibility": 2
+    },
+    {
+     "text": "Puede producir rabdomiólisis",
+     "why": "Cierta.",
+     "plausibility": 2
+    },
+    {
+     "text": "En el ECG aparece onda U",
+     "why": "Cierta.",
+     "plausibility": 1
+    },
+    {
+     "text": "La alcalosis la favorece",
+     "why": "Cierta: mete K en la célula.",
+     "plausibility": 3
+    },
+    {
+     "text": "La insulina baja el K plasmático",
+     "why": "Cierta: estimula la Na⁺/K⁺ ATPasa.",
+     "plausibility": 2
+    }
+   ],
+   "hint": "Busca la afirmación que contradice cómo se repone el K."
+  },
+  {
+   "id": "nefro-t10-q31",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hiponatremia: diagnóstico",
+   "polarity": "negative",
+   "stem": "¿Cuál NO es causa de hiponatremia hipotónica euvolémica?",
+   "answer": {
+    "text": "Cirrosis hepática",
+    "why": "La cirrosis cursa con VEC aumentado (ascitis, edemas)."
+   },
+   "distractors": [
+    {
+     "text": "SIADH",
+     "why": "Es la causa euvolémica típica.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipotiroidismo",
+     "why": "Causa euvolémica que imita el SIADH.",
+     "plausibility": 2
+    },
+    {
+     "text": "Déficit de glucocorticoides",
+     "why": "Causa euvolémica que imita el SIADH.",
+     "plausibility": 3
+    },
+    {
+     "text": "Potomanía",
+     "why": "Euvolémica, con uOsm < 100.",
+     "plausibility": 2
+    },
+    {
+     "text": "Tiazidas",
+     "why": "Pueden dar un cuadro euvolémico.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "Una de ellas tiene edemas y ascitis."
+  },
+  {
+   "id": "nefro-t10-q32",
+   "type": "mcq",
+   "difficulty": 1,
+   "topic": "Potasio: distribución",
+   "polarity": "negative",
+   "stem": "¿Cuál NO favorece la salida de K de la célula?",
+   "answer": {
+    "text": "Alcalosis",
+    "why": "La alcalosis mete K en la célula (hipopotasemia)."
+   },
+   "distractors": [
+    {
+     "text": "Acidosis metabólica",
+     "why": "Saca K de la célula.",
+     "plausibility": 1
+    },
+    {
+     "text": "Hiperosmolaridad",
+     "why": "Arrastra agua y K fuera.",
+     "plausibility": 2
+    },
+    {
+     "text": "β-bloqueantes",
+     "why": "Bloquean la entrada de K mediada por β2.",
+     "plausibility": 3
+    },
+    {
+     "text": "Rabdomiólisis",
+     "why": "Libera K intracelular.",
+     "plausibility": 2
+    },
+    {
+     "text": "Déficit de insulina",
+     "why": "Sin insulina el K no entra.",
+     "plausibility": 3
+    }
+   ],
+   "hint": "¿Qué trastorno ácido-base mete K en la célula?"
+  },
+  {
+   "id": "nefro-t10-q33",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hipernatremia",
+   "polarity": "positive",
+   "stem": "Sobre la corrección de la hipernatremia crónica, señale la correcta:",
+   "answer": {
+    "special": "all",
+    "why": "Las cuatro afirmaciones son ciertas: 48 h, agua oral o soluciones hipotónicas (glucosado 5%, salino 0,45%), riesgo de edema cerebral si se corrige rápido."
+   },
+   "distractors": [
+    {
+     "text": "Debe corregirse en unas 48 h",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "Se usa agua oral o soluciones hipotónicas",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "La corrección rápida puede producir edema cerebral",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "text": "Se puede emplear suero glucosado al 5% o salino al 0,45%",
+     "why": "Cierta, pero no es la única: todas lo son.",
+     "plausibility": 3
+    },
+    {
+     "special": "none",
+     "why": "Todas las afirmaciones son ciertas.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "Lee cada opción por separado: ¿alguna es falsa?"
+  },
+  {
+   "id": "nefro-t10-q34",
+   "type": "match",
+   "difficulty": 2,
+   "topic": "Tratamientos",
+   "stem": "Relaciona cada situación con su tratamiento de primera línea:",
+   "pairs": [
+    {
+     "left": "Hiperpotasemia con cambios en el ECG",
+     "right": "Gluconato cálcico IV"
+    },
+    {
+     "left": "Diabetes insípida central",
+     "right": "Desmopresina"
+    },
+    {
+     "left": "Diabetes insípida nefrogénica",
+     "right": "Tiazidas"
+    },
+    {
+     "left": "Hiponatremia con convulsiones",
+     "right": "Suero salino al 3%"
+    },
+    {
+     "left": "SIAD crónico refractario a la restricción",
+     "right": "Tolvaptán"
+    }
+   ],
+   "why": "Calcio para estabilizar la membrana; desmopresina si falta ADH; tiazidas si el riñón no responde; SS 3% en la hiponatremia grave; tolvaptán como 2.ª línea del SIAD.",
+   "hint": "Empieza por las que tienen un único fármaco posible."
+  },
+  {
+   "id": "nefro-t10-q35",
+   "type": "order",
+   "difficulty": 2,
+   "topic": "Hiperpotasemia: tratamiento",
+   "stem": "Ordena estas medidas de la hiperpotasemia grave según lo rápido que actúan (de más rápida a más lenta):",
+   "items": [
+    "Gluconato cálcico IV (1–3 min)",
+    "Bicarbonato sódico IV (10–15 min)",
+    "Insulina + glucosa o β2 (≈ 30 min)",
+    "Quelantes de potasio (1–2 h)"
+   ],
+   "why": "Mnemotecnia CBIS: Calcio → Bicarbonato → Insulina/β2 → Saca (quelantes o diálisis).",
+   "hint": "CBIS."
+  },
+  {
+   "id": "nefro-t10-q36",
+   "type": "open",
+   "difficulty": 2,
+   "topic": "Alcalosis metabólica",
+   "stem": "Varón de 48 años con vómitos de 3 días por obstrucción pilórica. PA 92/58 mmHg. pH 7,51, HCO₃⁻ 38, pCO₂ 49, K 2,7, Cl 82, Cr 1,6. ¿Con qué lo tratarías? Justifícalo.",
+   "modelAnswer": "Alcalosis metabólica salino-sensible por pérdida de HCl, con hipovolemia, hipopotasemia y fracaso renal prerrenal. Tratamiento: suero salino 0,9% IV (repone volumen y cloro para que el riñón elimine bicarbonato), cloruro potásico IV diluido (≤ 40–60 mEq/L, ≤ 10–20 mEq/h, nunca en bolo), tratar la obstrucción y un antiemético, y control de iones, gasometría y función renal.",
+   "keyPoints": [
+    "Suero salino 0,9% IV: la alcalosis es salino-sensible",
+    "Reponer K con ClK IV, diluido y nunca en bolo",
+    "Tratar la causa (obstrucción pilórica) y los vómitos",
+    "Controlar iones, gasometría y creatinina (FRA prerrenal)"
+   ],
+   "hint": "Piensa en tres cosas que se han perdido con el vómito."
+  },
+  {
+   "id": "nefro-t10-q37",
+   "type": "mcq",
+   "difficulty": 2,
+   "topic": "Hiperpotasemia: tratamiento",
+   "polarity": "positive",
+   "stem": "Varón en hemodiálisis que no ha acudido a sus dos últimas sesiones. Se obtiene este ECG. ¿Qué sugiere y cuál es la primera medida?",
+   "answer": {
+    "text": "Hiperpotasemia; gluconato cálcico IV",
+    "why": "T altas y picudas, P aplanada y QRS ancho: hiperK grave. Lo primero es proteger la membrana con calcio IV; luego bajar el K (insulina, β2) y dializar."
+   },
+   "distractors": [
+    {
+     "text": "Hiperpotasemia; hemodiálisis urgente como primera medida",
+     "why": "Diagnóstico correcto, pero la diálisis tarda en montarse: primero calcio.",
+     "plausibility": 3
+    },
+    {
+     "text": "Hiperpotasemia; insulina con glucosa como primera medida",
+     "why": "Diagnóstico correcto, pero la insulina tarda ≈ 30 min y no protege la membrana.",
+     "plausibility": 3
+    },
+    {
+     "text": "Hipopotasemia; cloruro potásico IV",
+     "why": "La hipoK da onda U y T aplanada, no T picudas.",
+     "plausibility": 2
+    },
+    {
+     "text": "Isquemia aguda; cateterismo urgente",
+     "why": "Las T hiperagudas de la isquemia son de base ancha y focales; aquí el contexto (diálisis) y el QRS ancho apuntan al K.",
+     "plausibility": 2
+    },
+    {
+     "text": "Hipocalcemia; calcio oral",
+     "why": "La hipocalcemia alarga el QT, no da T picudas.",
+     "plausibility": 1
+    }
+   ],
+   "hint": "¿Qué falla en un paciente que no se dializa?",
+   "image": {
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMTcwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjE3MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIxNzAiIGZpbGw9IiNGRkY3RjgiLz48bGluZSB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjEwIiB5MT0iMCIgeDI9IjEwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjIwIiB5MT0iMCIgeDI9IjIwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjMwIiB5MT0iMCIgeDI9IjMwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjQwIiB5MT0iMCIgeDI9IjQwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjUwIiB5MT0iMCIgeDI9IjUwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjYwIiB5MT0iMCIgeDI9IjYwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjcwIiB5MT0iMCIgeDI9IjcwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjgwIiB5MT0iMCIgeDI9IjgwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjkwIiB5MT0iMCIgeDI9IjkwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjEwMCIgeTE9IjAiIHgyPSIxMDAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iMTEwIiB5MT0iMCIgeDI9IjExMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIxMjAiIHkxPSIwIiB4Mj0iMTIwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjEzMCIgeTE9IjAiIHgyPSIxMzAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMTQwIiB5MT0iMCIgeDI9IjE0MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIxNTAiIHkxPSIwIiB4Mj0iMTUwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjE2MCIgeTE9IjAiIHgyPSIxNjAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMTcwIiB5MT0iMCIgeDI9IjE3MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIxODAiIHkxPSIwIiB4Mj0iMTgwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjE5MCIgeTE9IjAiIHgyPSIxOTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMjAwIiB5MT0iMCIgeDI9IjIwMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjEuMiIvPjxsaW5lIHgxPSIyMTAiIHkxPSIwIiB4Mj0iMjEwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjIyMCIgeTE9IjAiIHgyPSIyMjAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMjMwIiB5MT0iMCIgeDI9IjIzMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIyNDAiIHkxPSIwIiB4Mj0iMjQwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjI1MCIgeTE9IjAiIHgyPSIyNTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iMjYwIiB5MT0iMCIgeDI9IjI2MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIyNzAiIHkxPSIwIiB4Mj0iMjcwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjI4MCIgeTE9IjAiIHgyPSIyODAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMjkwIiB5MT0iMCIgeDI9IjI5MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIzMDAiIHkxPSIwIiB4Mj0iMzAwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjMxMCIgeTE9IjAiIHgyPSIzMTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMzIwIiB5MT0iMCIgeDI9IjMyMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIzMzAiIHkxPSIwIiB4Mj0iMzMwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjM0MCIgeTE9IjAiIHgyPSIzNDAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMzUwIiB5MT0iMCIgeDI9IjM1MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjEuMiIvPjxsaW5lIHgxPSIzNjAiIHkxPSIwIiB4Mj0iMzYwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjM3MCIgeTE9IjAiIHgyPSIzNzAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMzgwIiB5MT0iMCIgeDI9IjM4MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIzOTAiIHkxPSIwIiB4Mj0iMzkwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjQwMCIgeTE9IjAiIHgyPSI0MDAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iNDEwIiB5MT0iMCIgeDI9IjQxMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI0MjAiIHkxPSIwIiB4Mj0iNDIwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjQzMCIgeTE9IjAiIHgyPSI0MzAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNDQwIiB5MT0iMCIgeDI9IjQ0MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI0NTAiIHkxPSIwIiB4Mj0iNDUwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjQ2MCIgeTE9IjAiIHgyPSI0NjAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNDcwIiB5MT0iMCIgeDI9IjQ3MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI0ODAiIHkxPSIwIiB4Mj0iNDgwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjQ5MCIgeTE9IjAiIHgyPSI0OTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNTAwIiB5MT0iMCIgeDI9IjUwMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjEuMiIvPjxsaW5lIHgxPSI1MTAiIHkxPSIwIiB4Mj0iNTEwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjUyMCIgeTE9IjAiIHgyPSI1MjAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNTMwIiB5MT0iMCIgeDI9IjUzMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI1NDAiIHkxPSIwIiB4Mj0iNTQwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjU1MCIgeTE9IjAiIHgyPSI1NTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iNTYwIiB5MT0iMCIgeDI9IjU2MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI1NzAiIHkxPSIwIiB4Mj0iNTcwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjU4MCIgeTE9IjAiIHgyPSI1ODAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNTkwIiB5MT0iMCIgeDI9IjU5MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI2MDAiIHkxPSIwIiB4Mj0iNjAwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjYxMCIgeTE9IjAiIHgyPSI2MTAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iNjIwIiB5MT0iMCIgeDI9IjYyMCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSI2MzAiIHkxPSIwIiB4Mj0iNjMwIiB5Mj0iMTcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjY0MCIgeTE9IjAiIHgyPSI2NDAiIHkyPSIxNzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMCIgeTE9IjAiIHgyPSI2NDAiIHkyPSIwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjAiIHkxPSIxMCIgeDI9IjY0MCIgeTI9IjEwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSIyMCIgeDI9IjY0MCIgeTI9IjIwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSIzMCIgeDI9IjY0MCIgeTI9IjMwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSI0MCIgeDI9IjY0MCIgeTI9IjQwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSI1MCIgeDI9IjY0MCIgeTI9IjUwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjAiIHkxPSI2MCIgeDI9IjY0MCIgeTI9IjYwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSI3MCIgeDI9IjY0MCIgeTI9IjcwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSI4MCIgeDI9IjY0MCIgeTI9IjgwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSI5MCIgeDI9IjY0MCIgeTI9IjkwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMDAiIHgyPSI2NDAiIHkyPSIxMDAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48bGluZSB4MT0iMCIgeTE9IjExMCIgeDI9IjY0MCIgeTI9IjExMCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIwIiB5MT0iMTIwIiB4Mj0iNjQwIiB5Mj0iMTIwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMC41Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMzAiIHgyPSI2NDAiIHkyPSIxMzAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMCIgeTE9IjE0MCIgeDI9IjY0MCIgeTI9IjE0MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxsaW5lIHgxPSIwIiB5MT0iMTUwIiB4Mj0iNjQwIiB5Mj0iMTUwIiBzdHJva2U9IiNGM0MzQzgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjAiIHkxPSIxNjAiIHgyPSI2NDAiIHkyPSIxNjAiIHN0cm9rZT0iI0YzQzNDOCIgc3Ryb2tlLXdpZHRoPSIwLjUiLz48bGluZSB4MT0iMCIgeTE9IjE3MCIgeDI9IjY0MCIgeTI9IjE3MCIgc3Ryb2tlPSIjRjNDM0M4IiBzdHJva2Utd2lkdGg9IjAuNSIvPjxwYXRoIGQ9Ik0wIDEwMCBMMjAgMTAwIFEzMCA5NyA0MCAxMDAgTDYyIDEwMCBMNzAgMTA4IEw4MiA0NSBMOTYgMTIyIEwxMDQgMTAwIEwxMTIgMTAwIEwxMjggMzggTDE0NCAxMDAgTDE2MCAxMDAgTDE4MCAxMDAgUTE5MCA5NyAyMDAgMTAwIEwyMjIgMTAwIEwyMzAgMTA4IEwyNDIgNDUgTDI1NiAxMjIgTDI2NCAxMDAgTDI3MiAxMDAgTDI4OCAzOCBMMzA0IDEwMCBMMzIwIDEwMCBMMzQwIDEwMCBRMzUwIDk3IDM2MCAxMDAgTDM4MiAxMDAgTDM5MCAxMDggTDQwMiA0NSBMNDE2IDEyMiBMNDI0IDEwMCBMNDMyIDEwMCBMNDQ4IDM4IEw0NjQgMTAwIEw0ODAgMTAwIEw1MDAgMTAwIFE1MTAgOTcgNTIwIDEwMCBMNTQyIDEwMCBMNTUwIDEwOCBMNTYyIDQ1IEw1NzYgMTIyIEw1ODQgMTAwIEw1OTIgMTAwIEw2MDggMzggTDYyNCAxMDAgTDY0MCAxMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMTQyQiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSI4IiB5PSIxOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTIxNDJCIj5JSTwvdGV4dD48L3N2Zz4=",
+    "alt": "Tira de ECG en derivación II con ondas P aplanadas, QRS ancho y ondas T altas y picudas",
+    "caption": "Derivación II"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "nefro-t10-c01",
+   "type": "basic",
+   "topic": "Sodio y agua",
+   "front": "¿Qué alteran los trastornos del balance de sodio y cuáles los del agua?",
+   "back": "Sodio → volumen extracelular. Agua → natremia (osmolalidad)."
+  },
+  {
+   "id": "nefro-t10-c02",
+   "type": "cloze",
+   "topic": "Osmolalidad",
+   "text": "pOsm calculada = 2·Na + glucosa/{{c1::18}} + urea/{{c2::6}}; un hiato > {{c3::10}} indica osmoles no medidos.",
+   "extra": "Metanol, etilenglicol, cetoacidosis, acidosis láctica, IR, manitol."
+  },
+  {
+   "id": "nefro-t10-c03",
+   "type": "basic",
+   "topic": "Hiponatremia: diagnóstico",
+   "front": "Hiponatremia: los 3 pasos del algoritmo",
+   "back": "1) pOsm (¿es hipotónica?) · 2) uOsm (< 100 ADH inhibida / > 100 exceso de ADH) · 3) VEC + uNa + urato."
+  },
+  {
+   "id": "nefro-t10-c04",
+   "type": "cloze",
+   "topic": "SIADH",
+   "text": "Perfil de SIADH: pOsm < {{c1::270}}, uOsm > {{c2::100}}, uNa > {{c3::20–30}}, urato < {{c4::4}} y euvolemia.",
+   "extra": "Descartar hipotiroidismo y déficit de glucocorticoides."
+  },
+  {
+   "id": "nefro-t10-c05",
+   "type": "cloze",
+   "topic": "Hiponatremia: tratamiento",
+   "text": "Hiponatremia crónica: subir {{c1::6–8}} mEq/L en 24 h y nunca más de {{c2::10}}.",
+   "extra": "Riesgo de desmielinización osmótica: hipoK, alcohol, malnutrición, cirrosis, Na < 105."
+  },
+  {
+   "id": "nefro-t10-c06",
+   "type": "basic",
+   "topic": "Hiperpotasemia: tratamiento",
+   "front": "Hiperpotasemia con cambios en el ECG: orden del tratamiento (CBIS)",
+   "back": "Calcio IV (1–3 min) → Bicarbonato (10–15 min) → Insulina + glucosa / β2 (30 min) → Saca: quelantes o HD."
+  },
+  {
+   "id": "nefro-t10-c07",
+   "type": "cloze",
+   "topic": "Hipopotasemia: tratamiento",
+   "text": "ClK IV: ≤ {{c1::40–60}} mEq por litro, a ≤ {{c2::10}} (máx. 20) mEq/h y nunca en {{c3::bolo}}.",
+   "extra": ""
+  },
+  {
+   "id": "nefro-t10-c08",
+   "type": "basic",
+   "topic": "Hipopotasemia: diagnóstico",
+   "front": "Dato que no cuadra: hipoK con alcalosis y Cl urinario BAJO",
+   "back": "Vómitos (pérdida de HCl). Si el Cl urinario es ALTO: diuréticos, Bartter o Gitelman."
+  }
+ ]
+}
