@@ -1,4 +1,4 @@
-// Simulario landing page: the hero showcase.
+// Simulario landing page: the showcase of the real apps (in «En detalle», tema2simulation).
 // Each tab is a short 24–30 fps screen recording of the real app, played at RATE× speed. A video plays to the end,
 // the window holds for HOLD ms, then the next tab's recording fades in; the last tab loops to the first.
 (function () {
@@ -86,14 +86,15 @@
 
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () {
-      if (reduce) { show(k); setBar(1); }
-      else play(k);
+      if (reduce) { show(k); setBar(1); return; }
+      if (!started) { started = true; raf = requestAnimationFrame(tick); }
+      play(k);
     });
   });
 
   // Pause in a background tab; carry on where it was when the page comes back.
   document.addEventListener('visibilitychange', function () {
-    if (reduce) return;
+    if (reduce || !started || !onScreen) return;
     if (document.hidden) { clearTimeout(timer); vids[cur].pause(); }
     else if (vids[cur].ended) { timer = setTimeout(next, HOLD); }
     else { var p = vids[cur].play(); if (p && p.catch) p.catch(function () {}); }
@@ -103,14 +104,29 @@
     // No autoplay: each tab shows the end state of its recording.
     vids.forEach(function (v, k) { v.setAttribute('preload', 'none'); v.classList.remove('ready'); v.style.display = 'none'; stills[k].src = v.dataset.posterEnd; });
     show(0); setBar(1);
+    return;
+  }
+  // The showcase sits in «En detalle» (tema2simulation), far down the page: it loads and plays only
+  // while it is on screen, and pauses where it was when the visitor scrolls away.
+  var started = false, onScreen = false;
+  function resume() {
+    if (!started) { started = true; raf = requestAnimationFrame(tick); play(0, true); return; }
+    if (vids[cur].ended) { timer = setTimeout(next, HOLD); return; }
+    var p = vids[cur].play(); if (p && p.catch) p.catch(function () {});
+  }
+  function hold() { clearTimeout(timer); vids[cur].pause(); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen) resume(); else if (started) hold();
+    }, { threshold: 0.3 }).observe(win);
   } else {
-    raf = requestAnimationFrame(tick);
-    play(0, true);
+    onScreen = true; resume();
   }
 })();
 
-// Herramientas: the tools diagram and the simulator recording in «En detalle» run only while they are on screen.
-// Without JavaScript, or with reduce motion, the diagram shows its finished state and the video its last frame.
+// The tools diagram (top of the page) runs only while it is on screen.
+// Without JavaScript, or with reduce motion, it shows its finished state.
 (function () {
   'use strict';
   var reduce = false;
@@ -125,17 +141,4 @@
     }, { threshold: 0.25 }).observe(flow);
   }
 
-  var dv = document.querySelector('.dvid');
-  if (!dv) return;
-  if (reduce || !canWatch) { dv.poster = dv.dataset.posterEnd; return; }
-  dv.defaultPlaybackRate = 1.6; dv.playbackRate = 1.6;
-  new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
-      dv.playbackRate = 1.6;
-      var p = dv.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
-    } else {
-      dv.pause();
-    }
-  }, { threshold: 0.35 }).observe(dv);
 })();

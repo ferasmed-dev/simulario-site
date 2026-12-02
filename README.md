@@ -8,26 +8,26 @@ The website of **Simulario**, a collection of interactive simulators for learnin
 
 ## What's on the page
 
-- **Menu**: the header (and the footer) lists only the four tools: `tema2web`, `tema2anki`, `tema2simulation` and `exam2radar`. Each one jumps to its card. Below 860 px the four sit in a 2 × 2 row under the header.
-- **Herramientas** (right after the hero):
-  - **An animated diagram**: a tema comes out as `tema2web`, `tema2anki` and `tema2simulation`. Below a divider, past exams go into `exam2radar` and come out as a tema × year heatmap whose hottest cell (the only mint) is marked «Lo que más cae».
-    - It is hand-written SVG and CSS with one 10 s timeline (the `fx-*` keyframes in `src/styles.css`). It plays only while on screen.
+- **Menu**: the header (and the footer) lists only the four tools: `tema2web`, `tema2exam`, `tema2simulation` and `exam2radar`. Each one jumps to its card. Below 860 px the four sit in a 2 × 2 row under the header.
+- **The tools diagram comes first**, at the top of the page right under the header, followed by the slogan, the intro and the buttons.
+  - **The animated diagram**: a tema comes out as `tema2web`, `tema2exam` and `tema2simulation`. Below a divider, past exams go into `exam2radar` and come out as a tema × year heatmap whose hottest cell (the only mint) is marked «Lo que más cae».
+    - It is hand-written SVG and CSS with one 5 s timeline (the `fx-*` keyframes in `src/styles.css`). It plays only while on screen.
     - Without JavaScript, or with *reduce motion*, it shows the finished state.
     - Below 640 px a vertical version replaces it. Each tool in it links to that tool's card.
     - The years and heat levels are illustrative.
-  - **One card per tool** below the diagram:
+- **Herramientas**: one card per tool:
     - `tema2web`: a tema becomes an interactive study page where hard terms explain themselves on hover, plus a PDF.
-    - `tema2anki`: a tema becomes a complete Anki deck (.apkg).
+    - `tema2exam`: a tema becomes a multiple-choice exam (difficulty and 3, 4 or 5 options to choose, every option explained, hints, linked clinical cases), plus flashcards and an Anki deck.
     - `tema2simulation`: a tema becomes one simulator covering almost all of it.
     - `exam2radar`: past exams become a tema × year heatmap, with repeated questions and practice.
 
     None has a public URL yet, so the cards carry no outside link and the intro says they open soon. Each card ends with «Ver en detalle».
 - **En detalle** (after the cards): one row per tool, with four numbered steps beside a picture.
   - `tema2web`: a hover-card mock-up.
-  - `tema2anki`: a cloze card, front and back.
-  - `tema2simulation`: the hiperfiltración recording from the hero. It plays while on screen and shows its last frame with *reduce motion*.
+  - `tema2exam`: an exam-style question mock-up (5 options a–e, the correct one highlighted).
+  - `tema2simulation`: the **showcase of the real apps** (below), full width under the four steps.
   - `exam2radar`: a heatmap mock-up. The mock-ups are marked «Ejemplo ilustrativo».
-- **Hero showcase**: a browser window that plays smooth 24–30 fps screen recordings of the real apps, one tab each. They play at 1.6× speed; each clip starts mid-motion and the next tab's recording fades in 0.15 s after the previous one ends (no sliding):
+- **Showcase** (in «En detalle», `tema2simulation`): a browser window that plays smooth 24–30 fps screen recordings of the real apps, one tab each. It loads and plays only while on screen and pauses when you scroll away. They play at 1.6× speed; each clip starts mid-motion and the next tab's recording fades in 0.15 s after the previous one ends (no sliding):
   1. **Atlas TC** — the [whole-body CT atlas](https://github.com/ferasmed-dev/whole-body-ct-atlas) in triple view, scrolling from the aortic arch to the heart with its segmentations and labels, ending on the hover tooltip.
   2. **Neuroatlas** — the 3D brain model and the 7 T MRI slice from the neuroanatomy atlas (preview, not public yet, so this tab has no link).
   3. **Hiperfiltración** — the [glomerular hyperfiltration simulator](https://github.com/ferasmed-dev/simulator-glomerular-of-hyperfiltration) running its *HTA mantenida* scenario over 30 years.
@@ -43,7 +43,7 @@ The website of **Simulario**, a collection of interactive simulators for learnin
 index.html            Spanish page (default)
 en/index.html         English page
 src/styles.css        all styles (Simulario brand colours, type and radii)
-src/main.js           hero showcase player (no libraries)
+src/main.js           showcase player + diagram trigger (no libraries)
 assets/brand/         logo, favicons, app icon
 assets/video/         showcase videos (H.264 MP4, 1280 × 800) + first/last-frame posters
 assets/og.jpg         social preview image
