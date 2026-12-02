@@ -11,6 +11,7 @@ export async function render(el) {
   setCrumbs([{ label: 'Mi mochila', href: '/' }, { label: 'Ajustes' }]);
   const page = h('div.page', { style: { maxWidth: '760px' } });
   el.append(page);
+  const prof = (await store.pref('profile', null)) || {};
   const draw = () => {
     page.innerHTML = '';
     page.append(h('div.page-h', h('div', h('h1', 'Ajustes'))));
@@ -36,6 +37,13 @@ export async function render(el) {
         h('button.btn', { onclick: async () => { await auth.signOut(); go('/entrar'); } }, 'Cerrar sesión')));
     }
     page.append(acct);
+
+    // Profile: name and course shown on Mi mochila
+    const nameIn = h('input', { type: 'text', value: prof.name || '', placeholder: 'Tu nombre', maxlength: 60 });
+    const courseIn = h('input', { type: 'text', value: prof.course || '', placeholder: '4º de Medicina', maxlength: 60 });
+    page.append(h('form.card.pad.stack', { style: { marginTop: '16px' }, onsubmit: async (e) => { e.preventDefault(); await store.setPref('profile', { name: nameIn.value.trim(), course: courseIn.value.trim() }); toast('Perfil guardado'); } },
+      h('h3', 'Perfil'),
+      h('div.row', { style: { alignItems: 'end' } }, h('label.field', { style: { flex: '1 1 200px' } }, 'Cómo te llamamos', nameIn), h('label.field', { style: { flex: '1 1 200px' } }, 'Curso o carrera', courseIn), h('button.btn', { type: 'submit' }, 'Guardar'))));
 
     // AI
     const p = ai.prefs();

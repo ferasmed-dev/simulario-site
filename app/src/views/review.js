@@ -5,12 +5,14 @@ import { setCrumbs } from '../app.js';
 import { isDue, review } from '../lib/srs.js';
 import { optText } from '../lib/engine.js';
 
-export async function render(el, { subjectId }) {
+export async function render(el, { subjectId, temas: temaFilter, modo }) {
   const subject = subjectId ? await store.get('subjects', subjectId) : null;
   setCrumbs([{ label: 'Mi mochila', href: '/' }, ...(subject ? [{ label: subject.name, href: `/s/${subject.id}` }] : []), { label: 'Repasar' }]);
   const page = h('div.page', { style: { maxWidth: '760px' } });
   el.append(page);
-  const cards = (await store.list('cards', subjectId ? { subjectId } : undefined)).filter((c) => isDue(c)).sort((a, b) => a.due.localeCompare(b.due));
+  const only = temaFilter ? new Set(temaFilter.split(',')) : null;
+  const pick = modo === 'fall' ? (c) => (c.lapses || 0) > 0 || c.lastGrade === 0 : (c) => isDue(c);
+  const cards = (await store.list('cards', subjectId ? { subjectId } : undefined)).filter((c) => (!only || only.has(c.temaId)) && pick(c)).sort((a, b) => a.due.localeCompare(b.due));
   const items = (await store.list('items')).filter((i) => i.kind === 'exam' && i.data);
   const temas = await store.list('temas');
   let i = 0, done = 0, flipped = false;
@@ -24,7 +26,7 @@ export async function render(el, { subjectId }) {
 
   function draw() {
     page.innerHTML = '';
-    page.append(h('div.page-h', h('div', h('h1', 'Repasar'), h('p', `${cards.length - i} pendientes · ${done} repasadas hoy`))));
+    page.append(h('div.page-h', h('div', h('h1', modo === 'fall' ? 'Repaso de falladas' : 'Repasar'), h('p', `${cards.length - i} pendientes · ${done} repasadas hoy`))));
     while (i < cards.length && !find(cards[i])) i++;
     if (i >= cards.length) {
       page.append(h('div.card.empty', h('h2', done ? 'Repaso terminado' : 'No tienes nada pendiente'), h('p', done ? 'Las preguntas volverán cuando toque, más espaciadas cuanto mejor las sepas.' : 'Haz un examen en tema2exam: las preguntas que respondas entran aquí y vuelven justo antes de que las olvides.'), h('a.btn.primary', { href: subject ? `#/s/${subject.id}` : '#/' }, 'Volver')));

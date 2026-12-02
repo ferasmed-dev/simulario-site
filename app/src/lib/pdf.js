@@ -1,11 +1,23 @@
 // PDF → text in the browser with the vendored pdf.js (Apache-2.0, vendor/pdfjs). Loaded only when a PDF is dropped.
 
 let lib = null;
+// The site ships pdf.js in vendor/. The preview inside Claude has no vendor/ folder, so it falls back to the
+// same version on cdnjs (allowed by Claude's page policy); pdf.js then runs its worker from there.
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/6.2.108/';
 async function load() {
   if (lib) return lib;
-  try { lib = await import('../../vendor/pdfjs/pdf.min.mjs'); }
-  catch (e) { throw new Error('el lector de PDF no está disponible aquí; sube el tema como .txt, .docx o pega el texto'); }
-  lib.GlobalWorkerOptions.workerSrc = new URL('../../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
+  try {
+    lib = await import('../../vendor/pdfjs/pdf.min.mjs');
+    lib.GlobalWorkerOptions.workerSrc = new URL('../../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
+  } catch (e) {
+    try {
+      lib = await import(CDN + 'pdf.min.mjs');
+      lib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.worker.min.mjs';
+    } catch (e2) {
+      lib = null;
+      throw new Error('el lector de PDF no está disponible aquí; sube el tema como .txt, .docx o pega el texto');
+    }
+  }
   return lib;
 }
 

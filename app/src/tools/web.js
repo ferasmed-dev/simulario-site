@@ -1,5 +1,5 @@
 // tema2web: the tema as an interactive study page (sections, tables, algorithms, glossary hovers, self-checks, review mode).
-import { h, icon, esc, rich, bus, fold, debounce } from '../util.js';
+import { h, icon, esc, rich, bus, fold, debounce, now } from '../util.js';
 import { store } from '../store/index.js';
 import * as jobs from '../jobs.js';
 import { genScreen, start, tutor, regenButton } from './shared.js';
@@ -8,8 +8,9 @@ export async function mount(body, { tema, subject, actions }) {
   const id = jobs.itemId(tema.id, 'web');
   let offs = [];
   let io = null;
-  const readKey = `read:${tema.id}`;
-  let read = new Set(await store.pref(readKey, []));
+  const st0 = await store.temaState(tema.id);
+  let read = new Set(st0.read || (await store.pref(`read:${tema.id}`, [])));
+  let lastSeen = null;
 
   async function draw() {
     offs.forEach((f) => f()); offs = [];
@@ -72,8 +73,14 @@ export async function mount(body, { tema, subject, actions }) {
     setProgress();
     io = new IntersectionObserver((ents) => {
       let changed = false;
-      for (const en of ents) if (en.isIntersecting && en.intersectionRatio > 0.6 && !read.has(en.target.dataset.sid)) { read.add(en.target.dataset.sid); changed = true; toc.querySelector(`[data-sid="${en.target.dataset.sid}"]`)?.classList.add('read'); }
-      if (changed) { setProgress(); saveRead(); }
+      for (const en of ents) {
+        if (!en.isIntersecting || en.intersectionRatio <= 0.6) continue;
+        const sid = en.target.dataset.sid;
+        lastSeen = { sid, title: (w.sections || []).find((x) => x.id === sid)?.title || '', total: secs.length };
+        if (!read.has(sid)) { read.add(sid); toc.querySelector(`[data-sid="${sid}"]`)?.classList.add('read'); setProgress(); }
+        changed = true;
+      }
+      if (changed) saveRead();
     }, { root: body, threshold: [0.6] });
     secs.forEach((s) => io.observe(s.querySelector('.wbody') ? s : s));
 
@@ -92,7 +99,7 @@ export async function mount(body, { tema, subject, actions }) {
       });
     }
   }
-  const saveRead = debounce(() => store.setPref(readKey, [...read]), 800);
+  const saveRead = debounce(() => store.patchTemaState(tema.id, { read: [...read], ...(lastSeen ? { webPos: { ...lastSeen, at: now() } } : {}) }), 1200);
 
   const offStart = bus.on('job', (e) => { if (e.temaId === tema.id && e.kind === 'web' && e.state !== 'progress') draw(); });
   await draw();

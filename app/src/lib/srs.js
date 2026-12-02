@@ -22,6 +22,7 @@ export function review(card, grade, at = Date.now()) {
     c.due = new Date(at + c.interval * DAY).toISOString();
   }
   c.lastReview = new Date(at).toISOString();
+  c.lastGrade = grade;
   return c;
 }
 

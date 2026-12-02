@@ -1,6 +1,6 @@
 // tema2simulation pane: a parameter model generated for this tema (lib/sim.js, safe evaluator) and the
 // Simulario simulators that match the tema, embedded on demand.
-import { h, icon, esc, bus } from '../util.js';
+import { h, icon, esc, bus, debounce, now } from '../util.js';
 import { store } from '../store/index.js';
 import * as jobs from '../jobs.js';
 import { genScreen, start, regenButton, tutor } from './shared.js';
@@ -38,7 +38,7 @@ export async function mount(body, { tema, subject, actions }) {
       return;
     }
     const rb = regenButton('sim', tema, subject); if (rb) actions.append(rb);
-    model(item.data);
+    await model(item.data);
   }
 
   function catalog(open) {
@@ -63,8 +63,16 @@ export async function mount(body, { tema, subject, actions }) {
     body.append(h('iframe.frame', { src: s.url + '?lang=es', title: s.title, style: { height: 'calc(100% - 50px)' }, allow: 'fullscreen' }));
   }
 
-  function model(spec) {
-    const vals = defaults(spec);
+  async function model(spec) {
+    const saved = (await store.temaState(tema.id)).sim;
+    const vals = { ...defaults(spec), ...(saved?.spec === spec.title ? saved.vals : {}) };
+    let presetLabel = saved?.spec === spec.title ? saved.preset || '' : '';
+    const saveSim = debounce(() => {
+      const changed = spec.inputs.filter((x) => vals[x.key] !== x.value).slice(0, 2);
+      const summary = (changed.length ? changed : spec.inputs.slice(0, 1)).map((x) => `${x.label} ${fmt(vals[x.key], x.step && x.step < 1 ? 1 : 0)}${x.unit ? ' ' + x.unit : ''}`).join(' · ');
+      store.patchTemaState(tema.id, { sim: { spec: spec.title, vals: { ...vals }, preset: presetLabel, summary, at: now() } });
+    }, 900);
+    let userMoved = false;
     const root = h('div.sim');
     const ctl = h('div.ctl');
     const view = h('div.stack');
@@ -75,14 +83,14 @@ export async function mount(body, { tema, subject, actions }) {
       const pre = h('div.stack', { style: { gap: '6px' } }, h('span.lbl', 'Casos'));
       const row = h('div.row', { style: { gap: '6px' } });
       const note = h('p.muted', { style: { fontSize: '13px', margin: 0 } });
-      row.append(h('button.btn.sm', { onclick: () => { Object.assign(vals, defaults(spec)); note.textContent = ''; sync(); } }, 'Normal'));
-      for (const p of spec.presets) row.append(h('button.btn.sm', { onclick: () => { Object.assign(vals, defaults(spec), p.values); note.textContent = p.explain || ''; sync(); } }, p.label));
+      row.append(h('button.btn.sm', { onclick: () => { Object.assign(vals, defaults(spec)); presetLabel = ''; note.textContent = ''; userMoved = true; sync(); } }, 'Normal'));
+      for (const p of spec.presets) row.append(h('button.btn.sm', { onclick: () => { Object.assign(vals, defaults(spec), p.values); presetLabel = p.label; note.textContent = p.explain || ''; userMoved = true; sync(); } }, p.label));
       pre.append(row, note); ctl.append(pre);
     }
     const sliders = {};
     for (const x of spec.inputs) {
       const out = h('span.v', '');
-      const r = h('input', { type: 'range', min: x.min, max: x.max, step: x.step || (x.max - x.min) / 100, value: x.value, 'aria-label': x.label, oninput: (e) => { vals[x.key] = +e.target.value; sync(); } });
+      const r = h('input', { type: 'range', min: x.min, max: x.max, step: x.step || (x.max - x.min) / 100, value: x.value, 'aria-label': x.label, oninput: (e) => { vals[x.key] = +e.target.value; presetLabel = ''; userMoved = true; sync(); } });
       sliders[x.key] = { r, out };
       ctl.append(h('label.slider', { title: x.help || '' }, h('div.row', h('span', x.label), out), r,
         Array.isArray(x.normal) ? h('span.muted', { style: { fontSize: '11.5px' } }, `normal ${fmt(x.normal[0])}–${fmt(x.normal[1])} ${x.unit || ''}`) : null));
@@ -91,7 +99,7 @@ export async function mount(body, { tema, subject, actions }) {
     const rules = h('div.rules', { 'aria-live': 'polite' });
     const chart = h('div.chart.card.pad');
     view.append(outs, h('div.stack', h('span.lbl', 'Interpretación'), rules), chart);
-    if (spec.questions?.length) view.append(h('div.checks', h('span.lbl', '¿Qué pasa si…?'), spec.questions.map((q) => h('details', h('summary', q.q), h('p', q.a), q.preset ? h('button.btn.sm', { onclick: () => { const p = spec.presets.find((x) => x.key === q.preset); if (p) { Object.assign(vals, defaults(spec), p.values); sync(); } } }, 'Probarlo') : null))));
+    if (spec.questions?.length) view.append(h('div.checks', h('span.lbl', '¿Qué pasa si…?'), spec.questions.map((q) => h('details', h('summary', q.q), h('p', q.a), q.preset ? h('button.btn.sm', { onclick: () => { const p = spec.presets.find((x) => x.key === q.preset); if (p) { Object.assign(vals, defaults(spec), p.values); presetLabel = p.label; userMoved = true; sync(); } } }, 'Probarlo') : null))));
     if (spec.notes) view.append(h('p.muted', { style: { fontSize: '12.5px' } }, h('span.chip', 'Modelo'), ' ', spec.notes));
     view.append(h('p.muted', { style: { fontSize: '12px' } }, 'Herramienta docente · no apta para uso clínico.'));
 
@@ -109,6 +117,7 @@ export async function mount(body, { tema, subject, actions }) {
       if (!res.fired.length) rules.append(h('div.rule.ok', 'Sin hallazgos fuera de lo normal con estos valores.'));
       for (const r of res.fired) rules.append(h(`div.rule.${['warn', 'ok', 'info'].includes(r.tone) ? r.tone : 'info'}`, r.text));
       drawChart(chart, spec, vals);
+      if (userMoved) saveSim();
     }
     sync();
     const t = tutor(body, { tema, subject, context: () => `El alumno está en la simulación «${spec.title}» con estos valores: ${Object.entries(vals).map(([k, v]) => `${k}=${v}`).join(', ')}.` });

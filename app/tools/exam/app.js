@@ -184,6 +184,7 @@ function imageBox(img) {
 
 function renderRun() {
   if (state.settings.mode === 'flash') return renderFlash();
+  try { const c = window.TEMA2EXAM || {}; if (typeof c.onProgress === 'function') c.onProgress({ exam: state.exam, answers: state.answers, drafts: state.drafts, i: state.i }); } catch (err) { console.error(err); } // [simulario]
   const e = state.exam, q = e.questions[state.i], lab = e.settings.labels;
   header(temaKicker(q));
   const ans = state.answers[state.i], done = ans != null, last = state.i === e.questions.length - 1;
@@ -460,7 +461,9 @@ async function init() {
   await loadBanks();
   const n = normalizeSettings(state.settings, state.banks);
   state.settings = { ...state.settings, temas: n.temas, style: n.style, difficulty: n.difficulty, options: n.options, count: n.count, special: n.special };
-  show('setup');
+  const r = cfg.resume; // [simulario] reopen an exam in progress
+  if (r && r.exam && Array.isArray(r.answers)) { state.exam = r.exam; state.answers = r.answers; state.drafts = r.drafts || []; state.i = Math.min(r.i || 0, r.exam.questions.length - 1); state.settings.mode = 'test'; show('run'); }
+  else show('setup');
   tutor = await getTutor();
   if (!tutor) { $('f').classList.add('hide'); add('sys', 'El chat se activa dentro de Claude o en la plataforma Simulario.'); }
   if (state.view === 'run') renderRun();
