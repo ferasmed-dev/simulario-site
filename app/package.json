@@ -1,0 +1,13 @@
+{
+  "name": "simulario-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulario platform: Mi mochila + tema2web, tema2exam, tema2simulation and exam2radar in one workspace.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:exam": "node scripts/build-exam.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "UNLICENSED"
+}

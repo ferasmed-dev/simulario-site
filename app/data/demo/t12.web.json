@@ -1,0 +1,331 @@
+{
+ "schema": "simulario/web@1",
+ "generatedBy": "demo",
+ "title": "Tubulopatías",
+ "subtitle": "Defectos de los transportadores tubulares, segmento a segmento.",
+ "overview": "Una **tubulopatía** es la disfunción de uno o varios transportadores del túbulo sin afectación glomerular inicial. Se entienden por **segmento**: el túbulo proximal reabsorbe casi todo (Fanconi, ATR II, cistinuria), el asa de Henle y el distal manejan Na, K, Ca y Mg (Bartter, Gitelman) y el colector ajusta K, H⁺ y agua (ATR I y IV, Liddle, diabetes insípida nefrogénica).",
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Síndrome de Fanconi",
+   "summary": "Fallo **global del túbulo proximal**: se pierden en orina glucosa, aminoácidos, fosfato, bicarbonato, ácido úrico y proteínas de bajo peso molecular.",
+   "blocks": [
+    {
+     "type": "points",
+     "items": [
+      "**Glucosuria normoglucémica**, aminoaciduria, fosfaturia (raquitismo / osteomalacia), ATR tipo II, proteinuria tubular, hipopotasemia, hipouricemia y poliuria."
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "Causas",
+     "columns": [
+      "Hereditarias",
+      "Adquiridas"
+     ],
+     "rows": [
+      [
+       "Cistinosis (la más frecuente en niños), síndrome de Lowe, Wilson, Dent, galactosemia",
+       "Fármacos: cisplatino, ifosfamida, tenofovir, cidofovir; mieloma (cadenas ligeras), Sjögren, amiloidosis, metales pesados (cadmio, plomo), ácido aristolóquico"
+      ]
+     ]
+    },
+    {
+     "type": "points",
+     "items": [
+      "Tratamiento: bicarbonato o citrato, potasio, fosfato con vitamina D activa, agua abundante y tratar la causa."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Qué es la glucosuria normoglucémica?",
+     "a": "Glucosa en orina con glucemia normal, por fallo de su reabsorción proximal (SGLT2)."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Otras tubulopatías proximales",
+   "summary": "Defectos de un solo transportador.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Tubulopatías proximales simples",
+     "columns": [
+      "Entidad",
+      "Defecto",
+      "Clave"
+     ],
+     "rows": [
+      [
+       "Glucosuria renal",
+       "SGLT2 (AD)",
+       "Umbral 140–180 mg/dl; benigna, no progresa; base de los iSGLT2"
+      ],
+      [
+       "Cistinuria",
+       "Transportador de aminoácidos dibásicos (AR): cistina, ornitina, lisina, arginina",
+       "Litiasis desde la infancia, cristales hexagonales"
+      ],
+      [
+       "Hipouricemia renal",
+       "URAT1",
+       "Urato < 2 mg/dl, uricosuria > 700 mg/día, litiasis y FRA tras ejercicio"
+      ],
+      [
+       "Raquitismo hipofosfatémico ligado al X",
+       "PHEX → ↑ FGF-23",
+       "Fosfaturia; fosfato oral + calcitriol o burosumab"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "exam",
+     "text": "Cistinuria: la cistina precipita en orina **ácida**. Tratamiento de por vida: mucha agua, alcalinizar con citrato potásico, dieta pobre en sal y quelantes (D-penicilamina, tiopronina, captopril)."
+    },
+    {
+     "type": "points",
+     "items": [
+      "Cistinosis: AR, gen CTNS, depósito lisosomal de cistina; la primera manifestación es un Fanconi; cisteamina; el trasplante corrige el riñón pero no la enfermedad sistémica."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿En qué pH urinario precipita la cistina?",
+     "a": "En orina ácida; por eso se alcaliniza con citrato potásico."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Acidosis tubulares renales",
+   "summary": "Acidosis metabólica **hiperclorémica (anion gap normal)** de origen tubular. Tres tipos con fisiología y tratamiento distintos.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Comparación de las ATR",
+     "columns": [
+      "",
+      "ATR I (distal)",
+      "ATR II (proximal)",
+      "ATR IV (hipoaldosteronismo)"
+     ],
+     "rows": [
+      [
+       "Defecto",
+       "No secreta H⁺ en el colector",
+       "Baja el umbral de reabsorción de HCO₃⁻ (< 20)",
+       "Falta de aldosterona o resistencia"
+      ],
+      [
+       "pH urinario",
+       "> 5,3 siempre",
+       "< 5,3 cuando el HCO₃ plasmático es bajo",
+       "< 5,5"
+      ],
+      [
+       "Potasio",
+       "Bajo",
+       "Bajo",
+       "**Alto**"
+      ],
+      [
+       "Clave",
+       "Nefrocalcinosis, litiasis, citrato urinario bajo",
+       "EF de HCO₃ > 15 % con bicarbonato; Fanconi",
+       "Diabetes, ERC 3–5, fármacos (IECA, AINE, trimetoprim, tacrolimus)"
+      ],
+      [
+       "Tratamiento",
+       "Citrato 1–3 mEq/kg/día + K",
+       "Citrato o bicarbonato 10–20 mEq/kg/día + K",
+       "Tratar la causa, fludrocortisona, bicarbonato, dieta pobre en K"
+      ]
+     ]
+    },
+    {
+     "type": "formula",
+     "label": "Anion gap urinario",
+     "expr": "(Na + K) − Cl en orina",
+     "note": "Negativo = el riñón excreta NH₄⁺ (causa extrarrenal o ATR II); positivo = no lo excreta (ATR I o IV)."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Qué ATR cursa con hiperpotasemia?",
+     "a": "La tipo IV (hipoaldosteronismo)."
+    },
+    {
+     "q": "¿Por qué la ATR II necesita tanto bicarbonato?",
+     "a": "Porque lo que se aporta se pierde en orina al superar el umbral proximal bajo."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bartter y Gitelman",
+   "summary": "Alcalosis metabólica **hipopotasémica e hipoclorémica** con **presión arterial normal o baja** y renina y aldosterona altas: se comportan como un diurético crónico.",
+   "blocks": [
+    {
+     "type": "compare",
+     "title": "Bartter frente a Gitelman",
+     "items": [
+      {
+       "name": "Bartter",
+       "points": [
+        "Rama ascendente gruesa (como la furosemida)",
+        "Neonatal o infantil, poliuria, retraso del crecimiento",
+        "Calciuria normal o alta, nefrocalcinosis"
+       ]
+      },
+      {
+       "name": "Gitelman",
+       "points": [
+        "Túbulo distal, cotransportador NCC (como las tiazidas)",
+        "Adolescente o adulto, calambres, tetania",
+        "**Hipocalciuria** e **hipomagnesemia** marcadas"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "points",
+     "items": [
+      "Tratamiento: K y Mg orales, AINE (sobre todo en Bartter), antialdosterónicos o amilorida, IECA/ARA II; en Gitelman, sales de magnesio."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "text": "Truco: Bartter = furosemida (pierde calcio); Gitelman = tiazida (retiene calcio)."
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Qué dato urinario separa Gitelman de Bartter?",
+     "a": "La calciuria: baja en Gitelman, normal o alta en Bartter."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Liddle y pseudohipoaldosteronismos",
+   "summary": "Trastornos del canal ENaC y de la vía de la aldosterona en el colector.",
+   "blocks": [
+    {
+     "type": "table",
+     "caption": "Diferencias clave",
+     "columns": [
+      "Entidad",
+      "PA",
+      "Potasio",
+      "Renina / aldosterona",
+      "Tratamiento"
+     ],
+     "rows": [
+      [
+       "Liddle (ENaC hiperactivo)",
+       "Alta",
+       "Bajo",
+       "Bajas",
+       "Amilorida o triamtereno"
+      ],
+      [
+       "Pseudohipoaldosteronismo I (resistencia a aldosterona)",
+       "Baja o normal",
+       "Alto",
+       "Altas",
+       "Sal, fludrocortisona a dosis altas"
+      ],
+      [
+       "Pseudohipoaldosteronismo II, Gordon (WNK, NCC hiperactivo)",
+       "Alta",
+       "Alto",
+       "Bajas",
+       "Tiazidas"
+      ]
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "Hipopotasemia con HTA y renina y aldosterona suprimidas: ¿qué sospechas?",
+     "a": "Síndrome de Liddle (o exceso de mineralocorticoide no aldosterónico)."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Calcio, magnesio y diabetes insípida nefrogénica",
+   "summary": "",
+   "blocks": [
+    {
+     "type": "points",
+     "items": [
+      "**Hipercalciuria idiopática**: > 4 mg/kg/día con calcemia normal; litiasis, hematuria, osteopenia. Tratamiento: líquidos, calcio normal en la dieta, poca sal y tiazidas.",
+      "**Hipomagnesemia** (< 1,7 mg/dl): Gitelman, diuréticos, ciclosporina, IBP (omeprazol), alcohol; clínica como la hipocalcemia; magnesio oral.",
+      "**Diabetes insípida nefrogénica**: el colector no responde a la ADH (V2 o AQP2 hereditarios; litio, hipercalcemia, hipopotasemia). Poliuria hipotónica que no responde a desmopresina. Tratamiento: tiazidas, dieta pobre en sal y proteínas, amilorida si es por litio."
+     ]
+    }
+   ],
+   "check": [
+    {
+     "q": "¿Por qué las tiazidas reducen la poliuria en la DI nefrogénica?",
+     "a": "Contraen el volumen y aumentan la reabsorción proximal de sodio y agua, así llega menos agua al colector."
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Fanconi",
+   "def": "Fallo global del túbulo proximal con pérdida urinaria de glucosa, aminoácidos, fosfato, bicarbonato y urato."
+  },
+  {
+   "term": "cistinosis",
+   "def": "Enfermedad lisosomal AR (gen CTNS); causa más frecuente de Fanconi en niños."
+  },
+  {
+   "term": "SGLT2",
+   "def": "Cotransportador sodio-glucosa del túbulo proximal; diana de los iSGLT2."
+  },
+  {
+   "term": "ENaC",
+   "def": "Canal epitelial de sodio del colector, regulado por la aldosterona; lo bloquea la amilorida."
+  },
+  {
+   "term": "FGF-23",
+   "def": "Hormona fosfatúrica de origen óseo; elevada en el raquitismo hipofosfatémico ligado al X."
+  },
+  {
+   "term": "anion gap urinario",
+   "def": "(Na + K) − Cl en orina; estima la excreción de amonio."
+  },
+  {
+   "term": "nefrocalcinosis",
+   "def": "Depósito de calcio en el parénquima renal; típico de la ATR I y del Bartter."
+  },
+  {
+   "term": "hipercalciuria",
+   "def": "Calcio urinario > 4 mg/kg/día."
+  },
+  {
+   "term": "Gordon",
+   "def": "Pseudohipoaldosteronismo tipo II: HTA, hiperpotasemia y acidosis que responden a tiazidas."
+  }
+ ],
+ "highYield": [
+  "Fanconi: glucosuria normoglucémica + aminoaciduria + fosfaturia + ATR II.",
+  "ATR IV = hiperpotasemia; ATR I = nefrocalcinosis; ATR II = Fanconi.",
+  "Bartter = furosemida; Gitelman = tiazida con hipoMg e hipocalciuria.",
+  "Liddle: HTA + hipoK con renina y aldosterona bajas → amilorida.",
+  "Cistinuria: alcalinizar la orina."
+ ],
+ "pitfalls": [
+  "Confundir Liddle (renina y aldosterona bajas) con hiperaldosteronismo primario (aldosterona alta).",
+  "Creer que la ATR II tiene siempre pH urinario alto: acidifica cuando el bicarbonato plasmático está por debajo del umbral."
+ ]
+}
