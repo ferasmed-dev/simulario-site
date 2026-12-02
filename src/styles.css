@@ -108,41 +108,41 @@ a.wurl:focus-visible{outline:2px solid #A59EFF;outline-offset:2px}
 .fx-line{fill:none;stroke:#4B3FE0;stroke-width:2;stroke-dasharray:1}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes fx0{0%,0%{opacity:0;transform:translateY(6px)}6%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-tema{animation:fx0 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-tema{animation:fx0 5s linear infinite;animation-play-state:paused}
 @keyframes fx1{0%,8%{stroke-dashoffset:1;opacity:1}18%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
-.flow.armed .fx-l1{animation:fx1 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-l1{animation:fx1 5s linear infinite;animation-play-state:paused}
 @keyframes fx2{0%,10%{stroke-dashoffset:1;opacity:1}20%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
-.flow.armed .fx-l2{animation:fx2 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-l2{animation:fx2 5s linear infinite;animation-play-state:paused}
 @keyframes fx3{0%,12%{stroke-dashoffset:1;opacity:1}22%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
-.flow.armed .fx-l3{animation:fx3 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-l3{animation:fx3 5s linear infinite;animation-play-state:paused}
 @keyframes fx4{0%,16%{opacity:0;transform:translateY(6px)}22%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-o1{animation:fx4 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-o1{animation:fx4 5s linear infinite;animation-play-state:paused}
 @keyframes fx5{0%,18%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-o2{animation:fx5 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-o2{animation:fx5 5s linear infinite;animation-play-state:paused}
 @keyframes fx6{0%,20%{opacity:0;transform:translateY(6px)}26%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-o3{animation:fx6 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-o3{animation:fx6 5s linear infinite;animation-play-state:paused}
 @keyframes fx7{0%,34%{opacity:0;transform:translateY(6px)}40%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-ex{animation:fx7 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-ex{animation:fx7 5s linear infinite;animation-play-state:paused}
 @keyframes fx8{0%,40%{stroke-dashoffset:1;opacity:1}47%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
-.flow.armed .fx-l4{animation:fx8 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-l4{animation:fx8 5s linear infinite;animation-play-state:paused}
 @keyframes fx9{0%,45%{opacity:0;transform:translateY(6px)}51%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-rad{animation:fx9 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-rad{animation:fx9 5s linear infinite;animation-play-state:paused}
 @keyframes fx10{0%,50%{stroke-dashoffset:1;opacity:1}55%,92%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
-.flow.armed .fx-l5{animation:fx10 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-l5{animation:fx10 5s linear infinite;animation-play-state:paused}
 @keyframes fx11{0%,54%{opacity:0;transform:translateY(6px)}58%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-c1{animation:fx11 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-c1{animation:fx11 5s linear infinite;animation-play-state:paused}
 @keyframes fx12{0%,57%{opacity:0;transform:translateY(6px)}61%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-c2{animation:fx12 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-c2{animation:fx12 5s linear infinite;animation-play-state:paused}
 @keyframes fx13{0%,60%{opacity:0;transform:translateY(6px)}64%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-c3{animation:fx13 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-c3{animation:fx13 5s linear infinite;animation-play-state:paused}
 @keyframes fx14{0%,63%{opacity:0;transform:translateY(6px)}67%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-c4{animation:fx14 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-c4{animation:fx14 5s linear infinite;animation-play-state:paused}
 @keyframes fx15{0%,66%{opacity:0;transform:translateY(6px)}70%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-c5{animation:fx15 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-c5{animation:fx15 5s linear infinite;animation-play-state:paused}
 @keyframes fx16{0%,72%{opacity:0;transform:translateY(6px)}76%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-hot{animation:fx16 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-hot{animation:fx16 5s linear infinite;animation-play-state:paused}
 @keyframes fx17{0%,74%{opacity:0;transform:translateY(6px)}80%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
-.flow.armed .fx-lab{animation:fx17 10s linear infinite;animation-play-state:paused}
+.flow.armed .fx-lab{animation:fx17 5s linear infinite;animation-play-state:paused}
 .flow.armed.play [class*="fx-"]{animation-play-state:running}
 /* /tools flow diagram */
 /* tools details (generated) */
@@ -196,3 +196,23 @@ html{scroll-behavior:auto}
 }
 [hidden]{display:none !important}
 .wurlrow .wpane{display:block;width:100%}
+
+/* hero: the tools diagram comes first */
+.hero-flow{width:100%;max-width:1120px}
+/* «En detalle»: tema2simulation shows the four-tab showcase full width */
+.detail.wide{grid-template-columns:minmax(0,1fr)}
+.detail.wide .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.detail.wide .detail-media{display:flex;flex-direction:column;align-items:center}
+.detail .wcap{margin:14px 0 0}
+@media (max-width:860px){.detail.wide .steps{grid-template-columns:minmax(0,1fr)}}
+/* tema2exam mock-up */
+.mk-exam{gap:10px}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mk-chip{font-size:12px;line-height:16px;padding:5px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #E1E3EE;color:#12142B}
+.mk-chip.mk-dark{background:#12142B;border-color:#12142B;color:#FFFFFF}
+.mk-count{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;color:#5A5F7A;margin-left:auto}
+.mk-q{margin:4px 0 2px;font:600 18px/1.35 "Space Grotesk",system-ui,sans-serif;color:#12142B}
+.mk-opt{display:flex;gap:10px;align-items:baseline;background:#FFFFFF;border:1.5px solid #E1E3EE;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4;color:#12142B}
+.mk-opt b{color:#3127B8;font-weight:600}
+.mk-opt.mk-ok{border-color:#3DDCB0;background:#DDF8EF}
+.mk-why{margin:2px 0 0;font-size:14px;line-height:20px;color:#12142B}

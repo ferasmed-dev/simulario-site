@@ -40,7 +40,12 @@ test('both languages have the same structure', () => {
     const vids = html[lang].match(/<video [\s\S]*?<\/video>/g) || [];
     const showcase = vids.filter((v) => v.includes('class="vid"'));
     assert.equal(showcase.length, 4, `${lang}: one video per slide`);
-    assert.equal(vids.filter((v) => v.includes('class="dvid"')).length, 1, `${lang}: the simulator recording in «En detalle»`);
+    assert.equal(vids.filter((v) => v.includes('class="dvid"')).length, 0, `${lang}: no separate recording any more`);
+    const sim = html[lang].match(/<article id="detalle-tema2simulation"[\s\S]*?<\/article>/)[0];
+    assert.ok(sim.includes('<div class="win">') && (sim.match(/class="wslide( cur)?"/g) || []).length === 4, `${lang}: the four-tab showcase lives in the tema2simulation detail`);
+    const main = html[lang].match(/<main[\s\S]*?<\/main>/)[0];
+    assert.ok(main.indexOf('<figure class="flow') < main.indexOf('<h1'), `${lang}: the tools diagram is the first thing on the page`);
+    assert.ok(main.indexOf('<figure class="flow') < main.indexOf('class="win"'), `${lang}: showcase no longer in the hero`);
     for (const v of vids) {
       for (const attr of ['muted', 'playsinline', 'poster=', 'data-poster-end=', 'type="video/mp4"', 'aria-label=']) assert.ok(v.includes(attr), `${lang}: video missing ${attr}`);
     }
@@ -59,7 +64,7 @@ test('language attributes and alternates are set', () => {
 });
 
 test('the menu holds only the four tools, each linking to its card', () => {
-  const TOOLS = ['tema2web', 'tema2anki', 'tema2simulation', 'exam2radar'];
+  const TOOLS = ['tema2web', 'tema2exam', 'tema2simulation', 'exam2radar'];
   for (const [lang, s] of Object.entries(html)) {
     const header = s.match(/<header[\s\S]*?<\/header>/)[0];
     const headerLinks = [...header.matchAll(/class="nl[^"]*" href="#([^"]+)"/g)].map((m) => m[1]);
