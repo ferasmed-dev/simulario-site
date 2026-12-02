@@ -21,7 +21,7 @@ The website of **Simulario**, a collection of interactive simulators for learnin
     - `tema2simulation`: a tema becomes one simulator covering almost all of it.
     - `exam2radar`: past exams become a tema × year heatmap, with repeated questions and practice.
 
-    None has a public URL yet, so the cards carry no outside link and the intro says they open soon. Each card ends with «Ver en detalle».
+    The tools run inside the platform at `app/`, so the cards carry no outside link. Each card ends with «Ver en detalle».
 - **En detalle** (after the cards): one row per tool, with four numbered steps beside a picture.
   - `tema2web`: a hover-card mock-up.
   - `tema2exam`: an exam-style question mock-up (5 options a–e, the correct one highlighted).
