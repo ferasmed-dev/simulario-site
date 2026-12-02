@@ -36,6 +36,6 @@ export async function render(el) {
       h('h2', { style: { fontSize: '24px' } }, 'Entra en tu mochila'),
       h('p.muted', { style: { margin: '0 0 6px' } }, 'Sin cuenta puedes empezar ya; guarda tu correo cuando quieras para no perder nada.'),
       anon, h('div.or', 'o'), google, magic, msg,
-      h('p.muted', { style: { fontSize: '12px', marginTop: '10px' } }, 'Herramienta docente · no apta para uso clínico.'))),
+      h('p.muted', { style: { fontSize: '12px', marginTop: '10px' } }, 'Al entrar aceptas la ', h('a', { href: '../privacidad/' }, 'política de privacidad'), '. Herramienta docente · no apta para uso clínico.'))),
   ));
 }
