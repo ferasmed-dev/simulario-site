@@ -92,22 +92,25 @@ async function viaByok({ system, messages, maxTokens, onText, signal, tier }) {
   return out.text;
 }
 
-async function viaEdge({ system, messages, maxTokens, onText, signal, tier, task }) {
+async function viaEdge({ system, messages, maxTokens, onText, signal, tier, task, parent, meta }) {
   const url = config().supabaseUrl.replace(/\/$/, '') + '/functions/v1/platform-ai';
   const r = await fetch(url, {
     method: 'POST', signal,
     headers: { 'content-type': 'application/json', apikey: config().supabaseAnonKey, Authorization: `Bearer ${await auth.token()}` },
-    body: JSON.stringify({ task, system, messages, max_tokens: maxTokens, tier }),
+    body: JSON.stringify({ task, system, messages, max_tokens: maxTokens, tier, ...(parent != null ? { parent } : {}) }),
   });
   if (r.status === 429) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || 'Has llegado al límite diario de IA. Vuelve mañana o usa tu propia clave en Ajustes.'); e.code = j.code || 'quota'; throw e; }
-  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || `HTTP ${r.status}`); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || `HTTP ${r.status}`); e.code = j.code; e.status = r.status; throw e; }
+  // the charged call of a multi-part job (tema2web's outline) is the parent of its free parts
+  if (meta && r.headers.get('x-ai-usage-id')) meta.usageId = Number(r.headers.get('x-ai-usage-id')) || null;
   const out = await streamAnthropic(r, onText);
   if (out.stop === 'max_tokens') { const e = new Error('La respuesta se cortó por longitud.'); e.partial = out.text; e.code = 'max_tokens'; throw e; }
   return out.text;
 }
 
 /**
- * complete({ system, messages | prompt, maxTokens, tier: 'quick'|'default'|'complex', task, onText, signal }) → text
+ * complete({ system, messages | prompt, maxTokens, tier: 'quick'|'default'|'complex', task, onText, signal, parent, meta }) → text
+ * parent: usage id of the charged call a free part belongs to (edge only); meta: object that receives { usageId }.
  */
 export async function complete(o) {
   const p = provider();
@@ -141,6 +144,8 @@ export function extractJSON(text) {
 export async function json(o) {
   const messages = [{ role: 'user', content: o.prompt }];
   let text = await complete({ ...o, messages });
+  // repairing a charged multi-part call (tema2web outline) is one of its free parts, not a second charge
+  const repair = o.task === 'web' && o.meta?.usageId ? { task: 'web_part', parent: o.meta.usageId, meta: undefined } : {};
   for (let round = 0; round < 2; round++) {
     let obj = null, errs = [];
     try { obj = extractJSON(text); errs = o.validate ? o.validate(obj) : []; } catch (e) { errs = [e.message]; }
@@ -148,7 +153,7 @@ export async function json(o) {
     if (round === 1) { const e = new Error('La IA devolvió un resultado no válido: ' + errs.slice(0, 3).join('; ')); e.code = 'invalid'; throw e; }
     messages.push({ role: 'assistant', content: text.slice(0, 60000) });
     messages.push({ role: 'user', content: `El JSON tiene estos problemas:\n- ${errs.slice(0, 12).join('\n- ')}\n\nDevuelve el objeto JSON COMPLETO corregido, sin texto alrededor.` });
-    text = await complete({ ...o, messages });
+    text = await complete({ ...o, ...repair, messages });
   }
   return null;
 }

@@ -41,9 +41,11 @@ export async function render(el) {
     // Profile: name and course shown on Mi mochila
     const nameIn = h('input', { type: 'text', value: prof.name || '', placeholder: 'Tu nombre', maxlength: 60 });
     const courseIn = h('input', { type: 'text', value: prof.course || '', placeholder: '4º de Medicina', maxlength: 60 });
-    page.append(h('form.card.pad.stack', { style: { marginTop: '16px' }, onsubmit: async (e) => { e.preventDefault(); await store.setPref('profile', { name: nameIn.value.trim(), course: courseIn.value.trim() }); toast('Perfil guardado'); } },
+    const uniIn = h('input', { type: 'text', value: prof.university || '', placeholder: 'Opcional', maxlength: 80 });
+    page.append(h('form.card.pad.stack', { style: { marginTop: '16px' }, onsubmit: async (e) => { e.preventDefault(); Object.assign(prof, { name: nameIn.value.trim(), course: courseIn.value.trim(), university: uniIn.value.trim() }); await store.setPref('profile', prof); toast('Perfil guardado'); } },
       h('h3', 'Perfil'),
-      h('div.row', { style: { alignItems: 'end' } }, h('label.field', { style: { flex: '1 1 200px' } }, 'Cómo te llamamos', nameIn), h('label.field', { style: { flex: '1 1 200px' } }, 'Curso o carrera', courseIn), h('button.btn', { type: 'submit' }, 'Guardar'))));
+      h('div.row', { style: { alignItems: 'end' } }, h('label.field', { style: { flex: '1 1 180px' } }, 'Cómo te llamamos', nameIn), h('label.field', { style: { flex: '1 1 160px' } }, 'Curso o carrera', courseIn), h('label.field', { style: { flex: '1 1 180px' } }, 'Universidad', uniIn), h('button.btn', { type: 'submit' }, 'Guardar')),
+      h('p.muted', { style: { margin: 0, fontSize: '12.5px' } }, 'Tu nombre sale en la cabecera de tus webs de tema («Apuntes de …»). La universidad solo aparece si la pones aquí.')));
 
     // AI
     const p = ai.prefs();
