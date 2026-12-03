@@ -7,6 +7,7 @@ import { supabaseStore } from './store/supabase.js';
 import { initShell, refreshAiChip, setCrumbs, go } from './app.js';
 import { bus, toast } from './util.js';
 import { loadPlan } from './plan.js';
+import './assets.js'; // registers picture clean-up when temas are deleted
 
 const routes = [
   [/^\/entrar$/, () => import('./views/login.js')],

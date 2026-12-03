@@ -14,10 +14,11 @@ export function tokens(s) {
 export function cleanPages(pages) {
   const count = new Map();
   const norm = (l) => fold(l).replace(/\d+/g, '#').trim();
-  for (const p of pages) for (const l of new Set(p.split('\n').map(norm).filter(Boolean))) count.set(l, (count.get(l) || 0) + 1);
+  const isMark = (l) => /^\s*\[\[IMG:[A-Za-z0-9_-]+\]\]\s*$/.test(l); // image markers (lib/figures.js) always stay
+  for (const p of pages) for (const l of new Set(p.split('\n').filter((x) => !isMark(x)).map(norm).filter(Boolean))) count.set(l, (count.get(l) || 0) + 1);
   const limit = Math.max(3, Math.ceil(pages.length * 0.4));
   return pages.map((p) => p.split('\n')
-    .filter((l) => { const n = norm(l); return n && !(count.get(n) >= limit && pages.length >= 3) && !/^(pag(ina)?\.?\s*)?#(\s*(\/|de)\s*#)?$/.test(n); })
+    .filter((l) => { if (isMark(l)) return true; const n = norm(l); return n && !(count.get(n) >= limit && pages.length >= 3) && !/^(pag(ina)?\.?\s*)?#(\s*(\/|de)\s*#)?$/.test(n); })
     .join('\n')
     .replace(/(\w)-\n(\w)/g, '$1$2'));
 }

@@ -41,7 +41,10 @@ export const store = {
 
   async deleteSubject(id) {
     for (const t of await backend.list('temas', { subjectId: id })) await backend.del('prefs', `tema:${t.id}`).catch(() => {});
-    for (const k of ['cards', 'attempts', 'items', 'temas']) for (const r of await backend.list(k, { subjectId: id })) await backend.del(k, r.id);
+    for (const k of ['cards', 'attempts', 'items', 'temas']) for (const r of await backend.list(k, { subjectId: id })) {
+      await backend.del(k, r.id);
+      if (k === 'temas') bus.emit('change', { kind: 'temas', id: r.id, deleted: true }); // lets assets.js drop its pictures
+    }
     await store.del('subjects', id);
   },
   async deleteTema(t) {

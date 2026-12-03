@@ -3,6 +3,8 @@ import { h, icon, esc, rich, bus, fold, debounce, now } from '../util.js';
 import { store } from '../store/index.js';
 import * as jobs from '../jobs.js';
 import { genScreen, start, tutor, regenButton } from './shared.js';
+import * as web2 from './web2.js';
+import { WEB2 } from '../lib/web2.js';
 
 export async function mount(body, { tema, subject, actions }) {
   const id = jobs.itemId(tema.id, 'web');
@@ -11,18 +13,32 @@ export async function mount(body, { tema, subject, actions }) {
   const st0 = await store.temaState(tema.id);
   let read = new Set(st0.read || (await store.pref(`read:${tema.id}`, [])));
   let lastSeen = null;
+  let view = null;
 
-  async function draw() {
+  // draws are queued: a piece can land while the previous draw is still awaiting the store
+  let drawing = Promise.resolve();
+  const draw = () => (drawing = drawing.then(paint).catch((e) => console.error(e)));
+  async function paint() {
     offs.forEach((f) => f()); offs = [];
     io?.disconnect();
+    view?.destroy(); view = null;
     document.querySelectorAll('.gl-pop').forEach((p) => p.remove());
     body.innerHTML = '';
     actions.innerHTML = '';
     await jobs.ensureOfflineWeb(tema);
     const item = await store.get('items', id);
-    if (item.status === 'generating' && jobs.isRunning(tema.id, 'web')) {
-      const g = genScreen('web', { tema, subject, state: 'generating' });
-      body.append(g); offs.push(g._off); return;
+    const running = jobs.isRunning(tema.id, 'web');
+    // simulario/web@2: the apuntes-style page, written section by section (tools/web2.js)
+    if (running || item?.data?.schema === WEB2) {
+      if (running) actions.append(h('button.btn.ghost.sm', { onclick: () => jobs.cancel(tema.id, 'web') }, 'Cancelar'));
+      else { const rb = regenButton('web', tema, subject); if (rb) actions.append(rb); }
+      view = await web2.render({ body, actions, tema, subject, item, running, error: item?.error });
+      const t = tutor(body, { tema, subject, context: () => `La web del tema tiene estas secciones: ${(item?.data?.sections || []).map((s) => s.title).join('; ')}.` });
+      if (t) body.querySelector('.paper')?.addEventListener('mouseup', () => {
+        const sel = String(getSelection()).trim();
+        if (sel.length > 8 && sel.length < 300) tipAsk.show(sel, (q) => t.ask(`Explícame: «${q}»`));
+      });
+      return;
     }
     const w = item.data;
     const rb = regenButton('web', tema, subject);
@@ -101,9 +117,13 @@ export async function mount(body, { tema, subject, actions }) {
   }
   const saveRead = debounce(() => store.patchTemaState(tema.id, { read: [...read], ...(lastSeen ? { webPos: { ...lastSeen, at: now() } } : {}) }), 1200);
 
-  const offStart = bus.on('job', (e) => { if (e.temaId === tema.id && e.kind === 'web' && e.state !== 'progress') draw(); });
+  const offStart = bus.on('job', (e) => {
+    if (e.temaId !== tema.id || e.kind !== 'web') return;
+    if (e.state === 'part' || e.state === 'progress') { if (view) view.update(e); else if (e.state === 'part') draw(); }
+    else draw();
+  });
   await draw();
-  return { destroy() { offs.forEach((f) => f()); offStart(); io?.disconnect(); tipAsk.hide(); document.querySelectorAll('.gl-pop').forEach((p) => p.remove()); } };
+  return { destroy() { offs.forEach((f) => f()); offStart(); io?.disconnect(); view?.destroy(); tipAsk.hide(); document.querySelectorAll('.gl-pop').forEach((p) => p.remove()); } };
 }
 
 function block(b) {

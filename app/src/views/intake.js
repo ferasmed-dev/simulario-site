@@ -7,6 +7,8 @@ import { fileToText } from '../lib/pdf.js';
 import { cleanPages, guessFromFilename, keywords } from '../lib/text.js';
 import * as jobs from '../jobs.js';
 import * as ai from '../ai.js';
+import * as assets from '../assets.js';
+import { extractMarkers } from '../lib/figures.js';
 
 const MAX_MB = 40;
 
@@ -14,7 +16,7 @@ export async function render(el, { subjectId, pegar }) {
   setCrumbs([{ label: 'Mi mochila', href: '/' }, { label: 'Subir temas' }]);
   let subjects = await store.subjects();
   let current = subjectId || subjects[0]?.id || '';
-  const files = []; // {file, status, text, pages, number, title, error, pct}
+  const files = []; // {file, status, text, pages, number, title, error, pct, images, at}
 
   const page = h('div.page', { style: { maxWidth: '860px' } });
   el.append(page);
@@ -61,7 +63,7 @@ export async function render(el, { subjectId, pegar }) {
       list.append(h('div.file-row', num, h('div.stack', { style: { gap: '6px' } }, title,
         f.status === 'reading' ? h('div.prog', h('i', { style: { width: (f.pct || 5) + '%' } })) :
         f.error ? h('span', { style: { color: 'var(--bad)', fontSize: '13px' } }, f.error) :
-        h('span.muted', { style: { fontSize: '12.5px' } }, `${f.file.name} · ${f.pages} pág. · ${(f.text.length / 1000).toFixed(1)} mil caracteres${f.text.length < 400 ? ' · casi sin texto: ¿es un PDF escaneado?' : ''}`)),
+        h('span.muted', { style: { fontSize: '12.5px' } }, `${f.file.name} · ${f.pages} pág. · ${(f.text.length / 1000).toFixed(1)} mil caracteres${f.images?.length ? ` · ${f.images.length} ${f.images.length === 1 ? 'imagen' : 'imágenes'}` : ''}${f.text.length < 400 ? ' · casi sin texto: ¿es un PDF escaneado?' : ''}`)),
       h('button.btn.ghost.icon', { 'aria-label': 'Quitar', html: icon('close'), onclick: () => { files.splice(files.indexOf(f), 1); drawList(); } })));
     }
   }
@@ -74,8 +76,12 @@ export async function render(el, { subjectId, pegar }) {
       drawList();
       if (file.size > MAX_MB * 1048576) { f.status = 'error'; f.error = `Pesa más de ${MAX_MB} MB.`; drawList(); continue; }
       try {
-        const r = await fileToText(file, { onProgress: (i, n) => { f.pct = Math.round(i / n * 100); drawList(); } });
-        f.text = cleanPages(r.pages).join('\n\n').trim();
+        const r = await fileToText(file, { images: true, onProgress: (i, n) => { f.pct = Math.round(i / n * 100); drawList(); } });
+        // pictures leave [[IMG:id]] markers in the text: lift them out and keep their offsets
+        const ex = extractMarkers(cleanPages(r.pages).join('\n\n'));
+        const lead = ex.text.length - ex.text.trimStart().length;
+        f.text = ex.text.trim();
+        f.images = (r.images || []).filter((im) => im.id in ex.at).map((im) => ({ ...im, at: Math.max(0, Math.min(f.text.length, ex.at[im.id] - lead)) }));
         f.pages = r.numPages;
         f.status = 'ok';
         if (!g.title) { const first = f.text.split('\n').find((l) => l.trim().length > 6); if (first) f.title = first.trim().slice(0, 90); }
@@ -96,7 +102,18 @@ export async function render(el, { subjectId, pegar }) {
       const t = await store.put('temas', {
         subjectId: current, number: f.number ?? null, title: f.title.trim() || 'Tema sin título', text: f.text, pages: f.pages,
         slug: jobs.slugify(`${f.number != null ? 't' + f.number + '-' : ''}${f.title}`), keywords: keywords(f.text, 30), source: { fileName: f.file.name },
+        images: [],
       });
+      // pictures go to their own store; the tema keeps only where each one sits in the text
+      if (f.images?.length) {
+        const kept = [];
+        for (const im of f.images) {
+          try { await assets.put(t.id, im.id, im.blob); kept.push({ id: im.id, at: im.at, page: im.page, kind: im.kind, w: im.w, h: im.h }); }
+          catch (e) { console.warn(e); }
+        }
+        if (kept.length < f.images.length) toast(`${f.title}: ${f.images.length - kept.length} imágenes no se pudieron guardar.`, 'bad');
+        Object.assign(t, await store.patch('temas', t.id, { images: kept }));
+      }
       await jobs.ensureOfflineWeb(t);
       saved.push(t);
     }

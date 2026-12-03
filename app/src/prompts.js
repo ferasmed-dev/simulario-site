@@ -9,42 +9,101 @@ const RULES = `Reglas de contenido:
 - Neutro: no menciones al autor de los apuntes, la universidad, el profesor ni «Tema N».
 - Español de España, terminología médica estándar, frases cortas, sin emojis ni exclamaciones.`;
 
-export function webPrompt(tema, subject) {
-  return `Convierte este tema de ${subject} en una página de estudio interactiva. Devuelve SOLO un objeto JSON con el esquema simulario/web@1:
+/* ---------- tema2web (simulario/web@2), written section by section: outline → sections → close ---------- */
+
+const STYLE = `Estilo (como unos buenos apuntes de medicina, esquematizados):
+- Viñetas cortas, nada de párrafos largos. Español de España, terminología médica estándar, sin emojis salvo ★.
+- **negrita** para conceptos y palabras clave; ==dato== para la cifra, umbral, dosis o criterio clave (se ve en coral).
+- ★ al principio de lo que el texto marca como importante (IMP, importante, ojo, cae en examen) o es imprescindible.
+- Fiel al texto: todo lo que dice, nada inventado. Lo que añadas de conocimiento estándar para entenderlo va aparte, marcado como ampliación.
+- Si el texto se contradice, tiene un error o no coincide con las guías actuales, dilo (⚠️ Revisar) con el dato estándar.
+- Neutro: no nombres al autor de los apuntes, a quien los firma o comparte (nombres, @usuarios), al profesor ni a la universidad.`;
+
+export function webOutlinePrompt(tema, subject) {
+  return `Vas a preparar una web de estudio a partir de un tema de ${subject}. La web se escribe después sección a sección; ahora devuelve SOLO el comienzo y el plan, como un objeto JSON:
 
 {
-  "schema": "simulario/web@1",
-  "title": "<título del tema>",
-  "subtitle": "<una línea: de qué va>",
-  "overview": "<3–5 frases: la idea central que lo une todo>",
-  "sections": [
-    {
-      "id": "s1",
-      "title": "<título corto>",
-      "summary": "<2–4 frases>",
-      "blocks": [ <bloques, ver abajo> ],
-      "check": [ {"q": "<pregunta de autoevaluación>", "a": "<respuesta corta>"} ]
-    }
-  ],
-  "glossary": [ {"term": "<término difícil tal como aparece en el texto>", "def": "<definición en ≤ 25 palabras>"} ],
-  "highYield": ["<dato de alto rendimiento de examen>", "…"],
-  "pitfalls": ["<confusión típica y cómo evitarla>", "…"]
+  "title": "<título del tema, sin «Tema N»>",
+  "number": <número del tema si aparece en el texto, o null>,
+  "subtitle": "<entre paréntesis, los grandes bloques del tema: (Energía, macronutrientes, fibra y lactancia)>",
+  "university": "<nombre de la universidad SOLO si el texto la nombra explícitamente; si no, null>",
+  "s30": ["<3–5 viñetas: lo esencial del tema en 30 segundos; la primera empieza por ★>"],
+  "mapa": {
+    "caption": "<frase-título: la idea que une todo el tema>",
+    "root": "<TEMA N · TÍTULO EN MAYÚSCULAS (sin N si no hay número)>",
+    "sub": "<idea central en 2–4 palabras>",
+    "branches": [ {"title": "<bloque del tema, ≤ 22 caracteres>", "tone": "mint|purple|plain|coral|lav|teal", "items": ["<≤ 24 caracteres>"]} ]
+  },
+  "tablas": [ {"title": "<grupo de contenidos>", "rows": [["<concepto ≤ 25 caracteres>", "<lo clave en una línea densa, separado por · >"]]} ],
+  "plan": [ {"id": "b1", "title": "<título de la sección, como en el tema>", "start": "<las primeras 6–10 palabras LITERALES del texto donde empieza esta sección>"} ]
 }
 
-Bloques (usa el que mejor encaje con cada contenido):
-- {"type": "points", "items": ["…"]}  ideas clave
-- {"type": "table", "caption": "…", "columns": ["…"], "rows": [["…"]]}  comparaciones y clasificaciones (cada fila con tantas celdas como columnas)
-- {"type": "steps", "title": "…", "items": ["…"]}  algoritmos diagnósticos o terapéuticos, en orden
-- {"type": "formula", "label": "…", "expr": "<fórmula en texto>", "note": "<valores normales e interpretación>"}
-- {"type": "compare", "title": "…", "items": [{"name": "…", "points": ["…"]}]}  2–4 entidades parecidas lado a lado
-- {"type": "callout", "tone": "exam" | "warn" | "tip", "text": "…"}  exam = lo que cae; warn = error frecuente o dato que no cuadra; tip = truco
-- {"type": "mnemonic", "text": "…"}
-
-Cobertura: TODO el tema, en su orden, de 6 a 14 secciones; cada cifra, umbral, fármaco y dosis del texto aparece en algún bloque. 2–3 preguntas "check" por sección. Glosario de 12–30 términos. Marca en negrita (**así**) los datos clave dentro de los textos.
-${RULES}
+Reglas:
+- mapa: 4–6 ramas (una por bloque grande del tema) con 2–4 ítems cada una; tono "coral" solo para riesgos, errores o contraindicaciones.
+- tablas: 1–3 tablas resumen, 8–16 filas en total, para repasar TODO el tema de un vistazo: cifras, umbrales, criterios, clasificaciones, tratamientos, contraindicaciones. En cada fila marca con ==…== el dato clave; usa etiquetas {c:evitar} {c:riesgo} {t:recomendado} {i:cálculo} donde ayuden; ★ delante del concepto en las filas imprescindibles.
+- plan: 4–12 secciones en el orden del texto que cubran TODO el texto sin dejar nada fuera; agrupa apartados pequeños; un seminario o anexo es una sección más. "start" se copia EXACTO del texto (mismas palabras, mismo orden), porque el texto se corta por ahí.
+${STYLE}
 
 Asignatura: ${subject}
 Tema: ${tema.title}
+
+TEXTO DEL TEMA:
+"""
+${clip(tema.text)}
+"""`;
+}
+
+export function webSectionPrompt({ tema, subject, plan, index, chunk, pages = {} }) {
+  const imgs = chunk.imgs || [];
+  const imgRule = imgs.length
+    ? `Imágenes: este fragmento tiene ${imgs.length} ${imgs.length === 1 ? 'imagen' : 'imágenes'} de los apuntes (${imgs.map((i) => `${i}${pages[i] ? ` pág. ${pages[i]}` : ''}`).join(', ')}), cada una en una línea [[IMG:id]] donde aparece. Pon CADA una en un bloque fig justo donde está su marca; agrupa en un mismo fig las que van juntas. No ves las imágenes: escribe el pie con lo que muestran según el texto de alrededor; si no se sabe, «Imagen de los apuntes (pág. N)». No uses otros ids.`
+    : 'Este fragmento no tiene imágenes: no uses bloques fig.';
+  return `Escribe la sección «${chunk.title}» (${index + 1} de ${plan.length}) de una web de estudio del tema «${tema.title}» (${subject}). Las demás secciones las escribe otra llamada: cubre SOLO este fragmento, pero TODO lo que dice (cada cifra, umbral, fármaco, dosis, clasificación y excepción).${chunk.shared ? ' El fragmento puede incluir texto de secciones vecinas: quédate con lo que corresponde a esta.' : ''}
+Secciones del tema: ${plan.map((p, i) => `${i + 1}. ${p.title}`).join(' · ')}.
+
+Devuelve SOLO un objeto JSON: {"id": "${chunk.id}", "blocks": [ … ]}
+Bloques, en el orden del texto:
+- {"t": "h3", "x": "<subapartado>"}
+- {"t": "h4", "x": "<sub-subapartado>"}
+- {"t": "ul", "items": ["<viñeta>", {"x": "<viñeta>", "sub": ["<sub-viñeta>"]}]}  ← la forma normal de escribir
+- {"t": "ol", "items": ["…"]}  pasos o listas numeradas del texto
+- {"t": "p", "x": "…"}  solo para una frase suelta
+- {"t": "table", "cols": ["…"], "rows": [["…"]], "cap": "<opcional>"}  clasificaciones, cifras por edad o grupo, comparaciones (cada fila con tantas celdas como cols)
+- {"t": "star", "x": "…"}  lo que el texto marca como importante (IMP, importante, ojo, cae) o un dato imprescindible
+- {"t": "rev", "x": "…"}  el texto se contradice, tiene un error o no coincide con las guías: di qué y cuál es el dato estándar
+- {"t": "amp", "x": "…"}  ampliación breve: algo que NO está en el texto pero hace falta para entenderlo
+- {"t": "dg", "kind": "tree", "title": "<frase-título>", "root": "…", "sub": "…", "branches": [{"title": "…", "tone": "mint|purple|plain|coral|lav|teal", "items": ["…"]}], "cap": "…"}  clasificaciones
+- {"t": "dg", "kind": "flow", "title": "<frase-título>", "steps": [{"title": "…", "sub": "…", "tone": "…"}], "cap": "…"}  procesos, fases, algoritmos, causa → consecuencia
+- {"t": "formula", "label": "…", "expr": "…", "note": "<valores normales e interpretación>"}
+- {"t": "mnemo", "x": "…"}
+- {"t": "fig", "imgs": ["<id>"], "cap": "<pie>"}
+Diagramas: como mucho 1 dg cada 3 subapartados, solo donde aclaren algo que en viñetas cuesta ver; no repitas una tabla en un dg; textos de las cajas ≤ 26 caracteres.
+${imgRule}
+${STYLE}
+
+FRAGMENTO DEL TEXTO:
+"""
+${chunk.text}
+"""`;
+}
+
+export function webClosePrompt(tema, subject, plan) {
+  return `Cierra la web de estudio del tema «${tema.title}» (${subject}). Sus secciones (${plan.map((p) => p.title).join(' · ')}) ya están escritas. Devuelve SOLO un objeto JSON:
+
+{
+  "conceptos": [ {"term": "…", "def": "<≤ 18 palabras>"} ],
+  "alto": [ "<lo que más puede caer en el examen, con **negritas**>" ],
+  "mnemo": [ "<**nombre de la regla**: qué recuerda; añade (propia) si no está en el texto>" ],
+  "auto": [ {"q": "<pregunta>", "a": "<respuesta corta y razonada>"} ],
+  "glossary": [ {"term": "<tal como aparece en el texto>", "alt": ["<siglas u otras formas que aparecen>"], "def": "<1–2 líneas>", "src": "apuntes|ampliación"} ]
+}
+
+- conceptos: 8–15 definiciones clave del tema.
+- alto: 8–12 datos de alto rendimiento (cifras, umbrales, primera elección, contraindicaciones, diferencias que se confunden); ★ delante de los 2–3 más importantes.
+- mnemo: 0–4 reglas mnemotécnicas, solo si de verdad ayudan; primero las que ya trae el texto.
+- auto: 10–15 preguntas de autoevaluación (conceptos, cálculos con números del tema, casos breves) con su respuesta.
+- glossary: 20–45 términos técnicos, siglas y abreviaturas del texto que un alumno podría no conocer; "src": "apuntes" si el texto lo explica, "ampliación" si lo explicas tú.
+${STYLE}
 
 TEXTO DEL TEMA:
 """

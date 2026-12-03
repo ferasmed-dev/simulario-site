@@ -21,7 +21,8 @@ Spanish-first UI, Simulario brand (indigo `#4B3FE0`, mint `#3DDCB0`, night `#121
 
 ### The tools inside the workspace
 
-- **tema2web** renders `simulario/web@1`: sections with summary, points, tables, algorithms (steps), formulas, side-by-side comparisons, callouts (exam / warning / tip), mnemonics and self-checks; glossary terms become hover cards; search with highlighting; «Modo repaso» blurs the content until hovered; reading progress per section; select text → «Preguntar» to the tutor. Without AI it shows an offline structured view of the tema's own text.
+- **tema2web** renders `simulario/web@2`, a page in the apuntes style (lilac title band, mint section bands, teal / purple sub-headings, coral key data, ★ IMP · ⚠️ Revisar · Ampliación boxes): En 30 segundos, Mapa conceptual and Tablas resumen first, then the tema section by section with its **own photos, scans and diagrams**, then Conceptos clave, Alto rendimiento, Mnemotecnias, Autoevaluación and a hover Glosario visual. It is written in pieces (`src/jobs.js` → `runWeb`): one outline call, then the sections 3 at a time plus a closing call, each well under the Edge Function's time limit; pieces fill their slots as they land and are saved, so a closed tab continues where it stopped. The header reads «Apuntes de» + the student's name (Ajustes → Perfil); the university shows only if the student sets it or the document names it. «Descargar» saves a standalone HTML copy. Older `simulario/web@1` items and the offline view still render as before.
+- **Pictures at upload** (`src/lib/pdf.js`, `src/lib/figures.js`): photos and scans (image objects) and dense vector drawings are cut out of the rendered PDF page; logos and templates repeated across pages, icons, slide backgrounds and thin-line tables are skipped. DOCX media and data-URI images in HTML are kept too. Each picture leaves its position in the text, and lives in `src/assets.js` (IndexedDB locally, the private `study-assets` Supabase bucket in the cloud, one folder per user).
 - **tema2exam** is the tema2exam web app itself (`tools/exam/`, built from the tema2exam repo by `scripts/build-exam.mjs` with three marked patches). It gets every bank in the subject, preselects the current tema, uses the platform's tutor, and reports each finished exam back (attempts + review cards).
 - **tema2simulation** runs `simulario/sim@1`: inputs (sliders), outputs (formulas), rules (clinical interpretation), presets, a sweep chart with a table view and «¿qué pasa si…?» questions. Formulas run in a safe evaluator (`src/lib/expr.js`): numbers, variables, operators and a fixed list of math functions, nothing else, so generated specs never execute code. The «Simuladores» tab matches the tema against the 24 published Simulario simulators and embeds them.
 - **exam2radar** is the subject's radar, compact, with the current tema highlighted.
@@ -37,7 +38,7 @@ Spanish-first UI, Simulario brand (indigo `#4B3FE0`, mint `#3DDCB0`, night `#121
 | `byok` | The student pasted their Anthropic key (kept only in their browser) | The student |
 | none | — | Nobody: banks, demo content, offline web view, simulator catalogue and radar still work |
 
-Every generation asks for one JSON object, validates it (`validateWeb`, `validateSim`, tema2exam's `validateBank`) and sends the errors back once for a repair. Prompts are in `src/prompts.js`; the exam prompt is tema2exam's own (`data/prompts/exam.md`).
+Every generation asks for one JSON object, validates it (`validateOutline` / `validateSection` / `validateClose`, `validateSim`, tema2exam's `validateBank`) and sends the errors back once for a repair. Prompts are in `src/prompts.js`; the exam prompt is tema2exam's own (`data/prompts/exam.md`).
 
 ## Data and scaling
 
@@ -48,7 +49,7 @@ The app talks to one storage interface (`src/store/index.js`) with two back ends
 
 The backend lives in the private simulario-radar repo (`supabase/migrations/20261202222655_platform_study.sql`, `supabase/functions/platform-ai`), the same Supabase project as Radar (EU, Paris), so a student has one account for both. Free accounts keep 2 subjects; Simulario-paid AI is closed except for admins (`private.platform_admins`) until `private.platform_settings.ai_open` is switched on.
 
-Why this scales: the app is static files on a CDN (no server to grow), each request is a single indexed query filtered by RLS, heavy work (PDF reading, radar analysis) runs in the student's browser, and AI cost is either not Simulario's or capped per user per day (`private.ai_daily_units`: 3 units for anonymous accounts, 12 for registered ones; a web, exam or simulation costs 1, a tutor or radar call 0.1).
+Why this scales: the app is static files on a CDN (no server to grow), each request is a single indexed query filtered by RLS, heavy work (PDF reading, radar analysis) runs in the student's browser, and AI cost is either not Simulario's or capped per user per day (`private.ai_daily_units`: 3 units for anonymous accounts, 12 for registered ones; a web, exam or simulation costs 1, a tutor or radar call 0.1; a web's section and closing calls are free `web_part` calls that must hang from its charged outline call).
 
 ## Run locally
 
