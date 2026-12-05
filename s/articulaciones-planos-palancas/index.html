@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articulaciones, planos y palancas · Simulario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Simulario: clear, curious, a classmate who explains well (brand guidelines v1.2).
+   IDEA: a lab bench where the forearm is a real lever you can load.
+   PICTURE: large live elbow diagram, forces drawn to scale.
+   COLOUR and TYPE: Surface ground, Indigo primary, Night ink, one Mint accent per view; red only for errors. Space Grotesk + Inter + JetBrains Mono for live values.
+   LAYOUT: lever bench first, then planes and axes, joint classification, self-test. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6FB,#12142B);--card:light-dark(#ffffff,#1B1E3D);--ink:light-dark(#12142B,#F5F6FB);--mute:light-dark(#5A5F7A,#A9ADC8);--line:light-dark(#E1E3EE,#2C3058);--mus:light-dark(#4B3FE0,#9A92FF);--ten:light-dark(#3127B8,#3DDCB0);--bone:light-dark(#D4D0FA,#3A3F73);--load:light-dark(#12142B,#DDF8EF);--mint:#3DDCB0;--mintsoft:light-dark(#DDF8EF,#1F4A44);--danger:#C42B3B;--indigo:#4B3FE0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.03em}.brand svg{width:29px;height:29px}.brand small{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--indigo);color:#fff}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#4B3FE0"/><path d="M20 63L50 49L80 63L50 77Z" fill="#fff" opacity=".35"/><path d="M20 50L50 36L80 50L50 64Z" fill="#fff" opacity=".6"/><path d="M20 37L50 23L80 37L50 51Z" fill="#3DDCB0"/><path d="M31 37H42L45.5 31L50 44L53.5 33L56 37H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Simulario<small lang="es">Anatomía general</small><small lang="en">General anatomy</small></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.lead{color:var(--mute);max-width:65ch;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 3px rgba(18,20,43,.06);min-height:460px}
+.ctl label{display:block;font-weight:600;margin:14px 0 4px}
+.ctl output{float:right;font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
+input[type=range]{width:100%;height:44px;accent-color:var(--indigo)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.read div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}.read div:first-child{background:var(--mintsoft);border-color:var(--mint)}
+.read b{display:block;font:500 clamp(18px,2.2vw,24px)/1.3 "JetBrains Mono",monospace;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--ten);padding:4px 0 4px 12px;margin-top:12px}
+@media(max-width:820px){.bench{grid-template-columns:1fr}}
+@media(max-width:420px){.read{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 lang="es">El antebrazo es una palanca</h1><h1 lang="en">Your forearm is a lever</h1>
+  <p class="lead" lang="es">Cambia el ángulo, la carga y el punto de inserción del músculo y observa cuánta fuerza necesita. Elige el tipo de palanca para ver un ejemplo del cuerpo humano.</p>
+  <p class="lead" lang="en">Change the angle, the load and where the muscle inserts, and watch how much force it needs. Pick a lever class to see an example from the human body.</p>
+  <div class="tabs" role="group" aria-label="Tipo de palanca">
+    <button data-c="3" aria-pressed="true"><span lang="es">3.ª clase · bíceps</span><span lang="en">3rd class · biceps</span></button>
+    <button data-c="1" aria-pressed="false"><span lang="es">1.ª clase · tríceps</span><span lang="en">1st class · triceps</span></button>
+    <button data-c="2" aria-pressed="false"><span lang="es">2.ª clase · de puntillas</span><span lang="en">2nd class · tiptoe</span></button>
+  </div>
+  <div class="bench">
+    <div class="stage fig" id="stage"><svg id="lev" role="img" aria-label="Diagrama de la palanca"></svg></div>
+    <div class="ctl">
+      <div id="cAng"><label for="ang"><span lang="es">Ángulo del codo</span><span lang="en">Elbow angle</span><output id="oAng"></output></label>
+      <input type="range" id="ang" min="30" max="180" value="90"></div>
+      <label for="kg"><span lang="es">Carga en la mano</span><span lang="en">Load</span><output id="oKg"></output></label>
+      <input type="range" id="kg" min="0" max="20" step="0.5" value="5">
+      <label for="de"><span lang="es">Brazo de potencia (inserción)</span><span lang="en">Effort arm (insertion)</span><output id="oDe"></output></label>
+      <input type="range" id="de" min="2" max="18" step="0.5" value="4.5">
+      <label for="dr"><span lang="es">Brazo de resistencia</span><span lang="en">Load arm</span><output id="oDr"></output></label>
+      <input type="range" id="dr" min="5" max="40" step="0.5" value="33">
+      <div class="read">
+        <div><b id="rF"></b><span lang="es">fuerza muscular</span><span lang="en">muscle force</span></div>
+        <div><b id="rX"></b><span lang="es">× el peso de la carga</span><span lang="en">× the load weight</span></div>
+        <div><b id="rVM"></b><span lang="es">ventaja mecánica</span><span lang="en">mechanical advantage</span></div>
+      </div>
+      <p class="note" id="nt"></p>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--mute)" lang="es">Distancias y masas por defecto: valores orientativos de un adulto. Modelo plano y estático, con g = 9,81 m/s².</p>
+  <p style="font-size:13px;color:var(--mute)" lang="en">Default distances and masses are approximate adult values. Static, two-dimensional model, g = 9.81 m/s².</p>
+</div></section>
+
+<style>
+.planes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.view{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:13px;color:var(--mute)}
+.view svg{width:100%;height:auto;display:block}
+.mv{display:grid;gap:8px}
+.mv button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
+.mv button[aria-pressed=true]{border-color:var(--ten);box-shadow:inset 4px 0 0 var(--ten)}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0 0}dl.facts dt{font-weight:600}dl.facts dd{margin:0}
+.arm{transition:transform .9s ease-in-out}
+@media(max-width:820px){.planes{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap planes">
+  <div>
+    <h2 lang="es">Planos, ejes y movimientos</h2><h2 lang="en">Planes, axes and movements</h2>
+    <div class="views">
+      <div class="view"><svg id="vA" viewBox="0 0 120 170"></svg><span lang="es">Vista anterior</span><span lang="en">Anterior view</span></div>
+      <div class="view"><svg id="vL" viewBox="0 0 120 170"></svg><span lang="es">Vista lateral</span><span lang="en">Lateral view</span></div>
+      <div class="view"><svg id="vS" viewBox="0 0 120 170"></svg><span lang="es">Vista superior</span><span lang="en">Superior view</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="lead" lang="es">Cada movimiento ocurre en un plano y gira alrededor de un eje perpendicular a ese plano. Siempre desde la posición anatómica.</p>
+    <p class="lead" lang="en">Every movement happens in a plane and turns around an axis perpendicular to that plane, always starting from the anatomical position.</p>
+    <div class="mv" id="mv"></div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</div></section>
+
+<style>
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.filt button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.j{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.j small{color:var(--mute);display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.j .dof{font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
+</style>
+<section class="band"><div class="wrap">
+  <h2 lang="es">Clasificación de las articulaciones</h2><h2 lang="en">Classifying joints</h2>
+  <p class="lead" lang="es">Por el tejido que une los huesos (fibrosas, cartilaginosas, sinoviales) y, en las sinoviales, por la forma de las superficies, que decide los grados de libertad.</p>
+  <p class="lead" lang="en">By the tissue that joins the bones (fibrous, cartilaginous, synovial) and, for synovial joints, by the shape of the surfaces, which sets the degrees of freedom.</p>
+  <div class="filt" id="filt"></div>
+  <div class="jg" id="jg"></div>
+</div></section>
+
+<style>
+.q{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button.ok{border-color:var(--mint);background:var(--mintsoft)}
+.q button.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.q .ex{font-size:15px;color:var(--mute);margin-top:8px}
+footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line)}
+</style>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap" style="max-width:760px">
+  <h2 lang="es">Autoevaluación</h2><h2 lang="en">Self-test</h2>
+  <div id="quiz"></div>
+</div></section>
+<footer><div class="wrap">
+  <span lang="es">Fuentes: Moore, Dalley y Agur, <i>Anatomía con orientación clínica</i>; Gray, <i>Anatomía para estudiantes</i>; Kapandji, <i>Fisiología articular</i>. Modelo docente simplificado, no para uso clínico. Simulario · El futuro de aprender · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/01-anatomia-general/articulaciones-planos-palancas" style="color:var(--ten)">Ver el código</a></span>
+  <span lang="en">Sources: Moore, Dalley &amp; Agur, <i>Clinically Oriented Anatomy</i>; Gray's <i>Anatomy for Students</i>; Kapandji, <i>The Physiology of the Joints</i>. Simplified teaching model, not for clinical use. Simulario · The future of learning · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/01-anatomia-general/articulaciones-planos-palancas" style="color:var(--ten)">View the code</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='es',C=3,mvSel=0,jf='all';
+const T={es:{F:'Fuerza muscular',R:'Carga',fu:'Fulcro',hum:'Húmero',fa:'Antebrazo',
+ n3:'Palanca de 3.ª clase: la potencia (bíceps) está entre el fulcro (codo) y la resistencia. Ventaja mecánica < 1: el músculo hace mucha más fuerza que la carga, pero la mano se mueve rápido y con gran amplitud.',
+ n1:'Palanca de 1.ª clase: el fulcro (codo) está entre la potencia (tríceps en el olécranon) y la resistencia (mano empujando). Ejemplo clásico también: la cabeza sobre el atlas.',
+ n2:'Palanca de 2.ª clase: la resistencia (peso corporal en el tobillo) está entre el fulcro (cabezas de los metatarsianos) y la potencia (tendón calcáneo). Ventaja mecánica > 1. Algunos autores la clasifican como de 1.ª clase según cómo se modele.',
+ kg:'Peso corporal soportado'},
+ en:{F:'Muscle force',R:'Load',fu:'Fulcrum',hum:'Humerus',fa:'Forearm',
+ n3:'3rd-class lever: the effort (biceps) sits between the fulcrum (elbow) and the load. Mechanical advantage < 1: the muscle pulls far harder than the load weighs, but the hand moves fast and through a wide range.',
+ n1:'1st-class lever: the fulcrum (elbow) sits between the effort (triceps on the olecranon) and the load (hand pushing). Another classic example: the head balanced on the atlas.',
+ n2:'2nd-class lever: the load (body weight at the ankle) sits between the fulcrum (metatarsal heads) and the effort (calcaneal tendon). Mechanical advantage > 1. Some authors call it 1st class, depending on how it is modelled.',
+ kg:'Body weight carried'}};
+const P={3:{kg:5,de:4.5,dr:33,kgMax:20},1:{kg:5,de:2.5,dr:30,kgMax:20},2:{kg:35,de:15,dr:11,kgMax:60}};
+const g=9.81,H=28,mFa=1.5,dFa=15;
+const fmt=(x,d=0)=>x.toLocaleString(L,{maximumFractionDigits:d,minimumFractionDigits:d});
+
+function setClass(c){C=c;const p=P[c];
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));
+ $('kg').max=p.kgMax;$('kg').value=p.kg;$('de').value=p.de;$('dr').value=p.dr;
+ $('cAng').style.display=c==3?'':'none';draw();}
+
+function calc(){const kg=+$('kg').value,de=+$('de').value,dr=+$('dr').value,a=+$('ang').value*Math.PI/180;
+ const W=kg*g;
+ if(C==3){ // elbow at origin, humerus up; forearm direction (sin a, -cos a) in screen-y-up coords
+  const fx=Math.sin(a),fy=Math.cos(a); // forearm unit (y up), a=180 -> down
+  const I=[de*fx,de*fy],O=[0,H],u=[O[0]-I[0],O[1]-I[1]],len=Math.hypot(...u);
+  const rm=Math.abs(I[0]*u[1]-I[1]*u[0])/len; // muscle moment arm (cm)
+  const Mg=(W*dr+mFa*g*dFa)*Math.abs(fx); // gravity moment (N·cm)
+  const F=Mg<1e-6?0:(rm>0.05?Mg/rm:Infinity);
+  return {F,W,ma:rm/(dr*Math.abs(fx)||1),rm,a,fx,fy,de,dr,kg};}
+ const F=W*dr/de;return {F,W,ma:de/dr,de,dr,kg};}
+
+function draw(){const r=calc(),s=$('lev'),w=s.clientWidth||600,h=s.clientHeight||400;
+ $('oAng').textContent=$('ang').value+'°';$('oKg').textContent=fmt(+$('kg').value,1)+' kg';
+ $('oDe').textContent=fmt(+$('de').value,1)+' cm';$('oDr').textContent=fmt(+$('dr').value,1)+' cm';
+ $('rF').textContent=isFinite(r.F)?fmt(r.F)+' N':'∞';
+ $('rX').textContent=r.W>0&&isFinite(r.F)?fmt(r.F/r.W,1)+'×':'—';
+ $('rVM').textContent=fmt(r.ma,2);
+ $('nt').textContent=T[L]['n'+C];
+ const t=T[L];let o='';
+ const arrow=(x1,y1,x2,y2,c,wd)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${wd}" stroke-linecap="round" marker-end="url(#ah${c==='var(--mus)'?'m':'l'})"/>`;
+ const defs=`<defs><marker id="ahm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mus)"/></marker><marker id="ahl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--load)"/></marker></defs>`;
+ const fArrowLen=v=>Math.min(h*.42,18+Math.sqrt(v)*3.2);
+ if(C==3){ // fit the drawing (cm) into the stage (px)
+  const tip=[r.fx*(r.dr+5),r.fy*(r.dr+5)],ld=[r.fx*r.dr,r.fy*r.dr-4];
+  const xs=[0,tip[0],ld[0]],ys=[H*.95,0,tip[1],ld[1]];
+  const x0=Math.min(...xs)-4,x1=Math.max(...xs)+4,y0=Math.min(...ys)-4,y1=Math.max(...ys)+2;
+  const mx=70,my=70,k=Math.min((w-2*mx)/(x1-x0),(h-2*my)/(y1-y0));
+  const ex=(w-(x1-x0)*k)/2-x0*k,ey=my+y1*k;
+  const P2=(x,y)=>[ex+x*k,ey-y*k];
+  const [hx,hy]=P2(0,H*.95),[ox,oy]=P2(0,H*.62);
+  const [hx2,hy2]=P2(r.fx*r.dr,r.fy*r.dr),[ix,iy]=P2(r.fx*r.de,r.fy*r.de),[tx,ty]=P2(r.fx*(r.dr+5),r.fy*(r.dr+5));
+  o+=`<line x1="${ex}" y1="${ey}" x2="${hx}" y2="${hy}" stroke="var(--bone)" stroke-width="${k*2.6}" stroke-linecap="round"/>`;
+  o+=`<line x1="${ex}" y1="${ey}" x2="${tx}" y2="${ty}" stroke="var(--bone)" stroke-width="${k*2.1}" stroke-linecap="round"/>`;
+  o+=`<path d="M${ox} ${oy} Q ${(ox+ix)/2+k*3} ${(oy+iy)/2} ${ix} ${iy}" fill="none" stroke="var(--mus)" stroke-width="${k*1.4}" stroke-linecap="round" opacity=".85"/>`;
+  o+=`<circle cx="${ex}" cy="${ey}" r="${k*1.5}" fill="var(--ink)"/>`;
+  const fl=fArrowLen(r.F),ux=(ox-ix),uy=(oy-iy),ul=Math.hypot(ux,uy)||1;
+  if(isFinite(r.F))o+=arrow(ix,iy,ix+ux/ul*fl,iy+uy/ul*fl,'var(--mus)',4);
+  const ll=fArrowLen(r.W);if(r.kg>0){o+=`<rect x="${hx2-k*2.2}" y="${hy2}" width="${k*4.4}" height="${k*3.2}" rx="4" fill="var(--load)"/>`;o+=arrow(hx2,hy2+k*3.2,hx2,hy2+k*3.2+ll,'var(--load)',4);}
+  o+=`<text x="${hx+10}" y="${hy+14}" fill="var(--mute)" font-size="13">${t.hum}</text>`;
+  o+=`<text x="${ex-10}" y="${ey+k*3.4}" fill="var(--mute)" font-size="13" text-anchor="end">${t.fu}</text>`;
+  o+=`<rect x="14" y="16" width="12" height="12" rx="3" fill="var(--mus)"/><text x="32" y="27" fill="var(--mus)" font-size="14" font-weight="600">${t.F} (${L=='es'?'bíceps':'biceps'})</text>`;
+  if(r.kg>0)o+=`<text x="${hx2+k*3}" y="${hy2+k*3.2+ll}" fill="var(--load)" font-size="14" font-weight="600">${t.R}</text>`;
+ }else{const pad=40,bw=w-pad*2,y=h*.5,tot=C==1?r.de+r.dr:Math.max(r.de,r.dr),k=bw/tot;
+  let xf,xe,xr; if(C==1){xe=pad;xf=pad+r.de*k;xr=xf+r.dr*k;}else{xf=pad;xr=pad+r.dr*k;xe=pad+r.de*k;}
+  o+=`<rect x="${pad-6}" y="${y-9}" width="${bw+12}" height="18" rx="9" fill="var(--bone)"/>`;
+  o+=`<path d="M${xf-16} ${y+42} L${xf} ${y+10} L${xf+16} ${y+42}z" fill="var(--ink)"/>`;
+  o+=`<text x="${xf}" y="${y+62}" text-anchor="middle" fill="var(--mute)" font-size="13">${t.fu}</text>`;
+  const fl=fArrowLen(r.F),ll=fArrowLen(r.W),up=C==2;
+  o+=arrow(xe,up?y-12:y-12-fl,xe,up?y-12-fl:y-12,'var(--mus)',5);
+  o+=`<text x="${xe}" y="${y-22-fl}" text-anchor="${xe>w*.75?'end':xe<w*.25?'start':'middle'}" fill="var(--mus)" font-size="14" font-weight="600">${t.F}</text>`;
+  o+=arrow(xr,y+12,xr,y+12+ll,'var(--load)',5);
+  o+=`<text x="${xr}" y="${y+28+ll}" text-anchor="${xr>w*.75?'end':xr<w*.25?'start':'middle'}" fill="var(--load)" font-size="14" font-weight="600">${C==2?t.kg:t.R}</text>`;
+ }
+ s.innerHTML=defs+o;}
+
+const MV={es:[['Flexión / extensión','sagital','transversal (laterolateral)','Hombro, codo, cadera, rodilla'],['Abducción / aducción','frontal (coronal)','anteroposterior (sagital)','Hombro, cadera, dedos'],['Rotación medial / lateral','transversal (horizontal)','longitudinal (vertical)','Hombro, cadera']],
+ en:[['Flexion / extension','sagittal','transverse (left–right)','Shoulder, elbow, hip, knee'],['Abduction / adduction','frontal (coronal)','anteroposterior','Shoulder, hip, fingers'],['Medial / lateral rotation','transverse (horizontal)','longitudinal (vertical)','Shoulder, hip']]};
+const lab={es:['Plano','Eje','Ejemplos'],en:['Plane','Axis','Examples']};
+function body(id,mode){const s=$(id),act=['L','A','S'][mvSel]===mode;
+ const hi='var(--ten)',lo='var(--line)';let o='';
+ if(mode==='A'){o+=`<line x1="60" y1="8" x2="60" y2="165" stroke="${lo}" stroke-dasharray="4 3"/>`;
+  o+=`<rect x="8" y="58" width="104" height="3" fill="${mvSel==2?hi:lo}" opacity=".6"/>`;
+  o+=`<circle cx="60" cy="24" r="11" fill="var(--bone)"/><rect x="46" y="37" width="28" height="56" rx="8" fill="var(--bone)"/><rect x="48" y="92" width="10" height="62" rx="5" fill="var(--bone)"/><rect x="62" y="92" width="10" height="62" rx="5" fill="var(--bone)"/>`;
+  o+=`<rect x="34" y="40" width="9" height="56" rx="4.5" fill="var(--bone)"/>`;
+  o+=`<g class="arm" id="armA" style="transform-origin:81px 43px"><rect x="77" y="40" width="9" height="56" rx="4.5" fill="${mvSel==1?'var(--mus)':'var(--bone)'}"/></g>`;
+  if(mvSel==1)o+=`<rect x="6" y="6" width="108" height="158" fill="none" stroke="${hi}" stroke-width="2" rx="6"/>`;}
+ if(mode==='L'){o+=`<rect x="8" y="58" width="104" height="3" fill="${lo}" opacity=".6"/>`;
+  o+=`<circle cx="60" cy="24" r="11" fill="var(--bone)"/><rect x="50" y="37" width="20" height="56" rx="8" fill="var(--bone)"/><rect x="54" y="92" width="12" height="62" rx="5" fill="var(--bone)"/>`;
+  o+=`<g class="arm" id="armL" style="transform-origin:60px 43px"><rect x="55.5" y="40" width="9" height="56" rx="4.5" fill="${mvSel==0?'var(--mus)':'var(--bone)'}"/></g>`;
+  if(mvSel==0)o+=`<rect x="6" y="6" width="108" height="158" fill="none" stroke="${hi}" stroke-width="2" rx="6"/>`;}
+ if(mode==='S'){o+=`<ellipse cx="60" cy="85" rx="44" ry="16" fill="var(--bone)"/><circle cx="60" cy="85" r="12" fill="var(--bone)" stroke="var(--line)"/>`;
+  o+=`<circle cx="100" cy="85" r="6" fill="var(--ink)"/>`;
+  o+=`<g class="arm" id="armS" style="transform-origin:100px 85px"><rect x="96" y="85" width="8" height="40" rx="4" fill="${mvSel==2?'var(--mus)':'var(--bone)'}"/></g>`;
+  o+=`<text x="60" y="40" text-anchor="middle" font-size="9" fill="var(--mute)">${L=='es'?'anterior ↓':'anterior ↓'}</text>`;
+  if(mvSel==2)o+=`<rect x="6" y="6" width="108" height="158" fill="none" stroke="${hi}" stroke-width="2" rx="6"/>`;}
+ s.innerHTML=o;}
+let tick=0,timer=null;
+function anim(){tick^=1;const a=$('armA'),l=$('armL'),s=$('armS');
+ if(mvSel==1&&a)a.style.transform=`rotate(${tick?-85:0}deg)`;
+ if(mvSel==0&&l)l.style.transform=`rotate(${tick?150:0}deg)`;
+ if(mvSel==2&&s)s.style.transform=`rotate(${tick?-60:50}deg)`;}
+function planes(){['vA','vL','vS'].forEach((v,i)=>body(v,['A','L','S'][i]));
+ $('mv').innerHTML=MV[L].map((m,i)=>`<button data-i="${i}" aria-pressed="${i==mvSel}">${m[0]}</button>`).join('');
+ const m=MV[L][mvSel];$('facts').innerHTML=lab[L].map((x,i)=>`<dt>${x}</dt><dd>${m[i+1]}</dd>`).join('');
+ tick=0;setTimeout(anim,60);}
+
+const J={es:[['fib','Sutura','Fibrosa','Huesos del cráneo',0],['fib','Sindesmosis','Fibrosa','Tibioperonea distal',0],['fib','Gonfosis','Fibrosa','Diente en el alvéolo',0],['car','Sincondrosis','Cartilaginosa (hialino)','Cartílago de crecimiento; 1.ª esternocostal',0],['car','Sínfisis','Cartilaginosa (fibrocartílago)','Sínfisis del pubis; discos intervertebrales',0],['sin','Plana','Sinovial','Acromioclavicular, intercarpianas','desliz.'],['sin','Gínglimo (bisagra)','Sinovial','Humerocubital, interfalángicas',1],['sin','Trocoide (pivote)','Sinovial','Radiocubital proximal, atlantoaxial media',1],['sin','Condílea (elipsoidea)','Sinovial','Radiocarpiana, metacarpofalángicas',2],['sin','Selar (en silla de montar)','Sinovial','Carpometacarpiana del pulgar',2],['sin','Esferoidea (enartrosis)','Sinovial','Glenohumeral, coxofemoral',3]],
+ en:[['fib','Suture','Fibrous','Skull bones',0],['fib','Syndesmosis','Fibrous','Distal tibiofibular',0],['fib','Gomphosis','Fibrous','Tooth in its socket',0],['car','Synchondrosis','Cartilaginous (hyaline)','Growth plate; 1st sternocostal',0],['car','Symphysis','Cartilaginous (fibrocartilage)','Pubic symphysis; intervertebral discs',0],['sin','Plane','Synovial','Acromioclavicular, intercarpal','glide'],['sin','Hinge','Synovial','Humero-ulnar, interphalangeal',1],['sin','Pivot','Synovial','Proximal radio-ulnar, median atlanto-axial',1],['sin','Condyloid (ellipsoid)','Synovial','Radiocarpal, metacarpophalangeal',2],['sin','Saddle','Synovial','Carpometacarpal of the thumb',2],['sin','Ball and socket','Synovial','Glenohumeral, hip',3]]};
+const JF={es:[['all','Todas'],['fib','Fibrosas'],['car','Cartilaginosas'],['sin','Sinoviales']],en:[['all','All'],['fib','Fibrous'],['car','Cartilaginous'],['sin','Synovial']]};
+function joints(){$('filt').innerHTML=JF[L].map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==jf}">${f[1]}</button>`).join('');
+ const dl=L=='es'?['inmóvil / poco móvil','grados de libertad']:['immobile / slightly movable','degrees of freedom'];
+ $('jg').innerHTML=J[L].filter(j=>jf=='all'||j[0]==jf).map(j=>`<div class="j"><h3>${j[1]}</h3><small>${j[2]}</small><p style="margin:.5em 0">${j[3]}</p><span class="dof">${j[4]===0?dl[0]:(typeof j[4]=='number'?j[4]+' '+(j[4]==1?(L=='es'?'grado de libertad':'degree of freedom'):dl[1]):(L=='es'?'deslizamiento':'gliding'))}</span></div>`).join('');}
+
+const Q={es:[['Al flexionar el codo con una mancuerna, el bíceps actúa como una palanca de…',['1.ª clase','2.ª clase','3.ª clase'],2,'La potencia (inserción del bíceps en la tuberosidad del radio) queda entre el fulcro (codo) y la resistencia (mano). Ventaja mecánica < 1.'],
+ ['La abducción del hombro ocurre en el plano… y alrededor del eje…',['Sagital / transversal','Frontal / anteroposterior','Transversal / longitudinal'],1,'Abducción y aducción se producen en el plano frontal (coronal), alrededor de un eje anteroposterior.'],
+ ['¿Qué ocurre con la fuerza del bíceps si la inserción estuviera más lejos del codo?',['Aumenta','Disminuye','No cambia'],1,'Un brazo de potencia mayor aumenta la ventaja mecánica, así que hace falta menos fuerza (pero se pierde velocidad y amplitud).'],
+ ['La carpometacarpiana del pulgar es una articulación…',['Esferoidea','Selar','Trocoide'],1,'Es selar (en silla de montar): dos grados de libertad, que permiten la oposición.'],
+ ['La sínfisis del pubis es una articulación…',['Fibrosa','Cartilaginosa','Sinovial'],1,'Cartilaginosa secundaria: los huesos se unen por fibrocartílago.']],
+ en:[['When you curl a dumbbell, the biceps works as a… lever',['1st class','2nd class','3rd class'],2,'The effort (biceps insertion on the radial tuberosity) lies between the fulcrum (elbow) and the load (hand). Mechanical advantage < 1.'],
+ ['Shoulder abduction happens in the… plane, around the… axis',['Sagittal / transverse','Frontal / anteroposterior','Transverse / longitudinal'],1,'Abduction and adduction happen in the frontal (coronal) plane, around an anteroposterior axis.'],
+ ['What happens to biceps force if it inserted further from the elbow?',['It rises','It falls','No change'],1,'A longer effort arm raises the mechanical advantage, so less force is needed (at the cost of speed and range).'],
+ ['The carpometacarpal joint of the thumb is a… joint',['Ball and socket','Saddle','Pivot'],1,'It is a saddle joint: two degrees of freedom, which allow opposition.'],
+ ['The pubic symphysis is a… joint',['Fibrous','Cartilaginous','Synovial'],1,'Secondary cartilaginous: the bones are joined by fibrocartilage.']]};
+function quiz(){$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
+
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dataset.l=l;
+ $('bES').setAttribute('aria-pressed',l=='es');$('bEN').setAttribute('aria-pressed',l=='en');draw();planes();joints();quiz();}
+
+$('bES').onclick=()=>lang('es');$('bEN').onclick=()=>lang('en');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setClass(+b.dataset.c));
+['ang','kg','de','dr'].forEach(id=>$(id).addEventListener('input',draw));
+$('mv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mvSel=+b.dataset.i;planes();});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jf=b.dataset.f;joints();});
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),q=Q[L][+d.dataset.q];
+ d.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok');});
+ if(+b.dataset.a!=q[2])b.classList.add('no');d.querySelector('.ex').hidden=false;});
+const ro=new ResizeObserver(draw);ro.observe($('stage'));
+timer=setInterval(anim,1400);
+lang(new URLSearchParams(location.search).get('lang')==='en'?'en':'es');
+}
+</script>
+</body>
+</html>

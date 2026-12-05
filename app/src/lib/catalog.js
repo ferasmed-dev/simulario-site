@@ -26,6 +26,7 @@ export const SIMULATORS = [
   { slug: 'prostate-cancer-simulator', title: 'Cáncer de próstata', area: 'Urología', kw: 'cancer prostata psa gleason isup tacto rectal biopsia resonancia prostatectomia radioterapia hormonoterapia' },
   { slug: 'urologic-tumours-simulator', title: 'Tumores urológicos', area: 'Urología', kw: 'tumores urologicos carcinoma renal celulas claras vejiga urotelial testiculo seminoma hematuria' },
   { slug: 'andrology-simulator', title: 'Andrología', area: 'Urología', kw: 'andrologia disfuncion erectil infertilidad masculina varicocele hipogonadismo testosterona' },
+  { slug: 'articulaciones-planos-palancas', title: 'Articulaciones, planos y palancas', area: 'Anatomía', url: 'https://simulario.es/s/articulaciones-planos-palancas/', kw: 'anatomia general articulaciones sinoviales fibrosas cartilaginosas grados de libertad planos sagital frontal coronal transversal ejes flexion extension abduccion aduccion rotacion palancas biomecanica biceps triceps codo ventaja mecanica momento de fuerza' },
   { slug: 'whole-body-ct-atlas', title: 'Atlas TC de cuerpo entero', area: 'Anatomía', kw: 'tc tomografia anatomia radiologica cortes axiales organos atlas segmentacion abdomen torax' },
   { slug: 'pediatric-age-atlas', title: 'Atlas de la edad pediátrica', area: 'Pediatría', kw: 'pediatria crecimiento desarrollo edad pediatrica neonato lactante percentiles hitos del desarrollo' },
-].map((s) => ({ ...s, url: `${BASE}${s.slug}/` }));
+].map((s) => ({ ...s, url: s.url || `${BASE}${s.slug}/` }));

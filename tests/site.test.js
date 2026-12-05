@@ -24,8 +24,8 @@ const localRefs = (page, src) => {
 test('every local file a page points to exists', () => {
   for (const [lang, page] of Object.entries(PAGES)) {
     for (const ref of localRefs(page, html[lang])) {
-      const p = join(ROOT, ref);
-      const target = ref.endsWith('/') || ref === '.' || ref === '..' ? join(p, 'index.html') : p;
+      const p = join(ROOT, ref.split(/[?#]/)[0]);
+      const target = ref.split(/[?#]/)[0].endsWith('/') || ref === '.' || ref === '..' ? join(p, 'index.html') : p;
       assert.ok(existsSync(target), `${page} → ${ref} is missing`);
     }
   }

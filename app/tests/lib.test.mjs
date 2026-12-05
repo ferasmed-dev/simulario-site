@@ -81,8 +81,8 @@ test('text: tf-idf ranks the right document and jaccard spots repeats', () => {
   assert.ok(jaccard('¿Cuál es el tratamiento de la hiperpotasemia grave?', '¿Cuál es el tratamiento de una hiperpotasemia grave?') > 0.7);
 });
 
-test('catalog: every simulator has a GitHub Pages url and keywords', () => {
-  for (const s of SIMULATORS) { assert.match(s.url, /^https:\/\/ferasmed-dev\.github\.io\/[a-z0-9-]+\/$/); assert.ok(s.kw.split(' ').length > 5, s.slug); }
+test('catalog: every simulator has a GitHub Pages or simulario.es url and keywords', () => {
+  for (const s of SIMULATORS) { assert.match(s.url, /^https:\/\/(ferasmed-dev\.github\.io|simulario\.es\/s)\/[a-z0-9-]+\/$/); assert.ok(s.kw.split(' ').length > 5, s.slug); }
 });
 
 test('srs: intervals grow when right, reset when wrong', () => {

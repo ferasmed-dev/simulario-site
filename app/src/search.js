@@ -1,6 +1,7 @@
 // Header search: subjects, temas, web sections, exam questions and flashcards in the mochila.
 import { h, icon, fold, debounce, bus } from './util.js';
 import { store } from './store/index.js';
+import { SIMULATORS } from './lib/catalog.js';
 
 let index = null;
 bus.on('change', () => { index = null; });
@@ -20,11 +21,12 @@ async function build() {
       for (const c of i.data.cards || []) out.push({ kind: 'Tarjeta', text: c.front || String(c.text || '').replace(/\{\{c\d+::([^}]*)\}\}/g, '$1'), sub: tl(t), href: `#/t/${t.id}?focus=exam` });
     }
   }
+  for (const s of SIMULATORS) out.push({ kind: 'Simulador', text: s.title, sub: s.area, href: s.url, more: s.kw });
   return out.map((e) => ({ ...e, key: fold(`${e.text} ${e.more || ''}`) }));
 }
 
 export function mountSearch(root) {
-  const input = h('input', { type: 'search', placeholder: 'Busca un tema, una pregunta o un mazo', 'aria-label': 'Buscar en tu mochila', autocomplete: 'off', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'searchList' });
+  const input = h('input', { type: 'search', placeholder: 'Busca un tema, un simulador o una pregunta', 'aria-label': 'Buscar temas y simuladores', autocomplete: 'off', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'searchList' });
   const list = h('div#searchList.search-list', { role: 'listbox', hidden: true });
   root.append(h('span.search-ic', { html: icon('search', 17) }), input, list);
   let results = [], cur = -1;
@@ -33,7 +35,7 @@ export function mountSearch(root) {
   const open = () => { list.hidden = false; input.setAttribute('aria-expanded', 'true'); };
   const draw = () => {
     list.innerHTML = '';
-    if (!results.length) { list.append(h('div.search-empty', 'Nada en tu mochila con esas palabras.')); return; }
+    if (!results.length) { list.append(h('div.search-empty', 'Nada con esas palabras en tu mochila ni en los simuladores.')); return; }
     results.forEach((r, i) => list.append(h('a.search-item' + (i === cur ? '.on' : ''), { href: r.href, role: 'option', 'aria-selected': String(i === cur), onclick: () => { close(); input.value = ''; } },
       h('span.pill-s', r.kind), h('span.search-txt', h('b', r.text.length > 110 ? r.text.slice(0, 108) + '…' : r.text), r.sub ? h('small', r.sub) : null))));
   };
