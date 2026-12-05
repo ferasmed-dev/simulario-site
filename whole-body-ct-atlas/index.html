@@ -6,6 +6,9 @@
 <title>Atlas TC de cuerpo entero · Simulario</title>
 <meta name="description" content="Atlas TC de cuerpo entero: simulador interactivo de Simulario.">
 <link rel="canonical" href="https://simulario.es/whole-body-ct-atlas/">
+<link rel="alternate" hreflang="es" href="https://simulario.es/whole-body-ct-atlas/">
+<link rel="alternate" hreflang="en" href="https://simulario.es/en/whole-body-ct-atlas/">
+<link rel="alternate" hreflang="x-default" href="https://simulario.es/whole-body-ct-atlas/">
 <link rel="icon" href="../assets/brand/simulario-icon.svg" type="image/svg+xml">
 <style>
 html,body{margin:0;height:100%;background:#F5F6FB}
@@ -17,7 +20,7 @@ noscript a{font:16px/1.5 Inter,system-ui,sans-serif;color:#3127B8;display:block;
 <iframe id="sim" title="Atlas TC de cuerpo entero" allow="fullscreen" src="https://ferasmed-dev.github.io/whole-body-ct-atlas/"></iframe>
 <noscript><a href="https://ferasmed-dev.github.io/whole-body-ct-atlas/">Abrir Atlas TC de cuerpo entero</a></noscript>
 <script>
-{const f=document.getElementById('sim');const q=location.search+location.hash;if(q)f.src='https://ferasmed-dev.github.io/whole-body-ct-atlas/'+q;}
+{const f=document.getElementById('sim');const p=new URLSearchParams(location.search);f.src='https://ferasmed-dev.github.io/whole-body-ct-atlas/'+(p.toString()?'?'+p:'')+location.hash;}
 </script>
 </body>
 </html>

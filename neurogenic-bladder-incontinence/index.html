@@ -6,6 +6,9 @@
 <title>Vejiga neurógena e incontinencia · Simulario</title>
 <meta name="description" content="Vejiga neurógena e incontinencia: simulador interactivo de Simulario.">
 <link rel="canonical" href="https://simulario.es/neurogenic-bladder-incontinence/">
+<link rel="alternate" hreflang="es" href="https://simulario.es/neurogenic-bladder-incontinence/">
+<link rel="alternate" hreflang="en" href="https://simulario.es/en/neurogenic-bladder/">
+<link rel="alternate" hreflang="x-default" href="https://simulario.es/neurogenic-bladder-incontinence/">
 <link rel="icon" href="../assets/brand/simulario-icon.svg" type="image/svg+xml">
 <style>
 html,body{margin:0;height:100%;background:#F5F6FB}
@@ -17,7 +20,7 @@ noscript a{font:16px/1.5 Inter,system-ui,sans-serif;color:#3127B8;display:block;
 <iframe id="sim" title="Vejiga neurógena e incontinencia" allow="fullscreen" src="https://ferasmed-dev.github.io/neurogenic-bladder-incontinence/"></iframe>
 <noscript><a href="https://ferasmed-dev.github.io/neurogenic-bladder-incontinence/">Abrir Vejiga neurógena e incontinencia</a></noscript>
 <script>
-{const f=document.getElementById('sim');const q=location.search+location.hash;if(q)f.src='https://ferasmed-dev.github.io/neurogenic-bladder-incontinence/'+q;}
+{const f=document.getElementById('sim');const p=new URLSearchParams(location.search);f.src='https://ferasmed-dev.github.io/neurogenic-bladder-incontinence/'+(p.toString()?'?'+p:'')+location.hash;}
 </script>
 </body>
 </html>
