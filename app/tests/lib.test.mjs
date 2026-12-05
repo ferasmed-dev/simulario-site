@@ -82,7 +82,7 @@ test('text: tf-idf ranks the right document and jaccard spots repeats', () => {
 });
 
 test('catalog: every simulator has a GitHub Pages or simulario.es url and keywords', () => {
-  for (const s of SIMULATORS) { assert.match(s.url, /^https:\/\/(ferasmed-dev\.github\.io|simulario\.es\/s)\/[a-z0-9-]+\/$/); assert.ok(s.kw.split(' ').length > 5, s.slug); }
+  for (const s of SIMULATORS) { assert.match(s.url, /^https:\/\/simulario\.es\/[a-z0-9-]+\/$/); assert.ok(s.kw.split(' ').length > 5, s.slug); }
 });
 
 test('srs: intervals grow when right, reset when wrong', () => {
