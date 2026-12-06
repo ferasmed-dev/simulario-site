@@ -35,7 +35,7 @@ The website of **Simulario**, a collection of interactive simulators for learnin
 
   Visitors can click any tab; the address bar opens the live app. The progress line follows the video's own clock. With *reduce motion* switched on, nothing autoplays and each tab shows its final frame; if a browser blocks autoplay (e.g. iOS Low Power Mode), the slides still advance on a timer.
 - **Cómo funciona**: three steps for the platform — Sube · Elige · Estudia.
-- **Hecho con Simulario** (`#simuladores`): four featured simulators (tagged with the tool behind them) and the full list of the 27 published simulators by area, the same list as `app/src/lib/catalog.js`. Keep both in sync when a simulator is published.
+- **Hecho con Simulario** (`#simuladores`): four featured simulators (tagged with the tool behind them) and the full list of the 28 published simulators by area, the same list as `app/src/lib/catalog.js`. Keep both in sync when a simulator is published.
 - **Mi mochila** (`#mochila`): what the user area keeps, with an illustrative mock of subjects, «Sigue donde lo dejaste», today's reviews and the split screen. Links to `app/`.
 - **Empieza gratis** (`#empieza`): the free plan (2 subjects, unlimited temas, no account needed) and Pro «Próximamente», plus an FAQ (uploads, account, privacy, other subjects, teachers).
 - A final call to action («Sube tu primer tema» → `app/`) and the footer.

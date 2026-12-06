@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plegamiento embrionario y tubo cardíaco · Simulario</title>
+<meta name="description" content="Mueve los días 18 a 28 y mira cómo se pliega el embrión, cómo el corazón llega al tórax y cómo el tubo cardíaco forma su asa. Cortes sagital y transversal, derivados y autoevaluación.">
+<link rel="alternate" hreflang="es" href="https://simulario.es/plegamiento-embrionario/">
+<link rel="alternate" hreflang="en" href="https://simulario.es/en/embryonic-folding/">
+<link rel="alternate" hreflang="x-default" href="https://simulario.es/plegamiento-embrionario/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Simulario: clear, curious, a classmate who explains well (brand guidelines v1.2).
+   IDEA: a time-lapse bench for week 4: one day slider folds the embryo and builds the heart.
+   PICTURE: live sagittal and transverse sections, then a ventral view of the heart tube looping.
+   COLOUR and TYPE: Surface ground, Indigo primary, Night ink, one Mint accent per view (endoderm, or the second heart field); red only for errors. Space Grotesk + Inter + JetBrains Mono for live values.
+   LAYOUT: folding bench, heart tube bench with fates, what to notice, clinical links, self-test. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6FB,#12142B);--card:light-dark(#ffffff,#1B1E3D);--ink:light-dark(#12142B,#F5F6FB);--mute:light-dark(#5A5F7A,#A9ADC8);--line:light-dark(#E1E3EE,#2C3058);--ten:light-dark(#3127B8,#B9B3FF);--soft:light-dark(#ECEAFE,#2A2C5A);
+ --ecto:light-dark(#4B3FE0,#9A92FF);--meso:light-dark(#D9D5FA,#3A3F73);--meso2:light-dark(#C6C0F5,#4A4F88);--gray:light-dark(#8E92AD,#8E92AD);--night:light-dark(#12142B,#F5F6FB);
+ --mint:#3DDCB0;--mintsoft:light-dark(#DDF8EF,#1F4A44);--danger:#C42B3B;--indigo:#4B3FE0;--istrong:light-dark(#3127B8,#B9B3FF)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(18,20,43,.06)}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.fine{font-size:13px;color:var(--mute)}
+.note{font-size:15px;border-left:3px solid var(--ten);padding:4px 0 4px 12px;margin:14px 0 0}
+.ctl label{display:block;font-weight:600;margin:6px 0 4px}
+.ctl output{float:right;font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
+input[type=range]{width:100%;height:44px;accent-color:var(--indigo)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--indigo)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+svg text{font-family:Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.03em}.brand svg{width:29px;height:29px}.brand small{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--indigo);color:#fff}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#4B3FE0"/><path d="M20 63L50 49L80 63L50 77Z" fill="#fff" opacity=".35"/><path d="M20 50L50 36L80 50L50 64Z" fill="#fff" opacity=".6"/><path d="M20 37L50 23L80 37L50 51Z" fill="#3DDCB0"/><path d="M31 37H42L45.5 31L50 44L53.5 33L56 37H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Simulario<small lang="es">Embriología</small><small lang="en">Embryology</small></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<!-- 1 · Folding -->
+<style>
+.fold{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.views{display:grid;gap:16px}
+.views .card{padding:16px}
+.views svg{width:100%;height:auto;display:block}
+.day{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+.day b{font:500 clamp(28px,3.6vw,40px)/1 "JetBrains Mono",monospace}
+.day span{color:var(--mute)}
+.today{background:var(--mintsoft);border:1px solid var(--mint);border-radius:20px;padding:16px 18px;margin-top:12px;font-size:15px}
+.today h3{font-size:16px;margin:0 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){.fold{grid-template-columns:1fr}.fold .ctl{order:-1}}
+@media(max-width:600px){#sag text,#tra text{font-size:19px}#tube text{font-size:15px}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 lang="es">El embrión se pliega y el corazón llega al tórax</h1><h1 lang="en">The embryo folds and the heart reaches the chest</h1>
+  <p class="lead" lang="es">Mueve el día entre el 18 y el 28. Un mismo control pliega el embrión en el corte sagital y en el transversal. Fíjate en dónde empieza el corazón y en dónde termina.</p>
+  <p class="lead" lang="en">Move the day between 18 and 28. One control folds the embryo in both the sagittal and the transverse section. Watch where the heart starts and where it ends up.</p>
+  <div class="fold">
+    <div class="views">
+      <div class="card"><p class="lab" lang="es">Corte sagital medio · craneal a la izquierda</p><p class="lab" lang="en">Midsagittal section · cranial on the left</p>
+        <svg id="sag" viewBox="0 0 640 440" role="img" aria-labelledby="sagT"><title id="sagT">Corte sagital</title></svg></div>
+      <div class="card"><p class="lab" lang="es">Corte transversal a nivel del intestino medio</p><p class="lab" lang="en">Transverse section at midgut level</p>
+        <svg id="tra" viewBox="0 0 640 310" role="img" aria-labelledby="traT"><title id="traT">Corte transversal</title></svg>
+        <div class="legend" id="leg1"></div></div>
+    </div>
+    <div class="ctl">
+      <div class="day"><b id="dayB">18</b><span lang="es">días tras la fecundación</span><span lang="en">days after fertilisation</span></div>
+      <label for="day"><span lang="es">Día del desarrollo</span><span lang="en">Day of development</span><output id="oDay"></output></label>
+      <input type="range" id="day" min="18" max="28" step="0.1" value="18">
+      <div class="row">
+        <button class="btn pri" id="play"><span lang="es">Reproducir la semana</span><span lang="en">Play the week</span></button>
+        <label class="tog"><input type="checkbox" id="names" checked><span lang="es">Mostrar nombres</span><span lang="en">Show labels</span></label>
+      </div>
+      <div class="today" aria-live="polite"><h3 id="todayH"></h3><div id="todayT"></div></div>
+      <p class="note" lang="es">Dos plegamientos a la vez: el <b>cefalocaudal</b> curva la cabeza y la cola hacia ventral; el <b>lateral</b> cierra los costados y crea el tubo intestinal y la pared ventral. La causa principal es el crecimiento rápido del tubo neural y del embrión frente al saco vitelino, que casi no crece.</p>
+      <p class="note" lang="en">Two folds at once: <b>cephalocaudal</b> folding curls head and tail ventrally; <b>lateral</b> folding closes the sides and makes the gut tube and the ventral body wall. The main driver is the fast growth of the neural tube and the embryo compared with the yolk sac, which barely grows.</p>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px" lang="es">Esquema bidimensional, no a escala. Las edades son aproximadas (días tras la fecundación) y varían unos días entre embriones.</p>
+  <p class="fine" style="margin-top:16px" lang="en">Two-dimensional sketch, not to scale. Ages are approximate (days after fertilisation) and vary by a few days between embryos.</p>
+</div></section>
+
+<!-- 2 · Heart tube -->
+<style>
+.heart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.heart svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat .9s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(.93)}36%{transform:scale(1)}}
+table.fate{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+table.fate th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.fate td{padding:0;border-bottom:1px solid var(--line);vertical-align:top}
+table.fate button{all:unset;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:10px;width:100%;box-sizing:border-box;padding:10px 8px;cursor:pointer;border-radius:8px}
+table.fate button:focus-visible{outline:3px solid var(--ten)}
+table.fate button[aria-pressed=true]{background:var(--soft);box-shadow:inset 4px 0 0 var(--ten)}
+table.fate .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+@media(max-width:900px){.heart{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 lang="es">Del tubo recto al asa cardíaca</h2><h2 lang="en">From a straight tube to the cardiac loop</h2>
+  <p class="lead" lang="es">Vista ventral del corazón, como si miraras al embrión de frente. Toca un segmento o una fila de la tabla para ver en qué se convierte en el adulto.</p>
+  <p class="lead" lang="en">Ventral view of the heart, as if you faced the embryo. Tap a segment or a table row to see what it becomes in the adult.</p>
+  <div class="heart">
+    <div class="card"><svg id="tube" viewBox="0 0 420 430" role="img" aria-labelledby="tubeT"><title id="tubeT">Tubo cardíaco</title></svg><div class="legend" id="leg2"></div></div>
+    <div class="ctl">
+      <label for="hday"><span lang="es">Día del desarrollo</span><span lang="en">Day of development</span><output id="oHday"></output></label>
+      <input type="range" id="hday" min="18" max="28" step="0.1" value="22">
+      <label class="tog"><input type="checkbox" id="fields"><span lang="es">Colorear por campo cardíaco (primario / secundario)</span><span lang="en">Colour by heart field (first / second)</span></label>
+      <label class="tog"><input type="checkbox" id="left"><span lang="es">Asa hacia la izquierda (anomalía)</span><span lang="en">Leftward loop (anomaly)</span></label>
+      <label class="tog"><input type="checkbox" id="beatT" checked><span lang="es">Latido</span><span lang="en">Heartbeat</span></label>
+      <div class="today" style="background:var(--bg);border-color:var(--line)" aria-live="polite"><h3 id="htH"></h3><div id="htT"></div></div>
+      <table class="fate"><thead><tr><th><span lang="es">Segmento · derivado adulto</span><span lang="en">Segment · adult derivative</span></th></tr></thead><tbody id="fate"></tbody></table>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px" lang="es">Segmentos según Langman: de craneal a caudal, tronco arterioso, bulbo cardíaco, ventrículo primitivo, aurícula primitiva y seno venoso. Los colores por campo son un resumen: el campo secundario aporta sobre todo el tracto de salida y el ventrículo derecho, y también células a las aurículas.</p>
+  <p class="fine" style="margin-top:16px" lang="en">Segments as in Langman: from cranial to caudal, truncus arteriosus, bulbus cordis, primitive ventricle, primitive atrium and sinus venosus. The field colours are a summary: the second heart field mainly builds the outflow tract and the right ventricle, and also adds cells to the atria.</p>
+</div></section>
+
+<!-- 3 · What to notice + clinical -->
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cg .card h3{font-size:17px}.cg .card p{margin:0;color:var(--mute);font-size:15px}
+ol.obs{margin:0 0 24px;padding-left:22px;max-width:80ch}ol.obs li{margin:6px 0}
+</style>
+<section class="band"><div class="wrap">
+  <h2 lang="es">Qué observar</h2><h2 lang="en">What to notice</h2>
+  <ol class="obs" lang="es">
+    <li>El día 18 el área cardiogénica está <b>craneal</b> a la membrana orofaríngea y a la placa neural. El día 28 está ventral al intestino anterior, en el tórax.</li>
+    <li>El septo transverso empieza por delante del corazón y acaba caudal a él: será parte del diafragma y alojará el hígado.</li>
+    <li>En el corte transversal, el celoma intraembrionario solo existe en el mesodermo lateral. Al plegarse, rodea el intestino y se convierte en la cavidad peritoneal.</li>
+    <li>El saco vitelino no se cierra del todo: queda unido al intestino medio por el conducto vitelino.</li>
+    <li>En el tubo cardíaco, la sangre entra por el seno venoso (caudal) y sale por el tronco arterioso (craneal). Tras el asa, las aurículas quedan detrás y por encima de los ventrículos.</li>
+    <li>Activa el asa hacia la izquierda: es la base de la dextrocardia.</li>
+  </ol>
+  <ol class="obs" lang="en">
+    <li>On day 18 the cardiogenic area lies <b>cranial</b> to the oropharyngeal membrane and the neural plate. On day 28 it lies ventral to the foregut, in the chest.</li>
+    <li>The septum transversum starts in front of the heart and ends up caudal to it: it becomes part of the diaphragm and hosts the liver.</li>
+    <li>In the transverse section the intraembryonic coelom only exists in the lateral plate mesoderm. As it folds, it surrounds the gut and becomes the peritoneal cavity.</li>
+    <li>The yolk sac does not close off completely: it stays joined to the midgut by the vitelline duct.</li>
+    <li>In the heart tube, blood enters through the sinus venosus (caudal) and leaves through the truncus arteriosus (cranial). After looping, the atria sit behind and above the ventricles.</li>
+    <li>Turn on the leftward loop: it underlies dextrocardia.</li>
+  </ol>
+  <h2 lang="es">Correlaciones clínicas</h2><h2 lang="en">Clinical links</h2>
+  <div class="cg" id="clin"></div>
+</div></section>
+
+<!-- 4 · Self-test -->
+<style>
+.q{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button.ok{border-color:var(--mint);background:var(--mintsoft)}
+.q button.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.q .ex{font-size:15px;color:var(--mute);margin-top:8px}
+footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line)}
+</style>
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap" style="max-width:760px">
+  <h2 lang="es">Autoevaluación</h2><h2 lang="en">Self-test</h2>
+  <div id="quiz"></div>
+</div></section>
+<footer><div class="wrap">
+  <span lang="es">Fuentes: Sadler, <i>Langman. Embriología médica</i> (capítulos del período embrionario, cavidades corporales y sistema cardiovascular); Moore, Persaud y Torchia, <i>Embriología clínica</i>; Carlson, <i>Embriología humana y biología del desarrollo</i>. Modelo docente simplificado, no para uso clínico. Simulario · El futuro de aprender · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/03-embriologia/plegamiento-tubo-cardiaco" style="color:var(--ten)">Ver el código</a></span>
+  <span lang="en">Sources: Sadler, <i>Langman's Medical Embryology</i> (chapters on the embryonic period, body cavities and the cardiovascular system); Moore, Persaud &amp; Torchia, <i>The Developing Human</i>; Carlson, <i>Human Embryology and Developmental Biology</i>. Simplified teaching model, not for clinical use. Simulario · The future of learning · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/03-embriologia/plegamiento-tubo-cardiaco" style="color:var(--ten)">View the code</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='es';
+const fmt=(x,d=0)=>x.toLocaleString(L,{maximumFractionDigits:d,minimumFractionDigits:d});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const sstep=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const P2=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+const poly=pts=>'M'+pts.map(P2).join('L');
+const fold=d=>sstep((d-19.5)/8.5); // folding progress 0..1, mostly in week 4
+
+/* ---------- Sheet bending: integrate curvature along a centreline ---------- */
+// returns sampler(s, offset) for a sheet with arc parameter s in [s0,s1], origin at s=0.
+function sheet(s0,s1,kappa,U,ox,oy,dirX){
+ const ds=0.005,N=Math.round((s1-s0)/ds),i0=Math.round(-s0/ds);const th=new Array(N+1),X=new Array(N+1),Y=new Array(N+1);
+ th[i0]=0;X[i0]=ox;Y[i0]=oy;
+ for(let i=i0;i<N;i++){const s=s0+i*ds;th[i+1]=th[i]+kappa(s+ds/2)*ds;}
+ for(let i=i0;i>0;i--){const s=s0+i*ds;th[i-1]=th[i]-kappa(s-ds/2)*ds;}
+ const tx=t=>dirX*Math.cos(t),ty=t=>Math.sin(t);
+ for(let i=i0;i<N;i++){const t=(th[i]+th[i+1])/2;X[i+1]=X[i]+tx(t)*ds*U;Y[i+1]=Y[i]+ty(t)*ds*U;}
+ for(let i=i0;i>0;i--){const t=(th[i]+th[i-1])/2;X[i-1]=X[i]-tx(t)*ds*U;Y[i-1]=Y[i]-ty(t)*ds*U;}
+ // dorsal normal (screen up when flat)
+ return (s,o=0)=>{const i=clamp(Math.round((s-s0)/ds),0,N),t=th[i];
+  // dorsal normal = tangent rotated toward "up" (screen y−) at t=0
+  const tX=tx(t),tY=ty(t);const nX=dirX<0?-tY:tY,nY=dirX<0?tX:-tX;
+  return [X[i]+nX*o*U,Y[i]+nY*o*U];};}
+const g=(s,c,w)=>Math.exp(-(((s-c)/w)**2));
+
+/* ---------- Sagittal section ---------- */
+// s: -1 caudal edge .. 1.3 cranial edge. Order (cranial→caudal): septum transversum, cardiogenic area, oropharyngeal membrane, neural plate ... cloacal membrane, connecting stalk.
+const H=0.12,S0=-1.0,S1=1.55,SQ=Math.sqrt(Math.PI);
+const T={es:{sag:'Corte sagital del embrión',tra:'Corte transversal del embrión',ecto:'Ectodermo',meso:'Mesodermo',endo:'Endodermo',np:'Placa neural',nt:'Tubo neural',noto:'Notocorda',om:'Membrana orofaríngea',cm:'Membrana cloacal',heart:'Corazón',card:'Área cardiogénica',peri:'Cavidad pericárdica',st:'Septo transverso',ys:'Saco vitelino',am:'Amnios',amc:'Cavidad amniótica',cs:'Pedículo de fijación',al:'Alantoides',fg:'Intestino anterior',mg:'Intestino medio',hg:'Intestino posterior',vd:'Conducto vitelino',coel:'Celoma intraembrionario',perit:'Cavidad peritoneal',somi:'Somita',ao:'Aortas dorsales',gut:'Tubo intestinal',dm:'Mesenterio dorsal',bw:'Pared ventral',som:'Mesodermo somático',spl:'Mesodermo esplácnico'},
+ en:{sag:'Sagittal section of the embryo',tra:'Transverse section of the embryo',ecto:'Ectoderm',meso:'Mesoderm',endo:'Endoderm',np:'Neural plate',nt:'Neural tube',noto:'Notochord',om:'Oropharyngeal membrane',cm:'Cloacal membrane',heart:'Heart',card:'Cardiogenic area',peri:'Pericardial cavity',st:'Septum transversum',ys:'Yolk sac',am:'Amnion',amc:'Amniotic cavity',cs:'Connecting stalk',al:'Allantois',fg:'Foregut',mg:'Midgut',hg:'Hindgut',vd:'Vitelline duct',coel:'Intraembryonic coelom',perit:'Peritoneal cavity',somi:'Somite',ao:'Dorsal aortae',gut:'Gut tube',dm:'Dorsal mesentery',bw:'Ventral body wall',som:'Somatic mesoderm',spl:'Splanchnic mesoderm'}};
+function label(x,y,tx,anchor,lx,ly,col){ // text with a short leader from (lx,ly)
+ let o='';if(lx!=null)o+=`<line x1="${lx}" y1="${ly}" x2="${x}" y2="${y-4}" stroke="var(--mute)" stroke-width="1"/><circle cx="${lx}" cy="${ly}" r="2.2" fill="var(--mute)"/>`;
+ return o+`<text x="${x}" y="${y}" font-size="13" text-anchor="${anchor}" fill="${col||'var(--ink)'}" paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round">${tx}</text>`;}
+function slot(x,y,txt,anc,p){return label(x,y,txt,anc,p[0],p[1]);}
+function drawSag(d){const F=fold(d),t=T[L],names=$('names').checked;
+ const Ac=F*1.12*Math.PI/(0.26*SQ),Ak=F*0.8*Math.PI/(0.2*SQ);
+ const kap=s=>Ac*g(s,0.98,0.26)+Ak*g(s,-0.78,0.2)+F*0.22;
+ const P=sheet(S0,S1,kap,185,330,lerp(170,140,F),-1); // cranial to the left
+ let o=`<title id="sagT">${t.sag}</title>`;
+ const gap=s=>{const u=(s-0.275)/1.275;return (0.32+0.2*F)*(1-u**6);};
+ const am=[];for(let s=S0;s<=S1+1e-9;s+=0.01)am.push(P(s,H+gap(s)));
+ const pc=P(S1,-H),pk=P(S0,-H),R=lerp(200,120,F);
+ const ys=`M${P2(pc)}C${P2([pc[0]-R*0.3,pc[1]+R*1.0])} ${P2([pk[0]+R*0.3,pk[1]+R*1.0])} ${P2(pk)}`;
+ const vl=[];for(let s=S0;s<=S1+1e-9;s+=0.01)vl.push(P(s,-H));
+ o+=`<path d="${ys}L${vl.map(P2).join('L')}Z" fill="var(--mintsoft)"/><path d="${ys}" fill="none" stroke="var(--mint)" stroke-width="3"/>`;
+ const st=P(S0,0),an=[634,lerp(190,300,F)];
+ o+=`<path d="M${P2(st)}C${P2([st[0]+50,st[1]+30*F])} ${P2([an[0]-70,an[1]])} ${P2(an)}" fill="none" stroke="var(--meso)" stroke-width="24" stroke-linecap="round"/>`;
+ o+=`<path d="M${P2(P(S0+0.06,-0.6*H))}C${P2([st[0]+40,st[1]+20*F])} ${P2([an[0]-110,an[1]])} ${P2([an[0]-60,an[1]])}" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round"/>`;
+ o+=`<path d="${poly(am)}" fill="none" stroke="var(--gray)" stroke-width="2.5"/>`;
+ const dors=[],vent=[];for(let s=S0;s<=S1+1e-9;s+=0.01){dors.push(P(s,H));vent.push(P(s,-H));}
+ o+=`<path d="${poly(dors)}L${vent.slice().reverse().map(P2).join('L')}Z" fill="var(--meso)"/>`;
+ const band=(a,b,o1,o2)=>{const A=[],B=[];for(let s=a;s<=b+1e-9;s+=0.01){A.push(P(s,o1));B.push(P(s,o2));}return poly(A)+'L'+B.reverse().map(P2).join('L')+'Z';};
+ o+=`<path d="${band(1.1,1.38,0.12*H,0.75*H)}" fill="var(--card)" stroke="var(--line)"/>`;
+ o+=`<path d="${band(1.42,1.53,-0.9*H,0.9*H)}" fill="var(--meso2)"/>`;
+ const hs=lerp(0.25,1,sstep((d-19)/3));
+ o+=`<path d="${band(1.14,1.34,-0.8*H,-0.8*H+0.8*H*hs)}" fill="var(--night)" ${d>=22?'class="beat"':''}/>`;
+ const ln=(a,b,off)=>{const A=[];for(let s=a;s<=b+1e-9;s+=0.01)A.push(P(s,off));return poly(A);};
+ o+=`<path d="${ln(-0.62,0.95,0.05*H)}" fill="none" stroke="var(--gray)" stroke-width="4" stroke-linecap="round"/>`;
+ o+=`<path d="${ln(-0.72,1.0,0.58*H)}" fill="none" stroke="var(--ecto)" stroke-width="${lerp(4,9,sstep((d-20)/3))}" stroke-linecap="round"/>`;
+ o+=`<path d="${poly(dors)}" fill="none" stroke="var(--ecto)" stroke-width="2.5"/>`;
+ o+=`<path d="${poly(vent)}" fill="none" stroke="var(--mint)" stroke-width="3.5"/>`;
+ for(const s of [1.05,-0.9]){o+=`<path d="M${P2(P(s,-H))}L${P2(P(s,H))}" stroke="var(--night)" stroke-width="3.5"/>`;}
+ if(names){
+  o+=slot(8,250,t.peri,'start',P(1.24,0.45*H));
+  o+=slot(8,282,d<21?t.card:t.heart,'start',P(1.24,-0.5*H));
+  o+=slot(8,314,t.st,'start',P(1.48,0));
+  o+=slot(8,120,t.om,'start',P(1.05,0));
+  o+=slot(150,22,d<22?t.np:t.nt,'middle',P(0.35,0.58*H));
+  o+=slot(632,92,t.noto,'end',P(-0.2,0.05*H));
+  o+=slot(632,124,t.cm,'end',P(-0.9,0));
+  o+=`<text x="${an[0]}" y="${an[1]+32}" font-size="13" text-anchor="end" fill="var(--mute)">${t.cs}</text>`;
+  const ya=[(pc[0]+pk[0])/2,Math.max(pc[1],pk[1])+R*0.62];o+=`<text x="${ya[0]}" y="${ya[1]}" font-size="14" text-anchor="middle" fill="var(--ink)">${t.ys}</text>`;
+  const aa=P(-0.35,H+gap(-0.35));o+=`<text x="${aa[0]}" y="${aa[1]-8}" font-size="13" text-anchor="middle" fill="var(--mute)">${t.am}</text>`;
+  const ac=P(0.1,H+gap(0.1)*0.5);o+=`<text x="${ac[0]}" y="${ac[1]+4}" font-size="12" text-anchor="middle" fill="var(--mute)">${t.amc}</text>`;
+  if(F>0.35){o+=slot(8,404,t.fg,'start',P(0.85,-H));o+=slot(632,404,t.hg,'end',P(-0.62,-H));o+=slot(632,430,F>0.8?t.vd:t.mg,'end',P(0.1,-H));}
+ }
+ $('sag').innerHTML=o;}
+
+/* ---------- Transverse section ---------- */
+function drawTra(d){const F=fold(d),t=T[L],names=$('names').checked,Ht=20,ell=200;
+ // each layer curls on a circle whose radius shrinks as folding proceeds; at F=1 the lateral edges meet ventrally
+ const Phi=Math.max(F*Math.PI,1e-3),R=ell/Phi,y0=lerp(118,70,F),cy=y0+R;
+ const Q=(u,o)=>{const a=u*Phi;return [320+(R+o)*Math.sin(a),cy-(R+o)*Math.cos(a)];};
+ let o=`<title id="traT">${t.tra}</title>`;
+ const gap=u=>(48+26*F)*(1-u**6);
+ const am=[];for(let u=-1;u<=1+1e-9;u+=0.01)am.push(Q(u,Ht+gap(u)));
+ const pl=Q(-1,-Ht),pr=Q(1,-Ht),RS=lerp(150,70,F),ya=clamp(1-(F-0.8)/0.15,0,1);
+ if(ya>0)o+=`<path d="M${P2(pl)}C${P2([pl[0]-RS*0.4,pl[1]+RS])} ${P2([pr[0]+RS*0.4,pr[1]+RS])} ${P2(pr)}" fill="var(--mintsoft)" stroke="var(--mint)" stroke-width="3" opacity="${ya}"/>`;
+ o+=`<path d="${poly(am)}" fill="none" stroke="var(--gray)" stroke-width="2.5"/>`;
+ const D=[],V=[];for(let u=-1;u<=1+1e-9;u+=0.01){D.push(Q(u,Ht));V.push(Q(u,-Ht));}
+ o+=`<path d="${poly(D)}L${V.slice().reverse().map(P2).join('L')}Z" fill="var(--meso)"/>`;
+ const coel=(a,b)=>{const X=[],Y=[];for(let u=a;u<=b+1e-9;u+=0.01){X.push(Q(u,0.3*Ht));Y.push(Q(u,-0.3*Ht));}return poly(X)+'L'+Y.reverse().map(P2).join('L')+'Z';};
+ o+=`<path d="${coel(0.4,0.985)}" fill="var(--card)" stroke="var(--line)"/><path d="${coel(-0.985,-0.4)}" fill="var(--card)" stroke="var(--line)"/>`;
+ for(const u of [-0.2,0.2]){const p=Q(u,0.2*Ht);o+=`<rect x="${p[0]-17}" y="${p[1]-11}" width="34" height="22" rx="8" fill="var(--meso2)" transform="rotate(${u*Phi*180/Math.PI} ${p[0]} ${p[1]})"/>`;}
+ for(const u of [-0.08,0.08]){const p=Q(u,-0.55*Ht);o+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--night)"/>`;}
+ const nc=Q(0,0.05*Ht);o+=`<circle cx="${nc[0]}" cy="${nc[1]}" r="5.5" fill="var(--gray)"/>`;
+ const nt=Q(0,Ht),cl=sstep((d-20)/2.5);
+ if(cl<1)o+=`<path d="M${nt[0]-32} ${nt[1]}Q${nt[0]} ${nt[1]+20*cl} ${nt[0]+32} ${nt[1]}" fill="none" stroke="var(--ecto)" stroke-width="${lerp(6,0,cl)}" stroke-linecap="round"/>`;
+ if(cl>0.2)o+=`<circle cx="${nt[0]}" cy="${nt[1]-lerp(0,10,cl)}" r="${lerp(4,13,cl)}" fill="var(--card)" stroke="var(--ecto)" stroke-width="5" opacity="${clamp((cl-0.2)/0.3,0,1)}"/>`;
+ o+=`<path d="${poly(D)}" fill="none" stroke="var(--ecto)" stroke-width="2.5"/><path d="${poly(V)}" fill="none" stroke="var(--mint)" stroke-width="3.5"/>`;
+ if(names){
+  const a=Q(-0.62,Ht+gap(-0.62)+16);o+=`<text x="${a[0]-8}" y="${a[1]}" font-size="13" text-anchor="end" fill="var(--mute)">${t.am}</text>`;
+  o+=slot(632,22,d<22?t.np:t.nt,'end',[nt[0]+8,nt[1]-lerp(0,10,cl)]);
+  o+=slot(8,40,t.somi,'start',Q(-0.2,0.2*Ht));
+  o+=slot(8,130,t.ao,'start',Q(-0.08,-0.55*Ht));
+  o+=slot(8,290,t.spl,'start',Q(-0.75,-0.65*Ht));
+  o+=slot(632,262,t.som,'end',Q(0.72,0.65*Ht));
+  o+=slot(632,290,F>0.8?t.perit:t.coel,'end',Q(0.6,0));
+  if(ya>0.3)o+=`<text x="320" y="${Math.max(pl[1],pr[1])+RS*0.7}" font-size="14" text-anchor="middle" fill="var(--ink)">${t.ys}</text>`;
+  if(F>0.6)o+=slot(632,234,t.gut,'end',Q(0.35,-Ht));
+ }
+ $('tra').innerHTML=o;
+ const sw=c=>`<i style="background:${c}"></i>`;
+ $('leg1').innerHTML=`<span>${sw('var(--ecto)')}${t.ecto}</span><span>${sw('var(--meso)')}${t.meso}</span><span>${sw('var(--mint)')}${t.endo}</span><span>${sw('var(--night)')}${L=='es'?'corazón y vasos':'heart and vessels'}</span>`;}
+
+const TODAY={es:[[20,'Disco embrionario casi plano','El área cardiogénica y el septo transverso están en el extremo craneal, por delante de la membrana orofaríngea. El celoma intraembrionario aparece en el mesodermo lateral.'],
+ [23,'Empiezan los dos plegamientos','La cabeza y la cola se curvan hacia ventral y los costados descienden. El tubo neural se cierra desde la región cervical, hacia el día 22.'],
+ [26,'El corazón llega al cuello y al tórax','El pliegue cefálico lleva el corazón y la cavidad pericárdica a ventral del intestino anterior. El septo transverso queda caudal al corazón. El neuroporo craneal se cierra hacia el día 25.'],
+ [29,'Embrión en forma de C','El intestino anterior y el posterior ya son tubos; el medio sigue unido al saco vitelino por el conducto vitelino. El pedículo de fijación queda ventral. El neuroporo caudal se cierra hacia el día 28.']],
+ en:[[20,'Almost flat embryonic disc','The cardiogenic area and the septum transversum lie at the cranial end, in front of the oropharyngeal membrane. The intraembryonic coelom appears in the lateral plate mesoderm.'],
+ [23,'Both folds begin','Head and tail curl ventrally and the sides move down. The neural tube starts closing in the cervical region, around day 22.'],
+ [26,'The heart reaches the neck and chest','The head fold carries the heart and pericardial cavity ventral to the foregut. The septum transversum ends up caudal to the heart. The cranial neuropore closes around day 25.'],
+ [29,'C-shaped embryo','The foregut and hindgut are now tubes; the midgut still opens into the yolk sac through the vitelline duct. The connecting stalk lies ventrally. The caudal neuropore closes around day 28.']]};
+function foldAll(){const d=+$('day').value;$('dayB').textContent=fmt(Math.floor(d));$('oDay').textContent=(L=='es'?'día ':'day ')+fmt(Math.floor(d));
+ const tt=TODAY[L].find(x=>d<x[0]);$('todayH').textContent=tt[1];$('todayT').textContent=tt[2];drawSag(d);drawTra(d);}
+
+/* ---------- Heart tube (ventral view) ---------- */
+const SEG=['tr','bc','pv','pa','sv'];
+const SN={es:{tr:'Tronco arterioso',bc:'Bulbo cardíaco',pv:'Ventrículo primitivo',pa:'Aurícula primitiva',sv:'Seno venoso'},en:{tr:'Truncus arteriosus',bc:'Bulbus cordis',pv:'Primitive ventricle',pa:'Primitive atrium',sv:'Sinus venosus'}};
+const FATE={es:{tr:'Raíces y porción proximal de la aorta y del tronco pulmonar (tras el tabique troncoconal).',bc:'Porción proximal: parte trabeculada del ventrículo derecho. Cono: tractos de salida (infundíbulo del VD y vestíbulo aórtico del VI).',pv:'Parte trabeculada del ventrículo izquierdo.',pa:'Parte trabeculada de ambas aurículas, incluidas las orejuelas.',sv:'Cuerno derecho: parte lisa de la aurícula derecha (seno de las venas cavas). Cuerno izquierdo: seno coronario y vena oblicua de la aurícula izquierda.'},
+ en:{tr:'Roots and proximal parts of the aorta and pulmonary trunk (after the truncoconal septum forms).',bc:'Proximal part: trabeculated right ventricle. Conus: outflow tracts (RV infundibulum and LV aortic vestibule).',pv:'Trabeculated part of the left ventricle.',pa:'Trabeculated parts of both atria, including the auricles.',sv:'Right horn: smooth part of the right atrium (sinus venarum). Left horn: coronary sinus and oblique vein of the left atrium.'}};
+const SCOL={tr:'var(--istrong)',bc:'var(--ecto)',pv:'var(--night)',pa:'var(--gray)',sv:'var(--meso2)'};
+const FIELD={tr:'shf',bc:'shf',pv:'fhf',pa:'mix',sv:'none'};
+let SEL='pv';
+// anchors p0..p5 (truncus top … sinus venosus bottom), ventral view: viewer's left = embryo's right.
+const KF={22:[[210,58],[210,116],[210,178],[210,248],[210,308],[210,352]],
+ 25:[[210,56],[196,114],[150,196],[186,278],[222,312],[226,352]],
+ 28:[[210,52],[192,112],[150,248],[262,252],[268,156],[262,108]]};
+function anchors(d,left){let a;
+ if(d<=22)a=KF[22];else if(d<=25){const k=sstep((d-22)/3);a=KF[22].map((p,i)=>[lerp(p[0],KF[25][i][0],k),lerp(p[1],KF[25][i][1],k)]);}
+ else{const k=sstep((d-25)/3);a=KF[25].map((p,i)=>[lerp(p[0],KF[28][i][0],k),lerp(p[1],KF[28][i][1],k)]);}
+ return left?a.map(p=>[420-p[0],p[1]]):a;}
+function catmull(pts,n=14){const out=[];const P=i=>pts[clamp(i,0,pts.length-1)];
+ for(let i=0;i<pts.length-1;i++)for(let k=0;k<n;k++){const t=k/n,p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2);
+  const f=(a,b,c,d)=>0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);out.push({i,p:[f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]});}
+ out.push({i:pts.length-2,p:pts[pts.length-1]});return out;}
+const WID={tr:20,bc:28,pv:38,pa:32,sv:26};
+function drawTube(){const d=+$('hday').value,left=$('left').checked,fields=$('fields').checked,beat=$('beatT').checked;const t=SN[L];
+ $('oHday').textContent=(L=='es'?'día ':'day ')+fmt(Math.floor(d));
+ const fcol=f=>f==='shf'?'#3DDCB0':f==='fhf'?'var(--ecto)':f==='mix'?'url(#mix)':'var(--line)';
+ let o=`<title id="tubeT">${L=='es'?'Tubo cardíaco, vista ventral':'Heart tube, ventral view'}</title><defs><pattern id="mix" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--ecto)"/><rect width="5" height="10" fill="#3DDCB0"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--card)"/></marker></defs>`;
+ o+=`<text x="12" y="22" font-size="12" fill="var(--mute)">${L=='es'?'craneal ↑':'cranial ↑'}</text><text x="210" y="420" font-size="12" fill="var(--mute)" text-anchor="middle">${L=='es'?'caudal ↓':'caudal ↓'}</text>`;
+ o+=`<text x="12" y="420" font-size="12" fill="var(--mute)">${L=='es'?'← derecha del embrión':"← embryo's right"}</text><text x="408" y="420" font-size="12" fill="var(--mute)" text-anchor="end">${L=='es'?'izquierda del embrión →':"embryo's left →"}</text>`;
+ const fade=clamp((d-21.6)/0.4,0,1);
+ if(fade<1){// crescent → paired endocardial tubes → fusion (cranial to caudal)
+  const k=clamp((d-18)/4,0,1),dd=lerp(120,8,sstep(k)),leg=lerp(0,190,sstep((d-19)/2)),cy=lerp(250,110,sstep(k));
+  const col=fields?'var(--ecto)':'var(--gray)';
+  o+=`<g opacity="${1-fade}">`;
+  if(fields&&d<21)o+=`<path d="M${210-dd*0.72} ${cy+leg}L${210-dd*0.72} ${cy}A${dd*0.72} ${dd*0.72} 0 0 1 ${210+dd*0.72} ${cy}L${210+dd*0.72} ${cy+leg}" fill="none" stroke="#3DDCB0" stroke-width="14" stroke-linecap="round"/>`;
+  o+=`<path d="M${210-dd} ${cy+leg}L${210-dd} ${cy}A${dd} ${dd} 0 0 1 ${210+dd} ${cy}L${210+dd} ${cy+leg}" fill="none" stroke="${col}" stroke-width="${lerp(22,26,k)}" stroke-linecap="round"/>`;
+  const tl=d<19.5?(L=='es'?'Media luna cardíaca':'Cardiac crescent'):(L=='es'?'Tubos endocárdicos':'Endocardial tubes');
+  o+=`<text x="210" y="${cy-dd-18}" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="600">${tl}</text>`;
+  if(fields&&d<21)o+=`<text x="210" y="${cy-dd*0.72+40}" font-size="12" text-anchor="middle" fill="var(--mute)">${L=='es'?'campo secundario (medial)':'second field (medial)'}</text>`;
+  o+='</g>';}
+ if(fade>0){const A=anchors(d,left),C=catmull(A);
+  const dorsal=d>=24?['sv','pa']:[];const order=d>=24?['sv','pa','pv','bc','tr']:['sv','pa','pv','bc','tr'];
+  o+=`<g opacity="${fade}" ${beat&&d>=22?'class="beat"':''}>`;
+  // sinus horns and veins
+  const pv=A[5],hw=left?-1:1;
+  o+=`<path d="M${pv[0]-46} ${pv[1]+14}Q${pv[0]} ${pv[1]-8} ${pv[0]+46} ${pv[1]+14}" fill="none" stroke="${fields?'var(--line)':SCOL.sv}" stroke-width="18" stroke-linecap="round" opacity="${d>=24?0.6:1}"/>`;
+  for(const id of order){const i=SEG.indexOf(id),pts=C.filter(c=>c.i===i).map(c=>c.p);if(id!=='sv'||true){
+   const col=fields?fcol(FIELD[id]):SCOL[id],dor=dorsal.includes(id);
+   o+=`<path d="${poly(pts)}" fill="none" stroke="${col}" stroke-width="${WID[id]}" stroke-linecap="round" stroke-linejoin="round" opacity="${dor?0.55:1}" ${dor?'stroke-dasharray="0"':''}/>`;
+   if(SEL===id)o+=`<path d="${poly(pts)}" fill="none" stroke="var(--ten)" stroke-width="${WID[id]+8}" stroke-linecap="round" opacity=".25"/>`;
+   o+=`<path class="hit" data-s="${id}" d="${poly(pts)}" fill="none" stroke="transparent" stroke-width="${WID[id]+10}" style="cursor:pointer;pointer-events:stroke"/>`;}}
+  // flow direction: chevrons along the centreline, sinus → truncus
+  if(d>=22){for(const c of [0.15,0.45,0.75]){const idx=Math.floor(c*(C.length-2)),a=C[idx+1].p,b=C[idx].p;o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${(a[0]+b[0])/2}" y2="${(a[1]+b[1])/2}" stroke="var(--card)" stroke-width="2.5" marker-end="url(#ar)"/>`;}}
+  o+='</g>';
+  // labels
+  o+=`<g opacity="${fade}">`;
+  const flip=left?-1:1;
+  for(const id of SEG){const i=SEG.indexOf(id),pts=C.filter(c=>c.i===i).map(c=>c.p),m=pts[Math.floor(pts.length/2)];
+   let side;
+   if(d<23.5)side=(id==='tr'||id==='pv'||id==='sv')?1:-1;
+   else if(id==='pv'||id==='pa'||id==='sv')side=flip;else side=m[0]>=210?1:-1;
+   const lx=side>0?290:130,ly=id==='sv'&&d<26.5?m[1]+28:(id==='sv'?m[1]-14:m[1]+4);
+   o+=`<line x1="${m[0]+side*(WID[id]/2-2)}" y1="${m[1]}" x2="${lx-side*6}" y2="${ly-4}" stroke="var(--mute)"/>`;
+   o+=`<text x="${lx}" y="${ly}" font-size="13" text-anchor="${side>0?'start':'end'}" fill="var(--ink)" font-weight="${SEL===id?700:500}" paint-order="stroke" stroke="var(--card)" stroke-width="4">${t[id]}</text>`;}
+  if(d>=22.2&&d<24){const p=A[5];o+=`<text x="${p[0]}" y="${p[1]+50}" font-size="12" text-anchor="middle" fill="var(--mute)">${L=='es'?'venas vitelinas, umbilicales y cardinales comunes':'vitelline, umbilical and common cardinal veins'}</text>`;
+  }if(d>=22.2){const q=A[0];o+=`<text x="${q[0]}" y="${q[1]-22}" font-size="12" text-anchor="middle" fill="var(--mute)">${L=='es'?'saco aórtico → arcos faríngeos':'aortic sac → pharyngeal arches'}</text>`;}
+  o+='</g>';}
+ $('tube').innerHTML=o;
+ const sw=c=>`<i style="background:${c}"></i>`;
+ $('leg2').innerHTML=fields?`<span>${sw('var(--ecto)')}${L=='es'?'campo cardíaco primario':'first heart field'}</span><span>${sw('#3DDCB0')}${L=='es'?'campo cardíaco secundario':'second heart field'}</span><span>${sw('repeating-linear-gradient(45deg,var(--ecto) 0 4px,#3DDCB0 4px 8px)')}${L=='es'?'ambos':'both'}</span>`
+  :`<span>${L=='es'?'Flechas: dirección del flujo. Tramos más claros: dorsales (detrás).':'Arrows: direction of flow. Paler parts: dorsal (behind).'}</span>`;
+ // status
+ const H2={es:[[19.5,'Día 18–19 · media luna cardíaca','Las células progenitoras del mesodermo esplácnico forman un área en herradura, craneal a la membrana orofaríngea y a la placa neural.'],
+  [21.5,'Día 20–21 · dos tubos endocárdicos','Se forman dos tubos endocárdicos. El plegamiento lateral los acerca a la línea media, donde empiezan a fusionarse por su extremo craneal.'],
+  [23,'Día 22 · tubo cardíaco primitivo','Un solo tubo, que empieza a latir hacia el día 22. La sangre entra por el seno venoso (caudal) y sale por el tronco arterioso (craneal).'],
+  [25.5,'Días 23–25 · asa en C','Desde el día 23 la porción craneal (bulbo cardíaco) se desplaza ventral, caudal y hacia la derecha. El tubo se alarga sobre todo por células del campo secundario.'],
+  [29,'Días 26–28 · asa en S','La región auricular asciende dorsal y cranealmente y se desplaza a la izquierda. Hacia el día 28 el asa está completa: aurículas detrás y por encima de los ventrículos.']],
+  en:[[19.5,'Days 18–19 · cardiac crescent','Progenitor cells in the splanchnic mesoderm form a horseshoe-shaped area, cranial to the oropharyngeal membrane and the neural plate.'],
+  [21.5,'Days 20–21 · two endocardial tubes','Two endocardial tubes form. Lateral folding brings them to the midline, where they start fusing from their cranial end.'],
+  [23,'Day 22 · primitive heart tube','A single tube that starts beating around day 22. Blood enters through the sinus venosus (caudal) and leaves through the truncus arteriosus (cranial).'],
+  [25.5,'Days 23–25 · C-shaped loop','From day 23 the cranial part (bulbus cordis) moves ventrally, caudally and to the right. The tube lengthens mainly with cells from the second heart field.'],
+  [29,'Days 26–28 · S-shaped loop','The atrial region rises dorsally and cranially and moves to the left. By about day 28 looping is complete: atria behind and above the ventricles.']]};
+ const hh=H2[L].find(x=>d<x[0]);$('htH').textContent=hh[1];
+ $('htT').textContent=hh[2]+(left&&d>=23?(L=='es'?' Asa hacia la izquierda: el ventrículo queda a la derecha. Es la base de la dextrocardia.':' Leftward loop: the ventricle ends up on the right. This underlies dextrocardia.'):'');}
+function fates(){$('fate').innerHTML=SEG.map(id=>`<tr><td><button data-s="${id}" aria-pressed="${SEL===id}"><span><span class="sw" style="background:${SCOL[id]}"></span><b>${SN[L][id]}</b></span><span>${FATE[L][id]}</span></button></td></tr>`).join('');}
+
+/* ---------- Clinical links ---------- */
+const CL={es:[['Dextrocardia','Si el tubo forma el asa hacia la izquierda, el corazón queda en el lado derecho del tórax. Puede ir sola o con situs inversus, como en la discinesia ciliar primaria (síndrome de Kartagener), donde fallan los cilios que fijan la lateralidad.'],
+ ['Gastrosquisis','Fallo del cierre de la pared ventral en el abdomen: las asas salen al líquido amniótico por un defecto lateral al ombligo, casi siempre a la derecha, sin saco que las cubra.'],
+ ['Onfalocele','El intestino no vuelve al abdomen tras la herniación fisiológica de las semanas 6–10. Queda en el cordón, cubierto por amnios, y se asocia a menudo con otras anomalías y cromosomopatías.'],
+ ['Ectopia cordis','Si el plegamiento lateral no cierra la pared torácica, el corazón queda fuera del tórax. Es rara y grave.'],
+ ['Divertículo de Meckel','Resto del conducto vitelino en el íleon. Es la anomalía digestiva más frecuente y puede sangrar o causar obstrucción.'],
+ ['Hernia diafragmática congénita','El septo transverso forma el tendón central del diafragma. Un cierre incompleto de las membranas pleuroperitoneales, casi siempre en el lado izquierdo, deja pasar vísceras al tórax e impide el desarrollo pulmonar.']],
+ en:[['Dextrocardia','If the tube loops to the left, the heart lies on the right side of the chest. It can be isolated or come with situs inversus, as in primary ciliary dyskinesia (Kartagener syndrome), where the cilia that set left–right asymmetry fail.'],
+ ['Gastroschisis','The ventral body wall fails to close in the abdomen: bowel loops spill into the amniotic fluid through a defect beside the umbilicus, usually on the right, with no covering sac.'],
+ ['Omphalocele','The gut does not return to the abdomen after the physiological herniation of weeks 6–10. It stays in the cord, covered by amnion, and often comes with other anomalies and chromosomal disorders.'],
+ ['Ectopia cordis','If lateral folding fails to close the chest wall, the heart lies outside the thorax. It is rare and severe.'],
+ ["Meckel's diverticulum",'A remnant of the vitelline duct on the ileum. The commonest gut anomaly; it can bleed or cause obstruction.'],
+ ['Congenital diaphragmatic hernia','The septum transversum forms the central tendon of the diaphragm. Incomplete closure of the pleuroperitoneal membranes, usually on the left, lets abdominal organs into the chest and stunts lung growth.']]};
+function clin(){$('clin').innerHTML=CL[L].map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');}
+
+/* ---------- Self-test ---------- */
+const Q={es:[
+ ['Antes del plegamiento (día 18–19), el área cardiogénica está…',['Caudal a la membrana cloacal','Craneal a la membrana orofaríngea y a la placa neural','Bajo la notocorda, en el centro del disco'],1,'El campo cardiogénico se forma en el mesodermo esplácnico del extremo craneal del disco. El pliegue cefálico lo gira y lo lleva a ventral del intestino anterior.'],
+ ['¿Qué plegamiento deja el septo transverso caudal al corazón?',['El cefalocaudal (pliegue cefálico)','El lateral','Ninguno: siempre estuvo caudal'],0,'Al curvarse la cabeza hacia ventral, las estructuras más craneales del disco giran casi 180°. El septo transverso, que estaba delante del corazón, queda entre la cavidad pericárdica y el saco vitelino.'],
+ ['El plegamiento lateral produce sobre todo…',['El cierre del tubo neural','El tubo intestinal y el cierre de la pared ventral','La rotación del estómago'],1,'Los pliegues laterales llevan el endodermo y el mesodermo esplácnico a formar el tubo intestinal, y el somatopleura cierra la pared ventral, salvo en el ombligo.'],
+ ['¿Hacia qué día empieza a latir el tubo cardíaco?',['Día 15','Día 22','Día 35'],1,'El tubo cardíaco primitivo empieza a contraerse hacia el día 22, al final de la tercera semana o comienzo de la cuarta.'],
+ ['El cuerno izquierdo del seno venoso da lugar a…',['La parte lisa de la aurícula derecha','El seno coronario','La orejuela izquierda'],1,'El cuerno izquierdo pierde importancia y queda como seno coronario y vena oblicua de la aurícula izquierda. El derecho forma la parte lisa de la aurícula derecha.'],
+ ['La porción proximal del bulbo cardíaco forma…',['La parte trabeculada del ventrículo izquierdo','Las orejuelas','La parte trabeculada del ventrículo derecho'],2,'El bulbo proximal forma el VD trabeculado; el cono, los tractos de salida; el ventrículo primitivo, el VI trabeculado.'],
+ ['Si el tubo cardíaco forma el asa hacia la izquierda, el resultado es…',['Dextrocardia','Ectopia cordis','Comunicación interventricular'],0,'El asa normal va hacia la derecha (asa D). Un asa hacia la izquierda coloca el corazón en el hemitórax derecho.']],
+ en:[
+ ['Before folding (days 18–19), the cardiogenic area lies…',['Caudal to the cloacal membrane','Cranial to the oropharyngeal membrane and the neural plate','Under the notochord, in the middle of the disc'],1,'The cardiogenic field forms in the splanchnic mesoderm at the cranial end of the disc. The head fold swings it round to lie ventral to the foregut.'],
+ ['Which fold leaves the septum transversum caudal to the heart?',['Cephalocaudal folding (head fold)','Lateral folding','Neither: it was always caudal'],0,'As the head curls ventrally, the most cranial structures of the disc rotate almost 180°. The septum transversum, once in front of the heart, ends up between the pericardial cavity and the yolk sac.'],
+ ['Lateral folding mainly produces…',['Closure of the neural tube','The gut tube and closure of the ventral body wall','Rotation of the stomach'],1,'The lateral folds bring endoderm and splanchnic mesoderm together into the gut tube, and the somatopleure closes the ventral wall except at the umbilicus.'],
+ ['Around which day does the heart tube start to beat?',['Day 15','Day 22','Day 35'],1,'The primitive heart tube starts contracting around day 22, at the end of week 3 or start of week 4.'],
+ ['The left horn of the sinus venosus becomes…',['The smooth part of the right atrium','The coronary sinus','The left auricle'],1,'The left horn shrinks and remains as the coronary sinus and the oblique vein of the left atrium. The right horn forms the smooth part of the right atrium.'],
+ ['The proximal part of the bulbus cordis forms…',['The trabeculated left ventricle','The auricles','The trabeculated right ventricle'],2,'The proximal bulbus forms the trabeculated RV; the conus, the outflow tracts; the primitive ventricle, the trabeculated LV.'],
+ ['If the heart tube loops to the left, the result is…',['Dextrocardia','Ectopia cordis','Ventricular septal defect'],0,'Normal looping goes to the right (D-loop). A leftward loop places the heart in the right hemithorax.']]};
+function quiz(){$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
+
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dataset.l=l;
+ $('bES').setAttribute('aria-pressed',l=='es');$('bEN').setAttribute('aria-pressed',l=='en');
+ document.title=l=='es'?'Plegamiento embrionario y tubo cardíaco · Simulario':'Embryonic folding and the heart tube · Simulario';
+ foldAll();drawTube();fates();clin();quiz();}
+
+// On simulario.es each language has its own address; elsewhere (GitHub, local) switch in place.
+const ADDR={es:'/plegamiento-embrionario/',en:'/en/embryonic-folding/'};
+const go=l=>{if(/(^|\.)simulario\.es$/.test(location.hostname)&&location.pathname!==ADDR[l])location.href=ADDR[l]+location.hash;else lang(l);};
+$('bES').onclick=()=>go('es');$('bEN').onclick=()=>go('en');
+$('day').addEventListener('input',foldAll);$('names').addEventListener('change',foldAll);
+let raf=null;
+$('play').onclick=()=>{if(raf){cancelAnimationFrame(raf);raf=null;return;}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){$('day').value=28;foldAll();return;}
+ let d=+$('day').value>=27.9?18:+$('day').value,last=performance.now();
+ const step=n=>{d+=(n-last)/1000*1.25;last=n;$('day').value=Math.min(d,28);foldAll();if(d<28)raf=requestAnimationFrame(step);else raf=null;};raf=requestAnimationFrame(step);};
+['hday','fields','left','beatT'].forEach(id=>$(id).addEventListener(id==='hday'?'input':'change',drawTube));
+$('tube').addEventListener('click',e=>{const p=e.target.closest('.hit');if(!p)return;SEL=p.dataset.s;drawTube();fates();});
+$('fate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SEL=b.dataset.s;drawTube();fates();});
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),q=Q[L][+d.dataset.q];
+ d.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok');});
+ if(+b.dataset.a!=q[2])b.classList.add('no');d.querySelector('.ex').hidden=false;});
+lang(new URLSearchParams(location.search).get('lang')==='en'||/(^|\/)en\//.test(location.pathname)?'en':'es');
+}
+</script>
+</body>
+</html>
