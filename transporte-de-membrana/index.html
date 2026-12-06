@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transporte de membrana y bomba Na⁺/K⁺ · Simulario</title>
+<meta name="description" content="Simulador interactivo de transporte de membrana: difusión simple, canales, transportadores, bomba Na⁺/K⁺-ATPasa, cotransporte SGLT1 e intercambiador Na⁺/Ca²⁺.">
+<link rel="alternate" hreflang="es" href="https://simulario.es/transporte-de-membrana/">
+<link rel="alternate" hreflang="en" href="https://simulario.es/en/membrane-transport/">
+<link rel="alternate" hreflang="x-default" href="https://simulario.es/transporte-de-membrana/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Simulario, a classmate who explains well (brand guidelines v1.2).
+   IDEA: a slice of membrane under the microscope, with the ions moving.
+   PICTURE: live particle membrane first, then kinetics, the pump cycle, gradients and what happens when the pump fails.
+   COLOUR and TYPE: Surface ground, Indigo primary, Night ink, one Mint accent per view; red only for errors. Space Grotesk + Inter + JetBrains Mono for live values. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6FB,#12142B);--card:light-dark(#ffffff,#1B1E3D);--ink:light-dark(#12142B,#F5F6FB);--mute:light-dark(#5A5F7A,#A9ADC8);--line:light-dark(#E1E3EE,#2C3058);--mus:light-dark(#4B3FE0,#9A92FF);--ten:light-dark(#3127B8,#3DDCB0);--bone:light-dark(#D4D0FA,#3A3F73);--soft:light-dark(#ECEAFE,#232750);--mint:#3DDCB0;--mintsoft:light-dark(#DDF8EF,#1F4A44);--danger:#C42B3B;--indigo:#4B3FE0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button,.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn[aria-pressed=true]{border-color:var(--ten);box-shadow:inset 0 -3px 0 var(--ten)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 3px rgba(18,20,43,.06);overflow:hidden}
+.ctl label{display:block;font-weight:600;margin:14px 0 4px}
+.ctl output,.out{float:right;font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
+input[type=range]{width:100%;height:44px;accent-color:var(--indigo)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--ten);padding:4px 0 4px 12px;margin-top:12px}
+.small{font-size:13px;color:var(--mute)}
+svg text{font-family:Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.03em}.brand svg{width:29px;height:29px}.brand small{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--indigo);color:#fff}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#4B3FE0"/><path d="M20 63L50 49L80 63L50 77Z" fill="#fff" opacity=".35"/><path d="M20 50L50 36L80 50L50 64Z" fill="#fff" opacity=".6"/><path d="M20 37L50 23L80 37L50 51Z" fill="#3DDCB0"/><path d="M31 37H42L45.5 31L50 44L53.5 33L56 37H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Simulario<small lang="es">Fisiología celular</small><small lang="en">Cell physiology</small></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<!-- 1 · LIVE MEMBRANE -->
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+#cv{display:block;width:100%;height:auto;aspect-ratio:7/5;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{width:14px;height:14px}
+.info{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.info h3{margin-bottom:6px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:15px}dl.kv dt{font-weight:600}dl.kv dd{margin:0}
+.counts{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:14px}
+.counts th,.counts td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.counts th:first-child,.counts td:first-child{text-align:left}
+.counts td{font:500 15px/20px "JetBrains Mono",monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tog{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--indigo)}
+@media(max-width:860px){.bench{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 lang="es">La membrana decide quién pasa</h1><h1 lang="en">The membrane decides what gets through</h1>
+  <p class="lead" lang="es">Un trozo de membrana plasmática a cámara lenta. Elige cómo cruza cada molécula, quita el ATP o añade ouabaína y mira qué pasa con los gradientes.</p>
+  <p class="lead" lang="en">A slice of plasma membrane in slow motion. Choose how each molecule crosses, take away the ATP or add ouabain, and watch what happens to the gradients.</p>
+  <div class="tabs" id="modes" role="group" aria-label="Tipo de transporte / Transport type"></div>
+  <div class="bench">
+    <div class="stage">
+      <canvas id="cv" width="700" height="500" role="img" aria-label="Membrana con partículas en movimiento"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="ctl">
+      <div class="info" id="info"></div>
+      <div id="mctl"></div>
+      <table class="counts" id="counts"></table>
+      <p class="small" id="events"></p>
+      <div class="row">
+        <button class="btn" id="reset"><span lang="es">Reiniciar</span><span lang="en">Reset</span></button>
+        <button class="btn" id="pause" aria-pressed="false"><span lang="es">Pausar</span><span lang="en">Pause</span></button>
+      </div>
+      <p class="note" id="mnote"></p>
+    </div>
+  </div>
+  <p class="small" lang="es">Cada punto representa muchas moléculas. Las proporciones están comprimidas para que quepan en pantalla (dentro de la célula real hay unas 14 veces menos Na⁺ y 35 veces más K⁺ que fuera). Este dibujo no incluye el potencial de membrana: lo verás más abajo.</p>
+  <p class="small" lang="en">Each dot stands for many molecules. Ratios are compressed to fit on screen (a real cell holds about 14 times less Na⁺ and 35 times more K⁺ than the fluid outside). This picture leaves out the membrane potential: you will find it further down.</p>
+</div></section>
+
+<!-- 2 · KINETICS -->
+<style>
+.kin{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+#kplot{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:20px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.read div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.read b{display:block;font:500 clamp(17px,2vw,22px)/1.3 "JetBrains Mono",monospace;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.kin{grid-template-columns:1fr}}
+@media(max-width:420px){.read{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band alt"><div class="wrap">
+  <h2 lang="es">¿Difusión o transportador? Mira la curva</h2><h2 lang="en">Diffusion or carrier? Look at the curve</h2>
+  <p class="lead" lang="es">La difusión simple crece en línea recta con la concentración (ley de Fick). Un transportador tiene un número limitado de sitios: se satura y llega a un máximo, J<sub>máx</sub>. K<sub>m</sub> es la concentración a la que va a media velocidad.</p>
+  <p class="lead" lang="en">Simple diffusion rises in a straight line with concentration (Fick's law). A carrier has a limited number of sites: it saturates and levels off at a maximum, J<sub>max</sub>. K<sub>m</sub> is the concentration at which it runs at half speed.</p>
+  <div class="kin">
+    <svg id="kplot" viewBox="0 0 560 410" role="img" aria-label="Curva de flujo frente a concentración"></svg>
+    <div class="ctl">
+      <div class="tabs" id="kpre" role="group" aria-label="Transportador"></div>
+      <label for="kc"><span lang="es">Glucosa fuera de la célula</span><span lang="en">Glucose outside the cell</span><output id="okc"></output></label>
+      <input type="range" id="kc" min="0" max="30" step="0.5" value="5">
+      <label for="kkm"><span lang="es">K<sub>m</sub> del transportador</span><span lang="en">Carrier K<sub>m</sub></span><output id="okkm"></output></label>
+      <input type="range" id="kkm" min="0.5" max="30" step="0.5" value="1.5">
+      <label for="kjm"><span lang="es">J<sub>máx</sub> (número de transportadores)</span><span lang="en">J<sub>max</sub> (number of carriers)</span><output id="okjm"></output></label>
+      <input type="range" id="kjm" min="0.25" max="2" step="0.25" value="1">
+      <label for="kp"><span lang="es">Permeabilidad de la bicapa (difusión simple)</span><span lang="en">Bilayer permeability (simple diffusion)</span><output id="okp"></output></label>
+      <input type="range" id="kp" min="0" max="0.06" step="0.005" value="0.02">
+      <div class="read">
+        <div style="background:var(--mintsoft);border-color:var(--mint)"><b id="kJ"></b><span lang="es">flujo por transportador</span><span lang="en">carrier flux</span></div>
+        <div><b id="kS"></b><span lang="es">de saturación</span><span lang="en">saturation</span></div>
+        <div><b id="kD"></b><span lang="es">flujo por difusión</span><span lang="en">diffusion flux</span></div>
+      </div>
+      <p class="note" id="knote"></p>
+    </div>
+  </div>
+  <p class="small" lang="es">Flujo en unidades relativas (J<sub>máx</sub> = 1 por defecto), con la concentración dentro de la célula cercana a cero. J = J<sub>máx</sub>·C / (K<sub>m</sub> + C); difusión: J = P·C.</p>
+  <p class="small" lang="en">Flux in relative units (J<sub>max</sub> = 1 by default), with the concentration inside the cell near zero. J = J<sub>max</sub>·C / (K<sub>m</sub> + C); diffusion: J = P·C.</p>
+</div></section>
+
+<!-- 3 · PUMP CYCLE -->
+<style>
+.cyc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+#psvg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.steps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.steps button{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.steps button[aria-current=step]{border-color:var(--ten);box-shadow:inset 4px 0 0 var(--ten)}
+.steps .mono{color:var(--ten);margin-right:8px}
+@media(max-width:860px){.cyc{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 lang="es">La bomba Na⁺/K⁺ paso a paso</h2><h2 lang="en">The Na⁺/K⁺ pump step by step</h2>
+  <p class="lead" lang="es">La Na⁺/K⁺-ATPasa es un transportador activo primario de tipo P: se fosforila a sí misma con el ATP y cambia de forma (E1 ↔ E2). Cada vuelta saca 3 Na⁺ y mete 2 K⁺. Sale una carga positiva neta, así que es electrogénica.</p>
+  <p class="lead" lang="en">The Na⁺/K⁺-ATPase is a P-type primary active transporter: it phosphorylates itself with ATP and changes shape (E1 ↔ E2). Each turn moves 3 Na⁺ out and 2 K⁺ in. One net positive charge leaves, so it is electrogenic.</p>
+  <div class="cyc">
+    <div>
+      <svg id="psvg" viewBox="0 0 420 340" role="img" aria-label="Ciclo de la bomba"></svg>
+      <div class="row">
+        <button class="btn" id="pPrev"><span lang="es">Ver paso anterior</span><span lang="en">Previous step</span></button>
+        <button class="btn" id="pNext"><span lang="es">Ver paso siguiente</span><span lang="en">Next step</span></button>
+        <button class="btn" id="pPlay" aria-pressed="false"><span lang="es">Reproducir ciclo</span><span lang="en">Play cycle</span></button>
+      </div>
+      <label class="tog"><input type="checkbox" id="pOua"><span lang="es">Añadir ouabaína / digoxina</span><span lang="en">Add ouabain / digoxin</span></label>
+    </div>
+    <div>
+      <ol class="steps" id="steps"></ol>
+      <p class="note" id="ptext"></p>
+      <p class="small"><span lang="es">Balance acumulado:</span><span lang="en">Running total:</span> <span class="mono" id="ptot"></span></p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 · GRADIENTS -->
+<style>
+.grad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt th,.gt td{padding:8px;border-bottom:1px solid var(--line);text-align:right}.gt th:first-child,.gt td:first-child{text-align:left}
+.gt td{font:500 15px/20px "JetBrains Mono",monospace}.gt td:first-child{font-family:Inter,system-ui,sans-serif;font-weight:600}
+#vsvg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:20px}
+@media(max-width:860px){.grad{grid-template-columns:1fr}}
+</style>
+<section class="band alt"><div class="wrap">
+  <h2 lang="es">Los gradientes que mantiene la bomba</h2><h2 lang="en">The gradients the pump keeps up</h2>
+  <p class="lead" lang="es">Con la diferencia de concentración se calcula el potencial de equilibrio de cada ion (ecuación de Nernst, 37 °C): el voltaje que frenaría exactamente su difusión. La célula en reposo está cerca de E<sub>K</sub>, porque en reposo la membrana deja pasar sobre todo K⁺.</p>
+  <p class="lead" lang="en">The concentration difference gives each ion's equilibrium potential (Nernst equation, 37 °C): the voltage that would exactly stop its diffusion. A resting cell sits close to E<sub>K</sub>, because at rest the membrane lets mostly K⁺ through.</p>
+  <div class="grad">
+    <div>
+      <table class="gt" id="gt"></table>
+      <div class="ctl">
+        <label for="gKo"><span lang="es">K⁺ extracelular (plasma)</span><span lang="en">Extracellular K⁺ (plasma)</span><output id="ogKo"></output></label>
+        <input type="range" id="gKo" min="1.5" max="9" step="0.1" value="4">
+        <label for="gNai"><span lang="es">Na⁺ intracelular</span><span lang="en">Intracellular Na⁺</span><output id="ogNai"></output></label>
+        <input type="range" id="gNai" min="5" max="60" step="1" value="10">
+      </div>
+    </div>
+    <div>
+      <svg id="vsvg" viewBox="0 0 520 300" role="img" aria-label="Potenciales de equilibrio"></svg>
+      <p class="note" id="gnote"></p>
+    </div>
+  </div>
+  <p class="small" lang="es">Concentraciones de referencia en mEq/L (Guyton y Hall, tabla 4-1). E = (61,5 / z) · log(C<sub>fuera</sub> / C<sub>dentro</sub>) mV a 37 °C. El potencial de reposo de −90 mV es el de una fibra nerviosa grande (Guyton y Hall).</p>
+  <p class="small" lang="en">Reference concentrations in mEq/L (Guyton and Hall, table 4-1). E = (61.5 / z) · log(C<sub>out</sub> / C<sub>in</sub>) mV at 37 °C. The −90 mV resting potential is that of a large nerve fibre (Guyton and Hall).</p>
+</div></section>
+
+<!-- 5 · WHEN THE PUMP FAILS -->
+<style>
+.scn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:start}
+#csvg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.tile b{display:block;font:500 20px/1.3 "JetBrains Mono",monospace;color:var(--ten)}
+.tile span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.scn{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 lang="es">Cuando la bomba se frena (o se acelera)</h2><h2 lang="en">When the pump slows down (or speeds up)</h2>
+  <p class="lead" lang="es">La bomba sostiene el volumen celular, el potencial de reposo y todos los transportes que dependen del gradiente de Na⁺. Elige un escenario clínico.</p>
+  <p class="lead" lang="en">The pump keeps up cell volume, the resting potential and every transport that runs on the Na⁺ gradient. Pick a clinical scenario.</p>
+  <div class="tabs" id="scen" role="group" aria-label="Escenario / Scenario"></div>
+  <div class="scn">
+    <svg id="csvg" viewBox="0 0 400 320" role="img" aria-label="Célula"></svg>
+    <div>
+      <div class="tiles" id="tiles"></div>
+      <p id="stext" style="margin:0 0 10px"></p>
+      <p class="note" id="sclin"></p>
+    </div>
+  </div>
+  <p class="small" lang="es">Flechas cualitativas: indican la dirección del cambio, no su magnitud exacta.</p>
+  <p class="small" lang="en">Qualitative arrows: they show the direction of the change, not its exact size.</p>
+</div></section>
+
+<!-- 6 · GUIDE + QUIZ -->
+<style>
+.gq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);align-items:start}
+.guide{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.guide ol{margin:0;padding-left:20px}.guide li{margin:0 0 8px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button.ok{border-color:var(--mint);background:var(--mintsoft)}
+.q button.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.q .ex{font-size:15px;color:var(--mute);margin-top:8px}
+footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line)}
+@media(max-width:860px){.gq{grid-template-columns:1fr}}
+</style>
+<section class="band alt"><div class="wrap gq">
+  <div class="guide">
+    <h2 lang="es">Qué observar</h2><h2 lang="en">What to look for</h2>
+    <ol lang="es">
+      <li>En <b>difusión simple</b>, las partículas cruzan hasta igualar ambos lados. No gasta energía y no se satura.</li>
+      <li>En <b>GLUT</b>, con más glucosa fuera no va más rápido a partir de cierto punto: el transportador se satura. Sube el número de transportadores y sube J<sub>máx</sub>.</li>
+      <li>En <b>Na⁺/K⁺-ATPasa</b>, quita el ATP: los canales de fuga deshacen los gradientes poco a poco. Con ouabaína las bombas se quedan bloqueadas en E2-P.</li>
+      <li>En <b>SGLT1</b>, la glucosa se acumula dentro contra su gradiente. Quita el ATP de la bomba: cuando el gradiente de Na⁺ se agota, el SGLT1 también se para. Eso es transporte activo secundario.</li>
+      <li>En <b>NCX</b>, el Ca²⁺ sale gracias al Na⁺ que entra. Si sube el Na⁺ dentro (digoxina), sale menos Ca²⁺.</li>
+    </ol>
+    <ol lang="en">
+      <li>In <b>simple diffusion</b>, particles cross until both sides are equal. It costs no energy and never saturates.</li>
+      <li>With <b>GLUT</b>, adding more glucose outside stops helping past a point: the carrier saturates. Add carriers and J<sub>max</sub> goes up.</li>
+      <li>With the <b>Na⁺/K⁺-ATPase</b>, take away the ATP: the leak channels slowly run the gradients down. With ouabain the pumps get stuck in E2-P.</li>
+      <li>With <b>SGLT1</b>, glucose piles up inside against its gradient. Take away the pump's ATP: once the Na⁺ gradient is gone, SGLT1 stops too. That is secondary active transport.</li>
+      <li>With <b>NCX</b>, Ca²⁺ leaves thanks to the Na⁺ coming in. If Na⁺ builds up inside (digoxin), less Ca²⁺ leaves.</li>
+    </ol>
+  </div>
+  <div>
+    <h2 lang="es">Autoevaluación</h2><h2 lang="en">Self-test</h2>
+    <div id="quiz"></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <span lang="es">Fuentes: Guyton y Hall, <i>Tratado de fisiología médica</i>, caps. 4 y 5; Alberts et al., <i>Biología molecular de la célula</i>, cap. 11; Lehninger, <i>Principios de bioquímica</i>, cap. 11; Boron y Boulpaep, <i>Fisiología médica</i>; Goodman y Gilman (digoxina); Harrison (hiperpotasemia); Robbins (lesión celular). Modelo docente simplificado, no para uso clínico. Simulario · El futuro de aprender · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/core/01-transporte-membrana-bomba-na-k" style="color:var(--ten)">Ver el código</a></span>
+  <span lang="en">Sources: Guyton and Hall, <i>Textbook of Medical Physiology</i>, ch. 4 and 5; Alberts et al., <i>Molecular Biology of the Cell</i>, ch. 11; Lehninger, <i>Principles of Biochemistry</i>, ch. 11; Boron and Boulpaep, <i>Medical Physiology</i>; Goodman and Gilman (digoxin); Harrison (hyperkalaemia); Robbins (cell injury). Simplified teaching model, not for clinical use. Simulario · The future of learning · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/core/01-transporte-membrana-bomba-na-k" style="color:var(--ten)">View the code</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='es';
+const fmt=(x,d=0)=>x.toLocaleString(L,{maximumFractionDigits:d,minimumFractionDigits:d});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Resolve theme colours (light-dark tokens) for canvas drawing.
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+let COL={};
+function readCols(){for(const n of ['bg','card','ink','mute','line','mus','ten','bone','soft','mint']){probe.style.color=`var(--${n})`;COL[n]=getComputedStyle(probe).color;}}
+readCols();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readCols();drawKin();drawPump();drawV();drawCell();});
+
+/* ---------- species ---------- */
+const SP={
+ na:{es:'Na⁺',en:'Na⁺',shape:'circle',c:'mus'},
+ k:{es:'K⁺',en:'K⁺',shape:'square',c:'ink'},
+ glu:{es:'Glucosa',en:'Glucose',shape:'hex',c:'mint'},
+ o2:{es:'O₂',en:'O₂',shape:'ring',c:'ten'},
+ ca:{es:'Ca²⁺',en:'Ca²⁺',shape:'diamond',c:'ten'}};
+
+/* ---------- modes ---------- */
+// sp: [outside, inside] particle counts at start. tr: transporters (x in 0..1).
+const MODES={
+ diff:{sp:{o2:[40,6]},tr:[]},
+ chan:{sp:{k:[5,40]},tr:[{t:'ch',s:'k',x:.2,p:1},{t:'ch',s:'k',x:.5,p:1},{t:'ch',s:'k',x:.8,p:1}]},
+ glut:{sp:{glu:[34,4]},tr:[]},
+ pump:{sp:{na:[30,12],k:[6,30]},tr:[{t:'pump',x:.38},{t:'pump',x:.62},{t:'ch',s:'na',x:.13,p:1},{t:'ch',s:'k',x:.87,p:1}]},
+ sglt:{sp:{na:[30,10],k:[6,26],glu:[8,8]},tr:[{t:'sglt',x:.27},{t:'sglt',x:.47},{t:'pump',x:.7},{t:'ch',s:'na',x:.1,p:1},{t:'ch',s:'k',x:.9,p:1}]},
+ ncx:{sp:{na:[30,10],k:[6,26],ca:[10,10]},tr:[{t:'ncx',x:.3},{t:'pump',x:.6},{t:'ch',s:'na',x:.1,p:1},{t:'ch',s:'k',x:.88,p:1}]}};
+const MT={
+ es:{
+  diff:['Difusión simple','O₂ (también CO₂, N₂, esteroides)','Pasa a través de la bicapa lipídica, a favor de su gradiente.','Ninguna: la mueve su propio gradiente (transporte pasivo).','No','Intercambio de O₂ y CO₂ en el alveolo.'],
+  chan:['Canal iónico','K⁺ (canal de fuga de K⁺)','Un poro acuoso selectivo. Muy rápido: millones de iones por segundo por canal.','Ninguna: gradiente electroquímico (pasivo).','Casi no','Los canales de fuga de K⁺ fijan el potencial de reposo.'],
+  glut:['Transportador (difusión facilitada)','Glucosa por GLUT','La proteína cambia de forma y la lleva de un lado a otro, siempre a favor de gradiente.','Ninguna: pasivo, pero mediado por una proteína.','Sí: tiene J<sub>máx</sub> y K<sub>m</sub>','GLUT4 se inserta en la membrana del músculo y la grasa cuando hay insulina.'],
+  pump:['Transporte activo primario','Na⁺/K⁺-ATPasa','Saca 3 Na⁺ y mete 2 K⁺ contra sus gradientes. Los canales de fuga los dejan volver despacio.','ATP, hidrolizado por la propia bomba.','Sí','La digoxina y la ouabaína la inhiben.'],
+  sglt:['Transporte activo secundario (cotransporte)','SGLT1: 2 Na⁺ + 1 glucosa hacia dentro','Usa la energía del Na⁺ que entra a favor de gradiente para meter glucosa contra el suyo.','Gradiente de Na⁺, creado por la bomba Na⁺/K⁺ (gasta ATP de forma indirecta).','Sí','Absorción de glucosa en el intestino; base de la solución de rehidratación oral.'],
+  ncx:['Transporte activo secundario (antiporte)','NCX: entran 3 Na⁺, sale 1 Ca²⁺','El Na⁺ que entra a favor de gradiente impulsa la salida de Ca²⁺ contra el suyo.','Gradiente de Na⁺, creado por la bomba Na⁺/K⁺.','Sí','En el miocardio saca el Ca²⁺ tras cada latido; clave para entender la digoxina.']},
+ en:{
+  diff:['Simple diffusion','O₂ (also CO₂, N₂, steroids)','Goes straight through the lipid bilayer, down its gradient.','None: its own gradient drives it (passive transport).','No','O₂ and CO₂ exchange in the alveolus.'],
+  chan:['Ion channel','K⁺ (K⁺ leak channel)','A selective water-filled pore. Very fast: millions of ions per second per channel.','None: electrochemical gradient (passive).','Hardly','K⁺ leak channels set the resting potential.'],
+  glut:['Carrier (facilitated diffusion)','Glucose through GLUT','The protein changes shape and carries it across, always down the gradient.','None: passive, but protein-mediated.','Yes: it has a J<sub>max</sub> and a K<sub>m</sub>','GLUT4 moves into muscle and fat cell membranes when insulin is present.'],
+  pump:['Primary active transport','Na⁺/K⁺-ATPase','Moves 3 Na⁺ out and 2 K⁺ in against their gradients. Leak channels let them drift back slowly.','ATP, split by the pump itself.','Yes','Digoxin and ouabain inhibit it.'],
+  sglt:['Secondary active transport (symport)','SGLT1: 2 Na⁺ + 1 glucose inward','Uses the energy of Na⁺ flowing in down its gradient to carry glucose in against its own.','The Na⁺ gradient made by the Na⁺/K⁺ pump (ATP spent indirectly).','Yes','Glucose absorption in the gut; the basis of oral rehydration solution.'],
+  ncx:['Secondary active transport (antiport)','NCX: 3 Na⁺ in, 1 Ca²⁺ out','Na⁺ flowing in down its gradient drives Ca²⁺ out against its own.','The Na⁺ gradient made by the Na⁺/K⁺ pump.','Yes','In heart muscle it clears Ca²⁺ after each beat; the key to how digoxin works.']}};
+const TABS={es:{diff:'Difusión simple',chan:'Canal',glut:'GLUT',pump:'Na⁺/K⁺-ATPasa',sglt:'SGLT1',ncx:'NCX'},en:{diff:'Simple diffusion',chan:'Channel',glut:'GLUT',pump:'Na⁺/K⁺-ATPase',sglt:'SGLT1',ncx:'NCX'}};
+const KV={es:['Ejemplo','Cómo cruza','Energía','¿Se satura?','En clínica'],en:['Example','How it crosses','Energy','Saturates?','In the clinic']};
+
+let mode='pump',P=[],TR=[],paused=false,atp=true,oua=false,perm=.25,chOpen=true,nGlut=3,EV={},cyc=0,atpUsed=0,flash=[];
+const Y0=.03,MTOP=.445,MBOT=.555,Y1=.9;
+const rnd=Math.random;
+function seed(){
+ const m=MODES[mode];P=[];EV={};cyc=0;atpUsed=0;flash=[];
+ for(const s in m.sp){EV[s]={in:0,out:0};
+  for(const side of ['o','i']){const n=m.sp[s][side=='o'?0:1];
+   for(let j=0;j<n;j++){const y=side=='o'?Y0+.02+rnd()*(MTOP-Y0-.04):MBOT+.02+rnd()*(Y1-MBOT-.04);
+    P.push({s,side,x:.03+rnd()*.94,y,vx:(rnd()-.5)*.2,vy:(rnd()-.5)*.2,st:'f'});}}}
+ TR=m.tr.map(t=>({...t,st:t.t=='pump'?'E1':t.t=='ncx'?'O':t.t=='sglt'?'O':'O',tm:0,b:[]}));
+ if(mode=='glut'){for(let j=0;j<nGlut;j++)TR.push({t:'glut',x:(j+1)/(nGlut+1),st:j%2?'I':'O',tm:.3*j,b:[]});}
+}
+function siteY(side){return side=='o'?MTOP-.03:MBOT+.03;}
+function bound(tr,s){return tr.b.filter(p=>p.s==s).length;}
+// Binding is probabilistic and proportional to the number of particles near the site, so the rate follows the local concentration.
+const KON=2.5,RB=.16,PR=.3,PK=4;let DT=.016;
+function grab(tr,s,side,n,r=RB,kon=KON){
+ if(bound(tr,s)>=n)return;
+ const c=P.filter(p=>p.st=='f'&&!(p.cool>0)&&p.s==s&&p.side==side&&Math.hypot(p.x-tr.x,(p.y-siteY(side))*.7)<r);
+ if(!c.length||rnd()>1-Math.exp(-kon*c.length*DT))return;
+ const best=c[Math.floor(rnd()*c.length)],k=tr.b.length;best.st='to';best.tr=tr;best.tx=tr.x+(k%3-1)*.022;best.ty=siteY(side)+(side=='o'?-1:1)*Math.floor(k/3)*.03;tr.b.push(best);}
+function arrived(tr){return tr.b.every(p=>p.st=='b');}
+function release(tr,s,side){
+ tr.b=tr.b.filter(p=>{if(s&&p.s!=s)return true;
+  const from=p.side;p.side=side;p.st='f';p.tr=null;p.cool=1.2;p.y=siteY(side)+(side=='o'?-.02:.02);p.x=tr.x+(rnd()-.5)*.04;p.vy=(side=='o'?-1:1)*(.15+rnd()*.1);p.vx=(rnd()-.5)*.2;
+  if(from!=side&&EV[p.s])EV[p.s][side=='i'?'in':'out']++;return false;});}
+function cross(p,x){p.st='mv';p.tx=x;p.ty=p.side=='o'?MBOT+.03:MTOP-.03;p.dest=p.side=='o'?'i':'o';p.x=x;}
+function tryCross(p){
+ if(p.s=='o2'&&mode=='diff'&&rnd()<perm){cross(p,p.x);return true;}
+ for(const t of TR){if(t.t=='ch'&&t.s==p.s&&Math.abs(p.x-t.x)<.035&&(mode!='chan'||chOpen)&&rnd()<t.p){cross(p,t.x);return true;}}
+ return false;}
+
+function step(dt){DT=dt;
+ for(const p of P){
+  if(p.cool>0)p.cool-=dt;
+  if(p.st=='f'){
+   p.vx+=(rnd()-.5)*1.2*dt;p.vy+=(rnd()-.5)*1.2*dt;const sp=Math.hypot(p.vx,p.vy),mx=.22;if(sp>mx){p.vx*=mx/sp;p.vy*=mx/sp;}if(sp<.06){p.vx*=1.3;p.vy*=1.3;}
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   if(p.x<.02){p.x=.02;p.vx=Math.abs(p.vx);}if(p.x>.98){p.x=.98;p.vx=-Math.abs(p.vx);}
+   if(p.side=='o'){if(p.y<Y0){p.y=Y0;p.vy=Math.abs(p.vy);}if(p.y>MTOP-.01){if(!tryCross(p)){p.y=MTOP-.01;p.vy=-Math.abs(p.vy);}}}
+   else{if(p.y>Y1){p.y=Y1;p.vy=-Math.abs(p.vy);}if(p.y<MBOT+.01){if(!tryCross(p)){p.y=MBOT+.01;p.vy=Math.abs(p.vy);}}}
+  }else if(p.st=='mv'||p.st=='to'){
+   const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy),v=(p.st=='mv'?.5:.45)*dt;
+   if(d<=v){p.x=p.tx;p.y=p.ty;
+    if(p.st=='mv'){const from=p.side;p.side=p.dest;p.st='f';p.vy=(p.side=='o'?-1:1)*.15;EV[p.s][p.side=='i'?'in':'out']++;}
+    else p.st='b';}
+   else{p.x+=dx/d*v;p.y+=dy/d*v;}
+  }
+ }
+ for(const t of TR){
+  t.tm-=dt;
+  if(t.t=='pump'){
+   if(t.st=='E1'){grab(t,'na','i',3,PR,PK);if(bound(t,'na')==3&&arrived(t)&&atp){t.st='E1P';t.tm=.45;atpUsed++;flash.push({x:t.x,t:.8});}}
+   else if(t.st=='E1P'&&t.tm<=0){t.st='E2P';release(t,'na','o');}
+   else if(t.st=='E2P'&&!oua){grab(t,'k','o',2,PR,PK);if(bound(t,'k')==2&&arrived(t)){t.st='E2';t.tm=.45;}}
+   else if(t.st=='E2'&&t.tm<=0){t.st='E1';release(t,'k','i');cyc++;}
+  }else if(t.t=='glut'){
+   if(t.st=='O'||t.st=='I'){const side=t.st=='O'?'o':'i';
+    if(t.b.length==0){grab(t,'glu',side,1,.13,5);if(t.b.length==0&&t.tm<=0){t.st=t.st=='O'?'I':'O';t.tm=.35;}}
+    else if(arrived(t)){t.st='F';t.to=side=='o'?'i':'o';t.tm=.35;}}
+   else if(t.st=='F'&&t.tm<=0){release(t,null,t.to);t.st=t.to=='i'?'I':'O';t.tm=.35;}
+  }else if(t.t=='sglt'){
+   if(t.st=='O'){grab(t,'na','o',2);if(bound(t,'na')==2)grab(t,'glu','o',1);if(bound(t,'na')==2&&bound(t,'glu')==1&&arrived(t)){t.st='F';t.tm=.4;}}
+   else if(t.st=='F'&&t.tm<=0){release(t,null,'i');t.st='I';t.tm=.3;}
+   else if(t.st=='I'&&t.tm<=0){t.st='O';}
+  }else if(t.t=='ncx'){
+   if(t.st=='O'){grab(t,'na','o',3);if(bound(t,'na')==3&&arrived(t)){t.st='F1';t.tm=.4;}}
+   else if(t.st=='F1'&&t.tm<=0){release(t,'na','i');t.st='I';}
+   else if(t.st=='I'){grab(t,'ca','i',1);if(bound(t,'ca')==1&&arrived(t)){t.st='F2';t.tm=.4;}}
+   else if(t.st=='F2'&&t.tm<=0){release(t,'ca','o');t.st='O';}
+  }
+ }
+ flash=flash.filter(f=>(f.t-=dt)>0);
+}
+
+/* ---------- canvas drawing ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');let CW=700,CH=500;
+function sizeCv(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);CW=r.width||700;CH=CW*5/7;cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);cx.setTransform(dpr,0,0,dpr,0,0);}
+function shape(s,x,y,r,ctx=cx){const c=COL[SP[s].c];ctx.beginPath();
+ switch(SP[s].shape){
+  case 'circle':ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill();break;
+  case 'square':ctx.rect(x-r*.9,y-r*.9,r*1.8,r*1.8);ctx.fillStyle=c;ctx.fill();break;
+  case 'hex':for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.lineTo(x+r*1.15*Math.cos(a),y+r*1.15*Math.sin(a));}ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=COL.ink;ctx.lineWidth=1;ctx.stroke();break;
+  case 'ring':ctx.arc(x,y,r,0,7);ctx.strokeStyle=c;ctx.lineWidth=2.2;ctx.stroke();break;
+  case 'diamond':ctx.moveTo(x,y-r*1.3);ctx.lineTo(x+r*1.1,y);ctx.lineTo(x,y+r*1.3);ctx.lineTo(x-r*1.1,y);ctx.closePath();ctx.fillStyle=c;ctx.fill();break;}}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);}
+function draw(){
+ const W=CW,H=CH,X=x=>x*W,Yp=y=>y*H,fs=Math.max(11,W/52);
+ cx.clearRect(0,0,W,H);
+ cx.fillStyle=COL.card;cx.fillRect(0,0,W,Yp(MTOP));
+ cx.fillStyle=COL.soft;cx.fillRect(0,Yp(MBOT),W,H-Yp(MBOT));
+ cx.font=`600 ${fs}px Inter,system-ui,sans-serif`;cx.fillStyle=COL.mute;cx.textBaseline='top';
+ cx.fillText(L=='es'?'EXTRACELULAR':'EXTRACELLULAR',10,8);cx.textBaseline='bottom';cx.fillText(L=='es'?'INTRACELULAR (citosol)':'INTRACELLULAR (cytosol)',10,H-6);
+ // bilayer
+ const hr=Math.max(3,W/150);
+ cx.strokeStyle=COL.bone;cx.lineWidth=1.4;
+ for(let x=hr;x<W;x+=hr*2.3){cx.beginPath();cx.moveTo(x,Yp(MTOP)+hr);cx.lineTo(x-1,Yp(.5)-2);cx.moveTo(x,Yp(MBOT)-hr);cx.lineTo(x+1,Yp(.5)+2);cx.stroke();}
+ cx.fillStyle=COL.bone;for(let x=hr;x<W;x+=hr*2.3){cx.beginPath();cx.arc(x,Yp(MTOP)+hr*.2,hr,0,7);cx.arc(x,Yp(MBOT)-hr*.2,hr,0,7);cx.fill();}
+ // transporters
+ const mh=Yp(MBOT)-Yp(MTOP)+hr*2,top=Yp(MTOP)-hr,ly=Yp(MBOT+.085),narrow=W<520;
+ cx.textAlign='center';
+ for(const t of TR){const x=X(t.x);
+  if(t.t=='ch'){const op=mode!='chan'||chOpen;cx.fillStyle=COL.ten;rr(x-W*.03,top,W*.018,mh,4);cx.fill();rr(x+W*.012,top,W*.018,mh,4);cx.fill();
+   if(!op){cx.fillStyle=COL.ten;cx.fillRect(x-W*.012,top+mh*.4,W*.024,mh*.2);}
+   lab(narrow?(t.s=='k'?'K⁺':'Na⁺'):t.s=='k'?(L=='es'?'canal K⁺':'K⁺ channel'):(L=='es'?'canal Na⁺':'Na⁺ channel'),x,ly,fs*.85);continue;}
+  const w=W*.075;let openTop;
+  if(t.t=='pump')openTop=t.st=='E2P';else if(t.t=='glut')openTop=t.st=='O';else if(t.t=='sglt')openTop=t.st=='O';else openTop=t.st=='O';
+  const occl=['E1P','E2','F','F1','F2'].includes(t.st);
+  cx.fillStyle=COL.mus;rr(x-w/2,top-4,w,mh+8,10);cx.fill();
+  // cavity
+  cx.fillStyle=openTop?COL.card:COL.soft;
+  if(occl){cx.beginPath();cx.ellipse(x,top+mh/2,w*.28,mh*.28,0,0,7);cx.fill();}
+  else{cx.beginPath();if(openTop){cx.moveTo(x-w*.3,top-4);cx.lineTo(x+w*.3,top-4);cx.lineTo(x+w*.12,top+mh*.7);cx.lineTo(x-w*.12,top+mh*.7);}else{cx.moveTo(x-w*.3,top+mh+4);cx.lineTo(x+w*.3,top+mh+4);cx.lineTo(x+w*.12,top+mh*.3);cx.lineTo(x-w*.12,top+mh*.3);}cx.fill();}
+  const nm={pump:narrow?'Na⁺/K⁺':(L=='es'?'Na⁺/K⁺-ATPasa':'Na⁺/K⁺-ATPase'),glut:'GLUT',sglt:'SGLT1',ncx:'NCX'}[t.t];
+  lab(nm,x,ly,fs*.85);
+  if(t.t=='pump'){const sub=t.st+(t.st=='E2P'&&oua?(L=='es'?' · bloqueada':' · blocked'):t.st=='E1'&&!atp&&bound(t,'na')==3?(L=='es'?' · sin ATP':' · no ATP'):'');lab(sub,x,ly+fs*1.1,fs*.8,COL.mute);
+   if(oua&&t.st=='E2P'){cx.fillStyle=COL.ink;rr(x-w*.32,top-16,w*.64,12,6);cx.fill();cx.fillStyle=COL.card;cx.font=`600 ${fs*.65}px Inter,sans-serif`;cx.textBaseline='middle';cx.fillText(L=='es'?'ouabaína':'ouabain',x,top-10);}}
+ }
+ for(const f of flash){cx.globalAlpha=Math.min(1,f.t*2);cx.fillStyle=COL.ten;cx.font=`500 ${fs*.85}px "JetBrains Mono",monospace`;cx.textBaseline='top';cx.fillText('ATP → ADP + Pᵢ',X(f.x),ly+fs*2.3);cx.globalAlpha=1;}
+ // particles
+ const r=Math.max(3.2,W/120);
+ for(const p of P)shape(p.s,X(p.x),Yp(p.y),r);
+ cx.textAlign='left';
+}
+function lab(t,x,y,s,c){cx.fillStyle=c||COL.ink;cx.font=`600 ${s}px Inter,system-ui,sans-serif`;cx.textBaseline='top';cx.fillText(t,x,y);}
+
+/* ---------- side panel ---------- */
+function counts(){const m=MODES[mode];let h=`<tr><th></th><th>${L=='es'?'Fuera':'Outside'}</th><th>${L=='es'?'Dentro':'Inside'}</th><th>${L=='es'?'Netos hacia dentro':'Net inward'}</th></tr>`;
+ for(const s in m.sp){let o=0,i=0;for(const p of P)if(p.s==s){const side=p.st=='mv'||p.st=='b'||p.st=='to'?p.side:p.side;side=='o'?o++:i++;}
+  const net=EV[s].in-EV[s].out;h+=`<tr><td>${SP[s][L]}</td><td>${o}</td><td>${i}</td><td>${net>0?'+':''}${net}</td></tr>`;}
+ $('counts').innerHTML=h;
+ const hasPump=TR.some(t=>t.t=='pump');
+ $('events').innerHTML=hasPump?(L=='es'?`Ciclos de bomba completados: <span class="mono">${cyc}</span> · ATP gastados: <span class="mono">${atpUsed}</span>`:`Pump cycles completed: <span class="mono">${cyc}</span> · ATP used: <span class="mono">${atpUsed}</span>`):'';}
+function legend(){const m=MODES[mode];
+ $('legend').innerHTML=Object.keys(m.sp).map(s=>{const c=document.createElement('canvas');return `<span><svg viewBox="0 0 14 14" aria-hidden="true">${svgShape(s,7,7,4.5)}</svg>${SP[s][L]}</span>`;}).join('');}
+function svgShape(s,x,y,r){const c=`var(--${SP[s].c})`;switch(SP[s].shape){
+ case 'circle':return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ case 'square':return `<rect x="${x-r*.9}" y="${y-r*.9}" width="${r*1.8}" height="${r*1.8}" fill="${c}"/>`;
+ case 'hex':return `<polygon points="${[0,1,2,3,4,5].map(i=>[x+r*1.15*Math.cos(i*Math.PI/3),y+r*1.15*Math.sin(i*Math.PI/3)].join(',')).join(' ')}" fill="${c}" stroke="var(--ink)" stroke-width="1"/>`;
+ case 'ring':return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2"/>`;
+ case 'diamond':return `<polygon points="${x},${y-r*1.3} ${x+r*1.1},${y} ${x},${y+r*1.3} ${x-r*1.1},${y}" fill="${c}"/>`;}}
+function panel(){
+ $('modes').innerHTML=Object.keys(MODES).map(k=>`<button data-m="${k}" aria-pressed="${k==mode}">${TABS[L][k]}</button>`).join('');
+ const d=MT[L][mode];
+ $('info').innerHTML=`<h3>${d[0]}</h3><dl class="kv"><dt>${KV[L][0]}</dt><dd>${d[1]}</dd><dt>${KV[L][1]}</dt><dd>${d[2]}</dd><dt>${KV[L][2]}</dt><dd>${d[3]}</dd><dt>${KV[L][3]}</dt><dd>${d[4]}</dd><dt>${KV[L][4]}</dt><dd>${d[5]}</dd></dl>`;
+ let c='';const es=L=='es';
+ if(mode=='diff')c=`<label for="perm">${es?'Liposolubilidad (permeabilidad)':'Lipid solubility (permeability)'}<output id="operm"></output></label><input type="range" id="perm" min="0" max="1" step="0.05" value="${perm}">`;
+ if(mode=='chan')c=`<label class="tog"><input type="checkbox" id="chOpen" ${chOpen?'checked':''}>${es?'Canales abiertos':'Channels open'}</label>`;
+ if(mode=='glut')c=`<label for="nGlut">${es?'Transportadores GLUT en la membrana':'GLUT carriers in the membrane'}<output id="onGlut"></output></label><input type="range" id="nGlut" min="1" max="5" step="1" value="${nGlut}">`;
+ if(['pump','sglt','ncx'].includes(mode))c=`<label class="tog"><input type="checkbox" id="atp" ${atp?'checked':''}>${es?'ATP disponible para la bomba':'ATP available to the pump'}</label><label class="tog"><input type="checkbox" id="oua" ${oua?'checked':''}>${es?'Ouabaína (inhibe la bomba)':'Ouabain (blocks the pump)'}</label>`;
+ $('mctl').innerHTML=c;
+ const N={es:{diff:'Sube la liposolubilidad: cruza antes, pero el final es el mismo, concentraciones iguales a los dos lados.',chan:'Sin potencial de membrana, el K⁺ saldría hasta igualarse. En la célula real sale hasta que el interior negativo lo frena: es el potencial de equilibrio del K⁺ (abajo).',glut:'La glucosa siempre va de más a menos. Añade transportadores: más J<sub>máx</sub>, la misma dirección.',pump:'Fíjate en que la bomba sigue sacando Na⁺ aunque ya haya mucho fuera. Eso es ir contra gradiente, y por eso gasta ATP.',sglt:'Mira la glucosa dentro: supera a la de fuera. Ahora quita el ATP y espera a que el Na⁺ se iguale.',ncx:'El NCX mueve 3 Na⁺ por cada Ca²⁺: también es electrogénico. Quita el ATP y verás cómo el Ca²⁺ deja de salir.'},
+  en:{diff:'Raise the lipid solubility: it crosses sooner, but it ends the same, with equal concentrations on both sides.',chan:'Without a membrane potential, K⁺ would leave until both sides matched. In a real cell it leaves until the negative inside holds it back: the K⁺ equilibrium potential (below).',glut:'Glucose always goes from more to less. Add carriers: higher J<sub>max</sub>, same direction.',pump:'Notice the pump keeps pushing Na⁺ out even when there is already plenty outside. That is uphill transport, which is why it spends ATP.',sglt:'Watch glucose inside: it ends up above the outside level. Now take away the ATP and wait for Na⁺ to even out.',ncx:'NCX moves 3 Na⁺ per Ca²⁺, so it is electrogenic too. Take away the ATP and Ca²⁺ stops leaving.'}};
+ $('mnote').innerHTML=N[L][mode];
+ if($('perm')){const f=()=>{perm=+$('perm').value;$('operm').textContent=fmt(perm,2);};f();$('perm').oninput=f;}
+ if($('chOpen'))$('chOpen').onchange=e=>{chOpen=e.target.checked;};
+ if($('nGlut')){const f=()=>{$('onGlut').textContent=$('nGlut').value;};f();$('nGlut').oninput=()=>{nGlut=+$('nGlut').value;f();seed();};}
+ if($('atp'))$('atp').onchange=e=>{atp=e.target.checked;};
+ if($('oua'))$('oua').onchange=e=>{oua=e.target.checked;};
+ legend();counts();
+ cv.setAttribute('aria-label',(L=='es'?'Membrana plasmática en movimiento: ':'Moving plasma membrane: ')+d[0]);
+}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;seed();panel();draw();});
+$('reset').onclick=()=>{seed();counts();draw();};
+$('pause').onclick=()=>{paused=!paused;$('pause').setAttribute('aria-pressed',paused);};
+let last=performance.now(),cAcc=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!paused){step(dt);draw();cAcc+=dt;if(cAcc>.25){cAcc=0;counts();}}
+ requestAnimationFrame(loop);}
+
+/* ---------- kinetics ---------- */
+let kp='g1';
+const KP={g1:{km:1.5},g2:{km:17}};
+function drawKin(){
+ const C=+$('kc').value,Km=+$('kkm').value,Jm=+$('kjm').value,Pm=+$('kp').value;
+ $('okc').textContent=fmt(C,1)+' mM';$('okkm').textContent=fmt(Km,1)+' mM';$('okjm').textContent=fmt(Jm,2);$('okp').textContent=fmt(Pm,3);
+ const J=Jm*C/(Km+C),D=Pm*C;
+ $('kJ').textContent=fmt(J,2);$('kS').textContent=fmt(Jm?J/Jm*100:0)+' %';$('kD').textContent=fmt(D,2);
+ const x0=56,x1=540,y0=330,y1=20,cm=30,jm=2.2,X=c=>x0+(x1-x0)*c/cm,Y=j=>y0-(y0-y1)*Math.min(j,jm)/jm;
+ let o='';
+ for(let c=0;c<=30;c+=5)o+=`<line x1="${X(c)}" x2="${X(c)}" y1="${y0}" y2="${y1}" stroke="var(--line)"/><text x="${X(c)}" y="${y0+18}" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="JetBrains Mono, monospace">${c}</text>`;
+ for(let j=0;j<=2;j+=.5)o+=`<line x1="${x0}" x2="${x1}" y1="${Y(j)}" y2="${Y(j)}" stroke="var(--line)"/><text x="${x0-8}" y="${Y(j)+4}" text-anchor="end" font-size="12" fill="var(--mute)" font-family="JetBrains Mono, monospace">${fmt(j,1)}</text>`;
+ o+=`<text x="${(x0+x1)/2}" y="${y0+38}" text-anchor="middle" font-size="13" fill="var(--mute)">${L=='es'?'Concentración fuera (mM)':'Outside concentration (mM)'}</text>`;
+ o+=`<text x="14" y="${(y0+y1)/2}" transform="rotate(-90 14 ${(y0+y1)/2})" text-anchor="middle" font-size="13" fill="var(--mute)">${L=='es'?'Flujo (relativo)':'Flux (relative)'}</text>`;
+ // glycaemia 5 mM
+ o+=`<line x1="${X(5)}" x2="${X(5)}" y1="${y0}" y2="${y1}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(5)+4}" y="${y1+12}" font-size="12" fill="var(--mute)">${L=='es'?'glucemia ≈ 5 mM':'blood glucose ≈ 5 mM'}</text>`;
+ // Jmax and Km
+ o+=`<line x1="${x0}" x2="${x1}" y1="${Y(Jm)}" y2="${Y(Jm)}" stroke="var(--mus)" stroke-dasharray="6 4"/><text x="${x1-4}" y="${Y(Jm)-6}" text-anchor="end" font-size="12" fill="var(--ten)" font-family="JetBrains Mono, monospace">J${L=='es'?'máx':'max'}</text>`;
+ o+=`<line x1="${X(Km)}" x2="${X(Km)}" y1="${y0}" y2="${Y(Jm/2)}" stroke="var(--mus)" stroke-dasharray="2 3"/><line x1="${x0}" x2="${X(Km)}" y1="${Y(Jm/2)}" y2="${Y(Jm/2)}" stroke="var(--mus)" stroke-dasharray="2 3"/><text x="${X(Km)+4}" y="${y0-6}" font-size="12" fill="var(--ten)" font-family="JetBrains Mono, monospace">Km</text>`;
+ let pc='',pd='';for(let c=0;c<=30;c+=.25){pc+=(c?'L':'M')+X(c).toFixed(1)+' '+Y(Jm*c/(Km+c)).toFixed(1);}
+ const cEnd=Math.min(30,jm/Math.max(Pm,1e-9));pd=`M${X(0)} ${Y(0)}L${X(cEnd)} ${Y(Pm*cEnd)}`;
+ o+=`<path d="${pd}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="8 5"/>`;
+ o+=`<path d="${pc}" fill="none" stroke="var(--mus)" stroke-width="3.5"/>`;
+ o+=`<circle cx="${X(C)}" cy="${Y(J)}" r="8" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ o+=`<g font-size="13"><line x1="${x0}" x2="${x0+26}" y1="396" y2="396" stroke="var(--mus)" stroke-width="3.5"/><text x="${x0+32}" y="400" fill="var(--ink)">${L=='es'?'Transportador (saturable)':'Carrier (saturable)'}</text><line x1="300" x2="326" y1="396" y2="396" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="8 5"/><text x="332" y="400" fill="var(--ink)">${L=='es'?'Difusión simple (lineal)':'Simple diffusion (linear)'}</text></g>`;
+ $('kplot').innerHTML=o;
+ $('kplot').setAttribute('aria-label',L=='es'?`Curva de flujo. Con ${fmt(C,1)} mM, el transportador va al ${fmt(J/Jm*100)} % de su máximo.`:`Flux curve. At ${fmt(C,1)} mM the carrier runs at ${fmt(J/Jm*100)} % of its maximum.`);
+ const sat=J/Jm;
+ $('knote').innerHTML=L=='es'?
+  (kp=='g1'?'GLUT1 (eritrocito, barrera hematoencefálica) tiene una K<sub>m</sub> baja, unos 1,5 mM (Lehninger): a la glucemia normal ya va casi al máximo, así que el cerebro recibe glucosa aunque baje un poco la glucemia.':kp=='g2'?'GLUT2 (hígado, célula β del páncreas) tiene una K<sub>m</sub> alta, de unos 15–20 mM: su flujo sube y baja con la glucemia. Así la célula β “mide” la glucosa.':'Mueve K<sub>m</sub> y J<sub>máx</sub>.')+(sat>.9?' Ahora está casi saturado: más glucosa apenas cambia el flujo.':''):
+  (kp=='g1'?'GLUT1 (red cells, blood–brain barrier) has a low K<sub>m</sub>, about 1.5 mM (Lehninger): at normal blood glucose it already runs near its maximum, so the brain keeps getting glucose even if blood glucose dips.':kp=='g2'?'GLUT2 (liver, pancreatic β cell) has a high K<sub>m</sub>, about 15–20 mM: its flux rises and falls with blood glucose. That is how the β cell “senses” glucose.':'Move K<sub>m</sub> and J<sub>max</sub>.')+(sat>.9?' It is nearly saturated now: more glucose barely changes the flux.':'');
+}
+function kpre(){$('kpre').innerHTML=[['g1','GLUT1'],['g2','GLUT2'],['cu',L=='es'?'Libre':'Custom']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==kp}">${n}</button>`).join('');}
+$('kpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kp=b.dataset.k;if(KP[kp]){$('kkm').value=KP[kp].km;$('kjm').value=1;}kpre();drawKin();});
+['kc','kkm','kjm','kp'].forEach(id=>$(id).addEventListener('input',()=>{if(id=='kkm'&&kp!='cu'){kp='cu';kpre();}drawKin();}));
+
+/* ---------- pump cycle ---------- */
+const PS={es:[
+ ['E1 · abierta hacia dentro','En la conformación E1 la bomba mira al citosol y tiene alta afinidad por el Na⁺. Se unen 3 Na⁺.'],
+ ['E1-P · fosforilación','El ATP fosforila un aspartato de la subunidad α. El Na⁺ queda ocluido, sin salida a ningún lado.'],
+ ['E2-P · abierta hacia fuera','La fosforilación cambia la forma a E2-P: ahora mira al exterior y pierde afinidad por el Na⁺. Salen los 3 Na⁺.'],
+ ['E2-P · entra K⁺','E2-P tiene alta afinidad por el K⁺: se unen 2 K⁺ desde el líquido extracelular. Aquí se une la ouabaína o la digoxina, por fuera.'],
+ ['E2 · desfosforilación','Se libera el fosfato (Pᵢ). El K⁺ queda ocluido.'],
+ ['E1 · sale el K⁺ dentro','La bomba vuelve a E1, mira al citosol y suelta los 2 K⁺. Lista para otra vuelta.']],
+ en:[
+ ['E1 · open to the inside','In the E1 shape the pump faces the cytosol and binds Na⁺ tightly. 3 Na⁺ bind.'],
+ ['E1-P · phosphorylation','ATP phosphorylates an aspartate on the α subunit. Na⁺ is occluded, with no way out either side.'],
+ ['E2-P · open to the outside','Phosphorylation switches the shape to E2-P: it now faces outward and lets go of Na⁺. The 3 Na⁺ leave.'],
+ ['E2-P · K⁺ binds','E2-P binds K⁺ tightly: 2 K⁺ bind from the extracellular fluid. This is where ouabain or digoxin binds, from outside.'],
+ ['E2 · dephosphorylation','The phosphate (Pᵢ) is released. K⁺ is occluded.'],
+ ['E1 · K⁺ released inside','The pump returns to E1, faces the cytosol and releases the 2 K⁺. Ready for another turn.']]};
+let ps=0,pTot={na:0,k:0,atp:0},pTimer=null;
+function pStep(dir){
+ if(dir>0){if($('pOua').checked&&ps==3){drawPump(true);return false;}
+  const n=(ps+1)%6;if(n==1)pTot.atp++;if(n==2)pTot.na+=3;if(n==5)pTot.k+=2;ps=n;}
+ else ps=(ps+5)%6;
+ drawPump();return true;}
+function drawPump(blocked){
+ const s=ps,o=[],W=420,cxp=210,mt=130,mb=210;
+ o.push(`<rect x="0" y="0" width="${W}" height="${mt}" fill="var(--card)"/><rect x="0" y="${mb}" width="${W}" height="${340-mb}" fill="var(--soft)"/>`);
+ o.push(`<rect x="0" y="${mt}" width="${W}" height="${mb-mt}" fill="var(--bone)" opacity=".55"/>`);
+ o.push(`<text x="12" y="22" font-size="12" font-weight="600" fill="var(--mute)">${L=='es'?'EXTRACELULAR':'EXTRACELLULAR'}</text><text x="12" y="330" font-size="12" font-weight="600" fill="var(--mute)">${L=='es'?'CITOSOL':'CYTOSOL'}</text>`);
+ const openIn=s==0||s==5,openOut=s==2||s==3,occ=s==1||s==4;
+ // protein body: two halves
+ const gap=openIn?'M180 105 L240 105 L232 175 L240 235 L180 235 L188 175Z':'';
+ o.push(`<rect x="150" y="100" width="120" height="140" rx="22" fill="var(--mus)"/>`);
+ if(openIn)o.push(`<path d="M190 240 L230 240 L218 165 L202 165Z" fill="var(--soft)"/>`);
+ if(openOut)o.push(`<path d="M190 100 L230 100 L218 175 L202 175Z" fill="var(--card)"/>`);
+ if(occ)o.push(`<ellipse cx="${cxp}" cy="170" rx="26" ry="22" fill="var(--soft)"/>`);
+ o.push(`<text x="${cxp}" y="${s==1||s==2||s==3?262:94}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono, monospace">${['E1','E1-P','E2-P','E2-P','E2','E1'][s]}</text>`);
+ // phosphate
+ if(s>=1&&s<=3)o.push(`<circle cx="262" cy="222" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="262" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">P</text>`);
+ const na=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="var(--mus)" stroke="var(--card)" stroke-width="1.5"/>`;
+ const kk=(x,y)=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="var(--ink)"/>`;
+ if(s==0)[[200,205],[220,205],[210,188]].forEach(([x,y])=>o.push(na(x,y)));
+ if(s==1)[[198,172],[222,172],[210,158]].forEach(([x,y])=>o.push(na(x,y)));
+ if(s==2)[[195,60],[225,48],[210,30]].forEach(([x,y])=>o.push(na(x,y)));
+ if(s==3){[[90,50],[120,36],[100,70]].forEach(([x,y])=>o.push(na(x,y)));if(!(blocked||$('pOua').checked))[[200,132],[220,132]].forEach(([x,y])=>o.push(kk(x,y)));}
+ if(s==4)[[200,170],[220,170]].forEach(([x,y])=>o.push(kk(x,y)));
+ if(s==5)[[195,280],[225,292]].forEach(([x,y])=>o.push(kk(x,y)));
+ if(s==1)o.push(`<text x="300" y="300" font-size="13" fill="var(--ten)" font-family="JetBrains Mono, monospace">ATP → ADP</text>`);
+ if(s==4)o.push(`<text x="300" y="300" font-size="13" fill="var(--ten)" font-family="JetBrains Mono, monospace">Pᵢ ↓</text>`);
+ if($('pOua').checked&&s==3){o.push(`<rect x="165" y="78" width="90" height="24" rx="12" fill="var(--mint)"/><text x="210" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#12142B">${L=='es'?'ouabaína':'ouabain'}</text>`);}
+ // cycle dots
+ for(let i=0;i<6;i++)o.push(`<circle cx="${330+i*14}" cy="22" r="5" fill="${i==s?'var(--mus)':'var(--line)'}"/>`);
+ $('psvg').innerHTML=o.join('');
+ $('psvg').setAttribute('aria-label',PS[L][s][0]);
+ $('steps').innerHTML=PS[L].map((p,i)=>`<li><button data-s="${i}" ${i==s?'aria-current="step"':''}><span class="mono">${i+1}</span>${p[0]}</button></li>`).join('');
+ const bl=$('pOua').checked&&s==3;
+ $('ptext').innerHTML=PS[L][s][1]+(bl?(L=='es'?' <b>Bloqueada:</b> con ouabaína o digoxina unida, la bomba no puede unir K⁺ ni seguir el ciclo.':' <b>Blocked:</b> with ouabain or digoxin bound, the pump cannot bind K⁺ or go on with the cycle.'):'');
+ $('ptot').textContent=L=='es'?`${pTot.na} Na⁺ fuera · ${pTot.k} K⁺ dentro · ${pTot.atp} ATP · carga neta +${pTot.na-pTot.k} fuera`:`${pTot.na} Na⁺ out · ${pTot.k} K⁺ in · ${pTot.atp} ATP · net charge +${pTot.na-pTot.k} out`;
+}
+$('pNext').onclick=()=>pStep(1);$('pPrev').onclick=()=>pStep(-1);
+$('pOua').onchange=()=>drawPump();
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ps=+b.dataset.s;drawPump();});
+$('pPlay').onclick=()=>{if(pTimer){clearInterval(pTimer);pTimer=null;$('pPlay').setAttribute('aria-pressed','false');return;}
+ $('pPlay').setAttribute('aria-pressed','true');pTimer=setInterval(()=>{if(!pStep(1)){clearInterval(pTimer);pTimer=null;$('pPlay').setAttribute('aria-pressed','false');}},1300);};
+
+/* ---------- gradients / Nernst ---------- */
+const NF=8.314*310.15/96485*Math.LN10*1000; // 61.5 mV at 37 °C
+function nernst(z,o,i){return NF/z*Math.log10(o/i);}
+function drawV(){
+ const Ko=+$('gKo').value,Nai=+$('gNai').value;
+ $('ogKo').textContent=fmt(Ko,1)+' mEq/L';$('ogNai').textContent=fmt(Nai)+' mEq/L';
+ const ions=[['Na⁺',1,142,Nai],['K⁺',1,Ko,140],['Ca²⁺',2,2.4,0.0001],['Cl⁻',-1,103,4]];
+ const es=L=='es';
+ $('gt').innerHTML=`<tr><th>Ion</th><th>${es?'Fuera':'Out'}</th><th>${es?'Dentro':'In'}</th><th>E<sub>ion</sub></th></tr>`+ions.map(([n,z,o,i])=>`<tr><td>${n}</td><td>${fmt(o,o<1?4:1)}</td><td>${fmt(i,i<1?4:i<20?1:0)}</td><td>${(nernst(z,o,i)>0?'+':'')+fmt(nernst(z,o,i))} mV</td></tr>`).join('');
+ const x0=60,x1=500,v0=-130,v1=150,X=v=>x0+(x1-x0)*(v-v0)/(v1-v0);
+ let o='';
+ for(let v=-120;v<=150;v+=30)o+=`<line x1="${X(v)}" x2="${X(v)}" y1="30" y2="250" stroke="var(--line)"/><text x="${X(v)}" y="270" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="JetBrains Mono, monospace">${v}</text>`;
+ o+=`<text x="${(x0+x1)/2}" y="292" text-anchor="middle" font-size="12" fill="var(--mute)">mV</text>`;
+ o+=`<line x1="${X(0)}" x2="${X(0)}" y1="30" y2="250" stroke="var(--mute)"/>`;
+ o+=`<line x1="${X(-90)}" x2="${X(-90)}" y1="22" y2="250" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(-90)}" y="16" text-anchor="middle" font-size="12" fill="var(--ink)">${es?'reposo −90':'rest −90'}</text>`;
+ ions.forEach(([n,z,oo,i],k)=>{const e=nernst(z,oo,i),y=50+k*52;const xa=X(0),xb=X(Math.max(v0,Math.min(v1,e)));
+  o+=`<text x="${x0-8}" y="${y+5}" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`;
+  o+=`<rect x="${Math.min(xa,xb)}" y="${y-11}" width="${Math.abs(xb-xa)}" height="22" rx="6" fill="${k==1?'var(--mint)':'var(--mus)'}" ${k==1?'':'opacity=".85"'}/>`;
+  const lx=e>=0?xb+6:xb-6;o+=`<text x="${lx}" y="${y+5}" text-anchor="${e>=0?'start':'end'}" font-size="13" fill="var(--ten)" font-family="JetBrains Mono, monospace">${(e>0?'+':'')+fmt(e)}</text>`;});
+ $('vsvg').innerHTML=o;
+ const EK=nernst(1,Ko,140),ENa=nernst(1,142,Nai);
+ $('vsvg').setAttribute('aria-label',(es?'Potenciales de equilibrio: ':'Equilibrium potentials: ')+`E_K ${fmt(EK)} mV, E_Na ${fmt(ENa)} mV`);
+ let n='';
+ if(Ko<3.5)n=es?`Hipopotasemia: E<sub>K</sub> se hace más negativo (${fmt(EK)} mV). La célula se hiperpolariza y le cuesta más excitarse. En el corazón, además, aumenta la toxicidad de la digoxina.`:`Hypokalaemia: E<sub>K</sub> becomes more negative (${fmt(EK)} mV). The cell hyperpolarises and is harder to excite. In the heart it also makes digoxin more toxic.`;
+ else if(Ko>5.5)n=es?`Hiperpotasemia: E<sub>K</sub> sube a ${fmt(EK)} mV y el reposo se despolariza. Al principio la célula es más excitable; si sigue, los canales de Na⁺ se inactivan. Es una urgencia cardíaca.`:`Hyperkalaemia: E<sub>K</sub> rises to ${fmt(EK)} mV and the resting potential depolarises. At first the cell is more excitable; if it goes on, Na⁺ channels inactivate. It is a cardiac emergency.`;
+ else n=es?`K⁺ normal (3,5–5,0 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV, cerca del potencial de reposo.`:`Normal K⁺ (3.5–5.0 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV, close to the resting potential.`;
+ if(Nai>20)n+=es?` Con el Na⁺ dentro en ${fmt(Nai)} mEq/L (bomba frenada), E<sub>Na</sub> baja a ${fmt(ENa)} mV: el gradiente que mueve SGLT1 y NCX es menor.`:` With intracellular Na⁺ at ${fmt(Nai)} mEq/L (pump slowed), E<sub>Na</sub> drops to ${fmt(ENa)} mV: the gradient that drives SGLT1 and NCX is smaller.`;
+ $('gnote').innerHTML=n;
+}
+['gKo','gNai'].forEach(id=>$(id).addEventListener('input',drawV));
+
+/* ---------- scenarios ---------- */
+let sc='norm';
+const SC={es:{
+ norm:['Normal','La bomba gasta ATP sin parar para mantener poco Na⁺ y mucho K⁺ dentro. En muchas células se lleva una parte importante del ATP en reposo (en las neuronas, todavía más).','El volumen celular es estable: la bomba saca más cargas osmóticas de las que mete (3 frente a 2) y compensa la tendencia a hincharse.'],
+ isch:['Isquemia (sin ATP)','Sin oxígeno no hay fosforilación oxidativa y el ATP cae. La bomba se para: entra Na⁺ y agua, sale K⁺, y la membrana se despolariza. El NCX deja de sacar Ca²⁺ y el Ca²⁺ sube.','La tumefacción celular es el primer signo, reversible, de lesión celular (Robbins). En el cerebro es el edema citotóxico del ictus. El K⁺ que sale contribuye a la hiperpotasemia de la isquemia y la necrosis.'],
+ dig:['Digoxina (dosis terapéutica)','La digoxina inhibe parcialmente la bomba del miocardiocito. Sube un poco el Na⁺ dentro, el NCX saca menos Ca²⁺ y el retículo sarcoplásmico guarda más: cada latido es más fuerte.','Efecto inotrópico positivo en la insuficiencia cardíaca. También aumenta el tono vagal y enlentece la conducción AV, útil en la fibrilación auricular.'],
+ digK:['Digoxina e hipopotasemia','El K⁺ extracelular compite con la digoxina por el mismo sitio de la bomba. Con poco K⁺ se une más digoxina: más inhibición, sobrecarga de Ca²⁺ y posdespolarizaciones tardías.','Riesgo de arritmias por toxicidad digitálica (por ejemplo, con diuréticos que bajan el K⁺). En la intoxicación aguda grave, en cambio, aparece hiperpotasemia porque la bomba bloqueada no mete K⁺ en las células.'],
+ ins:['Insulina o agonista β₂','La insulina y los agonistas β₂ (salbutamol) estimulan la bomba: entra K⁺ en las células y baja el K⁺ del plasma.','Por eso se usan en la hiperpotasemia (insulina con glucosa, salbutamol nebulizado): desplazan K⁺ dentro de las células mientras se elimina por otras vías. La insulina en la cetoacidosis puede causar hipopotasemia.']},
+ en:{
+ norm:['Normal','The pump spends ATP nonstop to keep little Na⁺ and lots of K⁺ inside. In many cells it takes a sizeable share of resting ATP (in neurons, even more).','Cell volume stays steady: the pump moves out more osmotic particles than it brings in (3 against 2), which offsets the tendency to swell.'],
+ isch:['Ischaemia (no ATP)','Without oxygen there is no oxidative phosphorylation and ATP falls. The pump stops: Na⁺ and water enter, K⁺ leaves, and the membrane depolarises. NCX stops clearing Ca²⁺ and Ca²⁺ rises.','Cell swelling is the first, reversible sign of cell injury (Robbins). In the brain it is the cytotoxic oedema of stroke. The K⁺ that leaks out adds to the hyperkalaemia of ischaemia and necrosis.'],
+ dig:['Digoxin (therapeutic dose)','Digoxin partly inhibits the pump in heart muscle cells. Intracellular Na⁺ rises a little, NCX clears less Ca²⁺, and the sarcoplasmic reticulum stores more: each beat is stronger.','Positive inotropic effect in heart failure. It also raises vagal tone and slows AV conduction, useful in atrial fibrillation.'],
+ digK:['Digoxin and hypokalaemia','Extracellular K⁺ competes with digoxin for the same site on the pump. With little K⁺, more digoxin binds: more inhibition, Ca²⁺ overload and delayed afterdepolarisations.','Risk of arrhythmias from digoxin toxicity (for example with diuretics that lower K⁺). In severe acute poisoning, by contrast, hyperkalaemia appears because the blocked pump cannot move K⁺ into cells.'],
+ ins:['Insulin or β₂ agonist','Insulin and β₂ agonists (salbutamol) stimulate the pump: K⁺ moves into cells and plasma K⁺ falls.','That is why they are used in hyperkalaemia (insulin with glucose, nebulised salbutamol): they shift K⁺ into cells while it is removed by other routes. Insulin in ketoacidosis can cause hypokalaemia.']}};
+// tiles: Na_i, K_i, Ca_i, volume, plasma K, pump activity
+const SV={norm:['=','=','=','=','=','100 %',1],isch:['↑↑','↓','↑↑','↑','↑','0 %',1.22],dig:['↑','≈','↑','=','=','↓',1.03],digK:['↑↑','↓','↑↑','≈','↓','↓↓',1.06],ins:['↓','↑','=','=','↓','↑',1]};
+const TL={es:['Na⁺ dentro','K⁺ dentro','Ca²⁺ dentro','Volumen celular','K⁺ en plasma','Actividad de la bomba'],en:['Na⁺ inside','K⁺ inside','Ca²⁺ inside','Cell volume','Plasma K⁺','Pump activity']};
+function drawCell(){
+ const v=SV[sc],s=v[6];
+ $('scen').innerHTML=Object.keys(SC.es).map(k=>`<button data-s="${k}" aria-pressed="${k==sc}">${SC[L][k][0]}</button>`).join('');
+ $('tiles').innerHTML=TL[L].map((t,i)=>`<div class="tile"><b>${v[i]}</b><span>${t}</span></div>`).join('');
+ $('stext').innerHTML=SC[L][sc][1];$('sclin').innerHTML=SC[L][sc][2];
+ const rx=130*s,ry=95*s,c=[200,165];let o='';
+ o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="var(--soft)" stroke="var(--mus)" stroke-width="5"/>`;
+ if(s>1.1)o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="130" ry="95" fill="none" stroke="var(--mute)" stroke-dasharray="5 5"/><text x="${c[0]}" y="${c[1]-ry-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${L=='es'?'volumen normal (línea discontinua)':'normal volume (dashed line)'}</text>`;
+ o+=`<ellipse cx="${c[0]+30}" cy="${c[1]+10}" rx="34" ry="24" fill="var(--bone)"/>`;
+ // pump on membrane
+ const px=c[0]-rx*.72,py=c[1]-ry*.69;
+ o+=`<rect x="${px-14}" y="${py-14}" width="28" height="28" rx="8" fill="var(--mus)" transform="rotate(-38 ${px} ${py})"/>`;
+ const act=v[5];const blocked=sc=='isch';
+ o+=`<text x="${px-20}" y="${py-24}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${L=='es'?'bomba':'pump'} ${blocked?'×':''}</text>`;
+ // ions inside: count scaled
+ const nNa={'=':3,'↑':5,'↑↑':8,'↓':2}[v[0]]||3,nCa={'=':1,'↑':3,'↑↑':5}[v[2]]||1,nK={'=':7,'≈':7,'↓':4,'↑':9}[v[1]]||7;
+ const pts=(n,seed)=>Array.from({length:n},(_,i)=>{const a=(i*2.39996+seed),r=.25+.55*((i*37+seed*11)%10)/10;return [c[0]-30+Math.cos(a)*rx*r*.8,c[1]-10+Math.sin(a)*ry*r*.8];});
+ pts(nNa,1).forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--mus)"/>`);
+ pts(nK,2.2).forEach(([x,y])=>o+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="var(--ink)"/>`);
+ pts(nCa,4.1).forEach(([x,y])=>o+=`<polygon points="${x},${y-7} ${x+6},${y} ${x},${y+7} ${x-6},${y}" fill="var(--ten)"/>`);
+ o+=`<g font-size="12" fill="var(--mute)"><circle cx="20" cy="300" r="5" fill="var(--mus)"/><text x="30" y="304">Na⁺</text><rect x="72" y="295" width="10" height="10" fill="var(--ink)"/><text x="88" y="304">K⁺</text><polygon points="130,293 136,300 130,307 124,300" fill="var(--ten)"/><text x="142" y="304">Ca²⁺</text></g>`;
+ $('csvg').innerHTML=o;
+ $('csvg').setAttribute('aria-label',SC[L][sc][0]+'. '+TL[L].map((t,i)=>t+' '+v[i]).join(', '));
+}
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc=b.dataset.s;drawCell();});
+
+/* ---------- quiz ---------- */
+const Q={es:[
+ ['Por cada ATP que hidroliza, la Na⁺/K⁺-ATPasa…',['Saca 2 Na⁺ y mete 3 K⁺','Saca 3 Na⁺ y mete 2 K⁺','Saca 3 Na⁺ y mete 3 K⁺','Mete 3 Na⁺ y saca 2 K⁺'],1,'3 Na⁺ fuera y 2 K⁺ dentro: sale una carga positiva neta, por eso es electrogénica y aporta unos pocos mV negativos al potencial de reposo.'],
+ ['En el enterocito, la glucosa entra desde la luz intestinal por…',['Difusión simple','GLUT2 apical, por difusión facilitada','SGLT1, transporte activo secundario','Una ATPasa de glucosa'],2,'SGLT1 cotransporta 2 Na⁺ con 1 glucosa. La energía viene del gradiente de Na⁺, que mantiene la bomba Na⁺/K⁺ basolateral. Luego sale a la sangre por GLUT2 basolateral.'],
+ ['Una sustancia entra en la célula con un flujo que alcanza un máximo aunque sigas subiendo su concentración. ¿Qué indica?',['Difusión simple por la bicapa','Transporte mediado por proteína (saturable)','Que la membrana está dañada','Ósmosis'],1,'La saturación (J<sub>máx</sub>) es típica de transportadores y bombas: tienen un número limitado de sitios. La difusión simple crece de forma lineal.'],
+ ['¿Por qué la digoxina aumenta la fuerza de contracción del corazón?',['Abre canales de Ca²⁺ tipo L','Inhibe la bomba Na⁺/K⁺, sube el Na⁺ intracelular y el NCX saca menos Ca²⁺','Estimula los receptores β₁','Inhibe el NCX directamente'],1,'Con más Na⁺ dentro, el gradiente que impulsa el NCX es menor, sale menos Ca²⁺ y el retículo sarcoplásmico almacena más para el siguiente latido.'],
+ ['Un paciente en tratamiento con digoxina empieza un diurético que le baja el K⁺. ¿Qué esperas?',['Menos efecto de la digoxina','Más riesgo de toxicidad digitálica','Ningún cambio','Hiperpotasemia'],1,'El K⁺ extracelular compite con la digoxina por la bomba. Con hipopotasemia se une más digoxina y aumenta el riesgo de arritmias.'],
+ ['¿Cuál es el primer cambio, reversible, de una célula con hipoxia?',['Rotura de la membrana','Tumefacción celular por fallo de la bomba Na⁺/K⁺','Cariólisis','Calcificación'],1,'Sin ATP la bomba se para, entran Na⁺ y agua y la célula se hincha. Si se recupera el oxígeno a tiempo, es reversible.'],
+ ['En una hiperpotasemia grave se administra insulina con glucosa. ¿Qué hace la insulina?',['Elimina K⁺ por la orina','Estimula la bomba Na⁺/K⁺ y mete K⁺ en las células','Estabiliza la membrana del miocardio','Bloquea los canales de K⁺'],1,'Redistribuye K⁺ al interior celular. La glucosa evita la hipoglucemia. Para estabilizar la membrana del miocardio se usa calcio intravenoso.']],
+ en:[
+ ['For each ATP it splits, the Na⁺/K⁺-ATPase…',['Moves 2 Na⁺ out and 3 K⁺ in','Moves 3 Na⁺ out and 2 K⁺ in','Moves 3 Na⁺ out and 3 K⁺ in','Moves 3 Na⁺ in and 2 K⁺ out'],1,'3 Na⁺ out and 2 K⁺ in: one net positive charge leaves, so it is electrogenic and adds a few negative mV to the resting potential.'],
+ ['In the enterocyte, glucose enters from the gut lumen through…',['Simple diffusion','Apical GLUT2, by facilitated diffusion','SGLT1, secondary active transport','A glucose ATPase'],2,'SGLT1 carries 2 Na⁺ with 1 glucose. The energy comes from the Na⁺ gradient kept up by the basolateral Na⁺/K⁺ pump. Glucose then leaves into the blood through basolateral GLUT2.'],
+ ['A substance enters a cell with a flux that levels off however much you raise its concentration. What does that tell you?',['Simple diffusion through the bilayer','Protein-mediated (saturable) transport','The membrane is damaged','Osmosis'],1,'Saturation (J<sub>max</sub>) is the mark of carriers and pumps: they have a limited number of sites. Simple diffusion rises linearly.'],
+ ['Why does digoxin make the heart contract more strongly?',['It opens L-type Ca²⁺ channels','It inhibits the Na⁺/K⁺ pump, intracellular Na⁺ rises and NCX clears less Ca²⁺','It stimulates β₁ receptors','It blocks NCX directly'],1,'With more Na⁺ inside, the gradient that drives NCX is smaller, less Ca²⁺ leaves, and the sarcoplasmic reticulum stores more for the next beat.'],
+ ['A patient on digoxin starts a diuretic that lowers K⁺. What do you expect?',['Less digoxin effect','Higher risk of digoxin toxicity','No change','Hyperkalaemia'],1,'Extracellular K⁺ competes with digoxin for the pump. In hypokalaemia more digoxin binds and the risk of arrhythmias rises.'],
+ ['What is the first, reversible change in a hypoxic cell?',['Membrane rupture','Cell swelling from Na⁺/K⁺ pump failure','Karyolysis','Calcification'],1,'Without ATP the pump stops, Na⁺ and water enter and the cell swells. If oxygen returns in time, it is reversible.'],
+ ['In severe hyperkalaemia you give insulin with glucose. What does the insulin do?',['Removes K⁺ in the urine','Stimulates the Na⁺/K⁺ pump and moves K⁺ into cells','Stabilises the heart muscle membrane','Blocks K⁺ channels'],1,'It shifts K⁺ into cells. The glucose prevents hypoglycaemia. Intravenous calcium is what stabilises the heart muscle membrane.']]};
+function quiz(){$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),q=Q[L][+d.dataset.q];
+ d.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok');});
+ if(+b.dataset.a!=q[2])b.classList.add('no');d.querySelector('.ex').hidden=false;});
+
+/* ---------- language ---------- */
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dataset.l=l;
+ document.title=l=='es'?'Transporte de membrana y bomba Na⁺/K⁺ · Simulario':'Membrane transport and the Na⁺/K⁺ pump · Simulario';
+ $('bES').setAttribute('aria-pressed',l=='es');$('bEN').setAttribute('aria-pressed',l=='en');
+ panel();kpre();drawKin();drawPump();drawV();drawCell();quiz();draw();}
+// On simulario.es each language has its own address; elsewhere (GitHub, local) switch in place.
+const ADDR={es:'/transporte-de-membrana/',en:'/en/membrane-transport/'};
+const go=l=>{if(/(^|\.)simulario\.es$/.test(location.hostname)&&location.pathname!==ADDR[l])location.href=ADDR[l]+location.hash;else lang(l);};
+$('bES').onclick=()=>go('es');$('bEN').onclick=()=>go('en');
+
+seed();sizeCv();
+new ResizeObserver(()=>{sizeCv();draw();}).observe(cv);
+if(RM){paused=true;$('pause').setAttribute('aria-pressed','true');}
+lang(new URLSearchParams(location.search).get('lang')==='en'||/(^|\/)en\//.test(location.pathname)?'en':'es');
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
