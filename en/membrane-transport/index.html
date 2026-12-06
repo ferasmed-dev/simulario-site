@@ -39,6 +39,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--indigo)}
 .note{font-size:14px;color:var(--mute);border-left:3px solid var(--ten);padding:4px 0 4px 12px;margin-top:12px}
 .small{font-size:13px;color:var(--mute)}
 svg text{font-family:Inter,system-ui,sans-serif}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ten);margin:0 0 12px}
+.eyebrow .num{white-space:nowrap;font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:0;background:var(--soft);color:var(--ten);border-radius:999px;padding:2px 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.toc a:hover{border-color:var(--mus)}.toc .mono{color:var(--ten);font-size:12px}
+section[id]{scroll-margin-top:12px}
+.ctl label.tog,.tog{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:600;cursor:pointer;min-height:44px}
+.tog input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:44px;height:26px;border-radius:999px;background:var(--mute);position:relative;cursor:pointer;transition:background .2s}
+.tog input::before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(18,20,43,.3);transition:transform .2s}
+.tog input:checked{background:var(--indigo)}.tog input:checked::before{transform:translateX(18px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -67,19 +77,30 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .info{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
 .info h3{margin-bottom:6px}
 dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:15px}dl.kv dt{font-weight:600}dl.kv dd{margin:0}
-.counts{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:14px}
-.counts th,.counts td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
-.counts th:first-child,.counts td:first-child{text-align:left}
-.counts td{font:500 15px/20px "JetBrains Mono",monospace}
+.counts{margin:16px 0 4px;display:grid;gap:6px}
+.gr{display:grid;grid-template-columns:minmax(72px,auto) 1fr 1fr 66px;gap:8px;align-items:center;font-size:14px}
+.gr.h span{white-space:nowrap}.gr.h{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gn{display:inline-flex;align-items:center;gap:6px;font-weight:600}.gn svg{width:14px;height:14px;flex:none}
+.gb{position:relative;height:30px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gb i{position:absolute;inset:0 auto 0 0;background:var(--bone);transition:width .3s}
+.gb b{position:relative;display:block;padding-left:8px;font:500 14px/28px "JetBrains Mono",monospace}
+.gnet{text-align:right;font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tog{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-weight:600;cursor:pointer;min-height:44px}
-.tog input{width:22px;height:22px;accent-color:var(--indigo)}
 @media(max-width:860px){.bench{grid-template-columns:1fr}}
 </style>
-<section class="band"><div class="wrap">
+<section class="band" id="vivo"><div class="wrap">
+  <p class="eyebrow"><span class="num">Core 01</span><span lang="es">Biología celular · Fisiología · Bioquímica</span><span lang="en">Cell biology · Physiology · Biochemistry</span></p>
   <h1 lang="es">La membrana decide quién pasa</h1><h1 lang="en">The membrane decides what gets through</h1>
   <p class="lead" lang="es">Un trozo de membrana plasmática a cámara lenta. Elige cómo cruza cada molécula, quita el ATP o añade ouabaína y mira qué pasa con los gradientes.</p>
   <p class="lead" lang="en">A slice of plasma membrane in slow motion. Choose how each molecule crosses, take away the ATP or add ouabain, and watch what happens to the gradients.</p>
+  <nav aria-label="En esta página / On this page"><ul class="toc">
+    <li><a href="#cinetica"><span class="mono">02</span><span lang="es">Cinética</span><span lang="en">Kinetics</span></a></li>
+    <li><a href="#bomba"><span class="mono">03</span><span lang="es">Ciclo de la bomba</span><span lang="en">Pump cycle</span></a></li>
+    <li><a href="#gradientes"><span class="mono">04</span><span lang="es">Gradientes y Nernst</span><span lang="en">Gradients and Nernst</span></a></li>
+    <li><a href="#clinica"><span class="mono">05</span><span lang="es">Clínica</span><span lang="en">Clinical cases</span></a></li>
+    <li><a href="#repaso"><span class="mono">06</span><span lang="es">Repaso</span><span lang="en">Review</span></a></li>
+  </ul></nav>
+  <p class="eyebrow"><span class="num">01</span><span lang="es">Membrana en vivo</span><span lang="en">Live membrane</span></p>
   <div class="tabs" id="modes" role="group" aria-label="Tipo de transporte / Transport type"></div>
   <div class="bench">
     <div class="stage">
@@ -89,7 +110,7 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
     <div class="ctl">
       <div class="info" id="info"></div>
       <div id="mctl"></div>
-      <table class="counts" id="counts"></table>
+      <div class="counts" id="counts" aria-live="off"></div>
       <p class="small" id="events"></p>
       <div class="row">
         <button class="btn" id="reset"><span lang="es">Reiniciar</span><span lang="en">Reset</span></button>
@@ -113,7 +134,8 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
 @media(max-width:860px){.kin{grid-template-columns:1fr}}
 @media(max-width:420px){.read{grid-template-columns:1fr 1fr}}
 </style>
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="cinetica"><div class="wrap">
+  <p class="eyebrow"><span class="num">02</span><span lang="es">Cinética de transporte</span><span lang="en">Transport kinetics</span></p>
   <h2 lang="es">¿Difusión o transportador? Mira la curva</h2><h2 lang="en">Diffusion or carrier? Look at the curve</h2>
   <p class="lead" lang="es">La difusión simple crece en línea recta con la concentración (ley de Fick). Un transportador tiene un número limitado de sitios: se satura y llega a un máximo, J<sub>máx</sub>. K<sub>m</sub> es la concentración a la que va a media velocidad.</p>
   <p class="lead" lang="en">Simple diffusion rises in a straight line with concentration (Fick's law). A carrier has a limited number of sites: it saturates and levels off at a maximum, J<sub>max</sub>. K<sub>m</sub> is the concentration at which it runs at half speed.</p>
@@ -151,7 +173,8 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
 .steps .mono{color:var(--ten);margin-right:8px}
 @media(max-width:860px){.cyc{grid-template-columns:1fr}}
 </style>
-<section class="band"><div class="wrap">
+<section class="band" id="bomba"><div class="wrap">
+  <p class="eyebrow"><span class="num">03</span><span lang="es">Ciclo de Post–Albers</span><span lang="en">Post–Albers cycle</span></p>
   <h2 lang="es">La bomba Na⁺/K⁺ paso a paso</h2><h2 lang="en">The Na⁺/K⁺ pump step by step</h2>
   <p class="lead" lang="es">La Na⁺/K⁺-ATPasa es un transportador activo primario de tipo P: se fosforila a sí misma con el ATP y cambia de forma (E1 ↔ E2). Cada vuelta saca 3 Na⁺ y mete 2 K⁺. Sale una carga positiva neta, así que es electrogénica.</p>
   <p class="lead" lang="en">The Na⁺/K⁺-ATPase is a P-type primary active transporter: it phosphorylates itself with ATP and changes shape (E1 ↔ E2). Each turn moves 3 Na⁺ out and 2 K⁺ in. One net positive charge leaves, so it is electrogenic.</p>
@@ -182,7 +205,8 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
 #vsvg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:20px}
 @media(max-width:860px){.grad{grid-template-columns:1fr}}
 </style>
-<section class="band alt"><div class="wrap">
+<section class="band alt" id="gradientes"><div class="wrap">
+  <p class="eyebrow"><span class="num">04</span><span lang="es">Gradientes y potenciales</span><span lang="en">Gradients and potentials</span></p>
   <h2 lang="es">Los gradientes que mantiene la bomba</h2><h2 lang="en">The gradients the pump keeps up</h2>
   <p class="lead" lang="es">Con la diferencia de concentración se calcula el potencial de equilibrio de cada ion (ecuación de Nernst, 37 °C): el voltaje que frenaría exactamente su difusión. La célula en reposo está cerca de E<sub>K</sub>, porque en reposo la membrana deja pasar sobre todo K⁺.</p>
   <p class="lead" lang="en">The concentration difference gives each ion's equilibrium potential (Nernst equation, 37 °C): the voltage that would exactly stop its diffusion. A resting cell sits close to E<sub>K</sub>, because at rest the membrane lets mostly K⁺ through.</p>
@@ -211,17 +235,20 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
 #csvg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:20px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
-.tile b{display:block;font:500 20px/1.3 "JetBrains Mono",monospace;color:var(--ten)}
+.tile b{display:block;font:500 22px/1.2 "JetBrains Mono",monospace;color:var(--ten)}
+.tile em{display:block;font-style:normal;font-weight:600;font-size:14px;margin:2px 0}
 .tile span{font-size:13px;color:var(--mute)}
+.tile.ch{border-color:var(--mus);box-shadow:inset 0 3px 0 var(--mus)}
 @media(max-width:860px){.scn{grid-template-columns:1fr}}
 </style>
-<section class="band"><div class="wrap">
+<section class="band" id="clinica"><div class="wrap">
+  <p class="eyebrow"><span class="num">05</span><span lang="es">Correlación clínica</span><span lang="en">Clinical correlation</span></p>
   <h2 lang="es">Cuando la bomba se frena (o se acelera)</h2><h2 lang="en">When the pump slows down (or speeds up)</h2>
   <p class="lead" lang="es">La bomba sostiene el volumen celular, el potencial de reposo y todos los transportes que dependen del gradiente de Na⁺. Elige un escenario clínico.</p>
   <p class="lead" lang="en">The pump keeps up cell volume, the resting potential and every transport that runs on the Na⁺ gradient. Pick a clinical scenario.</p>
   <div class="tabs" id="scen" role="group" aria-label="Escenario / Scenario"></div>
   <div class="scn">
-    <svg id="csvg" viewBox="0 0 400 320" role="img" aria-label="Célula"></svg>
+    <svg id="csvg" viewBox="0 0 400 324" role="img" aria-label="Célula"></svg>
     <div>
       <div class="tiles" id="tiles"></div>
       <p id="stext" style="margin:0 0 10px"></p>
@@ -243,10 +270,11 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;f
 .q button.ok{border-color:var(--mint);background:var(--mintsoft)}
 .q button.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
 .q .ex{font-size:15px;color:var(--mute);margin-top:8px}
+.score{font:500 15px/20px "JetBrains Mono",monospace;color:var(--ten);margin:0 0 12px}
 footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line)}
 @media(max-width:860px){.gq{grid-template-columns:1fr}}
 </style>
-<section class="band alt"><div class="wrap gq">
+<section class="band alt" id="repaso"><div class="wrap gq">
   <div class="guide">
     <h2 lang="es">Qué observar</h2><h2 lang="en">What to look for</h2>
     <ol lang="es">
@@ -266,6 +294,7 @@ footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-t
   </div>
   <div>
     <h2 lang="es">Autoevaluación</h2><h2 lang="en">Self-test</h2>
+    <p class="score" id="score" aria-live="polite"></p>
     <div id="quiz"></div>
   </div>
 </div></section>
@@ -311,14 +340,14 @@ const MT={
   glut:['Transportador (difusión facilitada)','Glucosa por GLUT','La proteína cambia de forma y la lleva de un lado a otro, siempre a favor de gradiente.','Ninguna: pasivo, pero mediado por una proteína.','Sí: tiene J<sub>máx</sub> y K<sub>m</sub>','GLUT4 se inserta en la membrana del músculo y la grasa cuando hay insulina.'],
   pump:['Transporte activo primario','Na⁺/K⁺-ATPasa','Saca 3 Na⁺ y mete 2 K⁺ contra sus gradientes. Los canales de fuga los dejan volver despacio.','ATP, hidrolizado por la propia bomba.','Sí','La digoxina y la ouabaína la inhiben.'],
   sglt:['Transporte activo secundario (cotransporte)','SGLT1: 2 Na⁺ + 1 glucosa hacia dentro','Usa la energía del Na⁺ que entra a favor de gradiente para meter glucosa contra el suyo.','Gradiente de Na⁺, creado por la bomba Na⁺/K⁺ (gasta ATP de forma indirecta).','Sí','Absorción de glucosa en el intestino; base de la solución de rehidratación oral.'],
-  ncx:['Transporte activo secundario (antiporte)','NCX: entran 3 Na⁺, sale 1 Ca²⁺','El Na⁺ que entra a favor de gradiente impulsa la salida de Ca²⁺ contra el suyo.','Gradiente de Na⁺, creado por la bomba Na⁺/K⁺.','Sí','En el miocardio saca el Ca²⁺ tras cada latido; clave para entender la digoxina.']},
+  ncx:['Transporte activo secundario (antiporte)','NCX: entran 3 Na⁺, sale 1 Ca²⁺','El Na⁺ que entra a favor de gradiente impulsa la salida de Ca²⁺ contra el suyo.','Gradiente de Na⁺, creado por la bomba Na⁺/K⁺.','Sí','En el miocardio saca al exterior parte del Ca²⁺ que entra en cada latido; clave para entender la digoxina.']},
  en:{
   diff:['Simple diffusion','O₂ (also CO₂, N₂, steroids)','Goes straight through the lipid bilayer, down its gradient.','None: its own gradient drives it (passive transport).','No','O₂ and CO₂ exchange in the alveolus.'],
   chan:['Ion channel','K⁺ (K⁺ leak channel)','A selective water-filled pore. Very fast: millions of ions per second per channel.','None: electrochemical gradient (passive).','Hardly','K⁺ leak channels set the resting potential.'],
   glut:['Carrier (facilitated diffusion)','Glucose through GLUT','The protein changes shape and carries it across, always down the gradient.','None: passive, but protein-mediated.','Yes: it has a J<sub>max</sub> and a K<sub>m</sub>','GLUT4 moves into muscle and fat cell membranes when insulin is present.'],
   pump:['Primary active transport','Na⁺/K⁺-ATPase','Moves 3 Na⁺ out and 2 K⁺ in against their gradients. Leak channels let them drift back slowly.','ATP, split by the pump itself.','Yes','Digoxin and ouabain inhibit it.'],
   sglt:['Secondary active transport (symport)','SGLT1: 2 Na⁺ + 1 glucose inward','Uses the energy of Na⁺ flowing in down its gradient to carry glucose in against its own.','The Na⁺ gradient made by the Na⁺/K⁺ pump (ATP spent indirectly).','Yes','Glucose absorption in the gut; the basis of oral rehydration solution.'],
-  ncx:['Secondary active transport (antiport)','NCX: 3 Na⁺ in, 1 Ca²⁺ out','Na⁺ flowing in down its gradient drives Ca²⁺ out against its own.','The Na⁺ gradient made by the Na⁺/K⁺ pump.','Yes','In heart muscle it clears Ca²⁺ after each beat; the key to how digoxin works.']}};
+  ncx:['Secondary active transport (antiport)','NCX: 3 Na⁺ in, 1 Ca²⁺ out','Na⁺ flowing in down its gradient drives Ca²⁺ out against its own.','The Na⁺ gradient made by the Na⁺/K⁺ pump.','Yes','In heart muscle it pumps out part of the Ca²⁺ that enters with each beat; the key to how digoxin works.']}};
 const TABS={es:{diff:'Difusión simple',chan:'Canal',glut:'GLUT',pump:'Na⁺/K⁺-ATPasa',sglt:'SGLT1',ncx:'NCX'},en:{diff:'Simple diffusion',chan:'Channel',glut:'GLUT',pump:'Na⁺/K⁺-ATPase',sglt:'SGLT1',ncx:'NCX'}};
 const KV={es:['Ejemplo','Cómo cruza','Energía','¿Se satura?','En clínica'],en:['Example','How it crosses','Energy','Saturates?','In the clinic']};
 
@@ -444,14 +473,16 @@ function draw(){
  // particles
  const r=Math.max(3.2,W/120);
  for(const p of P)shape(p.s,X(p.x),Yp(p.y),r);
- cx.textAlign='left';
+ flushLab();
 }
-function lab(t,x,y,s,c){cx.fillStyle=c||COL.ink;cx.font=`600 ${s}px Inter,system-ui,sans-serif`;cx.textBaseline='top';cx.fillText(t,x,y);}
+let LB=[];function lab(t,x,y,s,c){LB.push([t,x,y,s,c]);}
+function flushLab(){for(const [t,x,y,s,c] of LB){cx.font=`600 ${s}px Inter,system-ui,sans-serif`;cx.textBaseline='top';cx.textAlign='center';const w=cx.measureText(t).width;cx.globalAlpha=.88;cx.fillStyle=COL.card;rr(x-w/2-5,y-2,w+10,s+5,6);cx.fill();cx.globalAlpha=1;cx.fillStyle=c||COL.ink;cx.fillText(t,x,y);}LB=[];cx.textAlign='left';}
 
 /* ---------- side panel ---------- */
-function counts(){const m=MODES[mode];let h=`<tr><th></th><th>${L=='es'?'Fuera':'Outside'}</th><th>${L=='es'?'Dentro':'Inside'}</th><th>${L=='es'?'Netos hacia dentro':'Net inward'}</th></tr>`;
- for(const s in m.sp){let o=0,i=0;for(const p of P)if(p.s==s){const side=p.st=='mv'||p.st=='b'||p.st=='to'?p.side:p.side;side=='o'?o++:i++;}
-  const net=EV[s].in-EV[s].out;h+=`<tr><td>${SP[s][L]}</td><td>${o}</td><td>${i}</td><td>${net>0?'+':''}${net}</td></tr>`;}
+function counts(){const m=MODES[mode],es=L=='es';
+ let h=`<div class="gr h"><span></span><span>${es?'Fuera':'Outside'}</span><span>${es?'Dentro':'Inside'}</span><span style="text-align:right">${es?'Neto ↓':'Net ↓'}</span></div>`;
+ for(const s in m.sp){let o=0,i=0;for(const p of P)if(p.s==s)p.side=='o'?o++:i++;const t=o+i||1,net=EV[s].in-EV[s].out;
+  h+=`<div class="gr"><span class="gn"><svg viewBox="0 0 14 14" aria-hidden="true">${svgShape(s,7,7,4.5)}</svg>${SP[s][L]}</span><span class="gb"><i style="width:${o/t*100}%"></i><b>${o}</b></span><span class="gb"><i style="width:${i/t*100}%"></i><b>${i}</b></span><span class="gnet">${net>0?'+':''}${net}</span></div>`;}
  $('counts').innerHTML=h;
  const hasPump=TR.some(t=>t.t=='pump');
  $('events').innerHTML=hasPump?(L=='es'?`Ciclos de bomba completados: <span class="mono">${cyc}</span> · ATP gastados: <span class="mono">${atpUsed}</span>`:`Pump cycles completed: <span class="mono">${cyc}</span> · ATP used: <span class="mono">${atpUsed}</span>`):'';}
@@ -550,39 +581,46 @@ function pStep(dir){
  else ps=(ps+5)%6;
  drawPump();return true;}
 function drawPump(blocked){
- const s=ps,o=[],W=420,cxp=210,mt=130,mb=210;
- o.push(`<rect x="0" y="0" width="${W}" height="${mt}" fill="var(--card)"/><rect x="0" y="${mb}" width="${W}" height="${340-mb}" fill="var(--soft)"/>`);
- o.push(`<rect x="0" y="${mt}" width="${W}" height="${mb-mt}" fill="var(--bone)" opacity=".55"/>`);
- o.push(`<text x="12" y="22" font-size="12" font-weight="600" fill="var(--mute)">${L=='es'?'EXTRACELULAR':'EXTRACELLULAR'}</text><text x="12" y="330" font-size="12" font-weight="600" fill="var(--mute)">${L=='es'?'CITOSOL':'CYTOSOL'}</text>`);
+ const s=ps,es=L=='es',o=[],W=420,mt=118,mb=212,cxp=210,oua=$('pOua').checked;
  const openIn=s==0||s==5,openOut=s==2||s==3,occ=s==1||s==4;
- // protein body: two halves
- const gap=openIn?'M180 105 L240 105 L232 175 L240 235 L180 235 L188 175Z':'';
- o.push(`<rect x="150" y="100" width="120" height="140" rx="22" fill="var(--mus)"/>`);
- if(openIn)o.push(`<path d="M190 240 L230 240 L218 165 L202 165Z" fill="var(--soft)"/>`);
- if(openOut)o.push(`<path d="M190 100 L230 100 L218 175 L202 175Z" fill="var(--card)"/>`);
- if(occ)o.push(`<ellipse cx="${cxp}" cy="170" rx="26" ry="22" fill="var(--soft)"/>`);
- o.push(`<text x="${cxp}" y="${s==1||s==2||s==3?262:94}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="JetBrains Mono, monospace">${['E1','E1-P','E2-P','E2-P','E2','E1'][s]}</text>`);
- // phosphate
- if(s>=1&&s<=3)o.push(`<circle cx="262" cy="222" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="262" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">P</text>`);
- const na=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="var(--mus)" stroke="var(--card)" stroke-width="1.5"/>`;
- const kk=(x,y)=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="var(--ink)"/>`;
- if(s==0)[[200,205],[220,205],[210,188]].forEach(([x,y])=>o.push(na(x,y)));
- if(s==1)[[198,172],[222,172],[210,158]].forEach(([x,y])=>o.push(na(x,y)));
- if(s==2)[[195,60],[225,48],[210,30]].forEach(([x,y])=>o.push(na(x,y)));
- if(s==3){[[90,50],[120,36],[100,70]].forEach(([x,y])=>o.push(na(x,y)));if(!(blocked||$('pOua').checked))[[200,132],[220,132]].forEach(([x,y])=>o.push(kk(x,y)));}
- if(s==4)[[200,170],[220,170]].forEach(([x,y])=>o.push(kk(x,y)));
- if(s==5)[[195,280],[225,292]].forEach(([x,y])=>o.push(kk(x,y)));
- if(s==1)o.push(`<text x="300" y="300" font-size="13" fill="var(--ten)" font-family="JetBrains Mono, monospace">ATP → ADP</text>`);
- if(s==4)o.push(`<text x="300" y="300" font-size="13" fill="var(--ten)" font-family="JetBrains Mono, monospace">Pᵢ ↓</text>`);
- if($('pOua').checked&&s==3){o.push(`<rect x="165" y="78" width="90" height="24" rx="12" fill="var(--mint)"/><text x="210" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#12142B">${L=='es'?'ouabaína':'ouabain'}</text>`);}
- // cycle dots
- for(let i=0;i<6;i++)o.push(`<circle cx="${330+i*14}" cy="22" r="5" fill="${i==s?'var(--mus)':'var(--line)'}"/>`);
+ o.push(`<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ten)"/></marker></defs>`);
+ o.push(`<rect width="${W}" height="${mt}" fill="var(--card)"/><rect y="${mb}" width="${W}" height="${340-mb}" fill="var(--soft)"/>`);
+ // bilayer: heads and tails
+ let bl='';for(let x=7;x<W;x+=14){bl+=`<line x1="${x}" y1="${mt+6}" x2="${x}" y2="${(mt+mb)/2-3}"/><line x1="${x}" y1="${mb-6}" x2="${x}" y2="${(mt+mb)/2+3}"/>`;}
+ o.push(`<g stroke="var(--bone)" stroke-width="2">${bl}</g><g fill="var(--bone)">`+Array.from({length:31},(_,i)=>`<circle cx="${7+i*14}" cy="${mt+5}" r="6"/><circle cx="${7+i*14}" cy="${mb-5}" r="6"/>`).join('')+`</g>`);
+ o.push(`<text x="12" y="22" font-size="12" font-weight="600" letter-spacing=".08em" fill="var(--mute)">${es?'EXTRACELULAR':'EXTRACELLULAR'}</text><text x="12" y="330" font-size="12" font-weight="600" letter-spacing=".08em" fill="var(--mute)">${es?'CITOSOL':'CYTOSOL'}</text>`);
+ // beta subunit (glycosylated, extracellular side)
+ o.push(`<rect x="262" y="96" width="24" height="70" rx="10" fill="var(--bone)" stroke="var(--mus)" stroke-width="1.5"/><text x="274" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ten)">β</text><path d="M274 96V80M274 84l-8-8M274 84l8-8" stroke="var(--mute)" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="266" cy="76" r="3" fill="var(--mute)"/><circle cx="282" cy="76" r="3" fill="var(--mute)"/>`);
+ // alpha subunit body with cytoplasmic domain
+ o.push(`<path d="M168 92H252Q262 92 262 102V214Q262 222 270 230Q280 240 270 256Q262 266 248 266H172Q158 266 150 256Q140 240 150 230Q158 222 158 214V102Q158 92 168 92Z" fill="var(--mus)"/>`);
+ o.push(`<text x="170" y="112" font-size="13" font-weight="700" fill="#fff">α</text>`);
+ if(openIn)o.push(`<path d="M192 266L228 266L218 172Q210 164 202 172Z" fill="var(--soft)"/>`);
+ if(openOut)o.push(`<path d="M190 92L230 92L219 186Q210 194 201 186Z" fill="var(--card)"/>`);
+ if(occ)o.push(`<ellipse cx="${cxp}" cy="172" rx="27" ry="23" fill="var(--soft)"/>`);
+ // phosphorylated aspartate
+ if(s>=1&&s<=3)o.push(`<circle cx="244" cy="246" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><text x="244" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">P</text>`);
+ const na=(x,y,op=1)=>`<circle cx="${x}" cy="${y}" r="8" fill="var(--mus)" stroke="#fff" stroke-width="1.5" opacity="${op}"/>`;
+ const kk=(x,y,op=1)=>`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="2" fill="var(--ink)" stroke="#fff" stroke-width="1.5" opacity="${op}"/>`;
+ const ar=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--ten)" stroke-width="2" fill="none" marker-end="url(#pa)"/>`;
+ const pill=(x,y,t,mono)=>`<g><rect x="${x-t.length*4-10}" y="${y-13}" width="${t.length*8+20}" height="24" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ten)" ${mono?'font-family="JetBrains Mono, monospace"':''}>${t}</text></g>`;
+ if(s==0){[[200,222],[220,222],[210,204]].forEach(([x,y])=>o.push(na(x,y)));o.push(ar(120,300,192,232),ar(300,300,228,232));o.push(`<text x="70" y="318" font-size="13" font-weight="600" fill="var(--ink)">3 Na⁺</text>`);}
+ if(s==1){[[198,176],[222,176],[210,160]].forEach(([x,y])=>o.push(na(x,y)));o.push(pill(96,250,'ATP',1),ar(124,250,228,248),pill(96,292,'ADP',1),ar(222,258,128,290));}
+ if(s==2){[[188,56],[214,44],[238,60]].forEach(([x,y])=>o.push(na(x,y)));o.push(ar(210,150,210,74));o.push(`<text x="250" y="48" font-size="13" font-weight="600" fill="var(--ink)">3 Na⁺ ${es?'fuera':'out'}</text>`);}
+ if(s==3){[[120,46],[146,34],[132,64]].forEach(([x,y])=>o.push(na(x,y,.45)));
+  if(oua){o.push(`<rect x="168" y="66" width="84" height="26" rx="13" fill="var(--mint)"/><text x="210" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#12142B">${es?'ouabaína':'ouabain'}</text>`,`<text x="300" y="56" font-size="12" font-weight="600" fill="var(--ink)">${es?'ciclo detenido':'cycle stopped'}</text>`);}
+  else{[[202,150],[220,150]].forEach(([x,y])=>o.push(kk(x,y)));o.push(ar(300,40,232,136));o.push(`<text x="306" y="40" font-size="13" font-weight="600" fill="var(--ink)">2 K⁺</text>`);}}
+ if(s==4){[[200,172],[220,172]].forEach(([x,y])=>o.push(kk(x,y)));o.push(pill(96,292,'Pᵢ',1),ar(232,252,120,286));}
+ if(s==5){[[196,296],[224,306]].forEach(([x,y])=>o.push(kk(x,y)));o.push(ar(210,232,210,282));o.push(`<text x="240" y="304" font-size="13" font-weight="600" fill="var(--ink)">2 K⁺ ${es?'dentro':'in'}</text>`);}
+ // conformation pill
+ const cf=['E1','E1-P','E2-P','E2-P','E2','E1'][s];
+ o.push(`<rect x="334" y="300" width="74" height="26" rx="13" fill="var(--mus)"/><text x="371" y="318" text-anchor="middle" font-size="13" font-weight="500" fill="#fff" font-family="JetBrains Mono, monospace">${cf}</text>`);
+ for(let i=0;i<6;i++)o.push(`<circle cx="${338+i*14}" cy="20" r="5" fill="${i==s?'var(--mus)':'var(--line)'}"/>`);
  $('psvg').innerHTML=o.join('');
- $('psvg').setAttribute('aria-label',PS[L][s][0]);
+ $('psvg').setAttribute('aria-label',(es?'Paso ':'Step ')+(s+1)+': '+PS[L][s][0]);
  $('steps').innerHTML=PS[L].map((p,i)=>`<li><button data-s="${i}" ${i==s?'aria-current="step"':''}><span class="mono">${i+1}</span>${p[0]}</button></li>`).join('');
- const bl=$('pOua').checked&&s==3;
- $('ptext').innerHTML=PS[L][s][1]+(bl?(L=='es'?' <b>Bloqueada:</b> con ouabaína o digoxina unida, la bomba no puede unir K⁺ ni seguir el ciclo.':' <b>Blocked:</b> with ouabain or digoxin bound, the pump cannot bind K⁺ or go on with the cycle.'):'');
- $('ptot').textContent=L=='es'?`${pTot.na} Na⁺ fuera · ${pTot.k} K⁺ dentro · ${pTot.atp} ATP · carga neta +${pTot.na-pTot.k} fuera`:`${pTot.na} Na⁺ out · ${pTot.k} K⁺ in · ${pTot.atp} ATP · net charge +${pTot.na-pTot.k} out`;
+ const bk=oua&&s==3;
+ $('ptext').innerHTML=PS[L][s][1]+(bk?(es?' <b>Bloqueada:</b> con ouabaína o digoxina unida, la bomba no puede unir K⁺ ni seguir el ciclo.':' <b>Blocked:</b> with ouabain or digoxin bound, the pump cannot bind K⁺ or go on with the cycle.'):'');
+ $('ptot').textContent=es?`${pTot.na} Na⁺ fuera · ${pTot.k} K⁺ dentro · ${pTot.atp} ATP · carga neta +${pTot.na-pTot.k} fuera`:`${pTot.na} Na⁺ out · ${pTot.k} K⁺ in · ${pTot.atp} ATP · net charge +${pTot.na-pTot.k} out`;
 }
 $('pNext').onclick=()=>pStep(1);$('pPrev').onclick=()=>pStep(-1);
 $('pOua').onchange=()=>drawPump();
@@ -613,8 +651,9 @@ function drawV(){
  const EK=nernst(1,Ko,140),ENa=nernst(1,142,Nai);
  $('vsvg').setAttribute('aria-label',(es?'Potenciales de equilibrio: ':'Equilibrium potentials: ')+`E_K ${fmt(EK)} mV, E_Na ${fmt(ENa)} mV`);
  let n='';
- if(Ko<3.5)n=es?`Hipopotasemia: E<sub>K</sub> se hace más negativo (${fmt(EK)} mV). La célula se hiperpolariza y le cuesta más excitarse. En el corazón, además, aumenta la toxicidad de la digoxina.`:`Hypokalaemia: E<sub>K</sub> becomes more negative (${fmt(EK)} mV). The cell hyperpolarises and is harder to excite. In the heart it also makes digoxin more toxic.`;
+ if(Ko<3.5)n=es?`Hipopotasemia: E<sub>K</sub> se hace más negativo (${fmt(EK)} mV). Según Nernst, la célula se hiperpolariza: en el músculo esquelético causa debilidad. En el corazón favorece las arritmias y aumenta la toxicidad de la digoxina.`:`Hypokalaemia: E<sub>K</sub> becomes more negative (${fmt(EK)} mV). By Nernst, the cell hyperpolarises: in skeletal muscle this causes weakness. In the heart it favours arrhythmias and makes digoxin more toxic.`;
  else if(Ko>5.5)n=es?`Hiperpotasemia: E<sub>K</sub> sube a ${fmt(EK)} mV y el reposo se despolariza. Al principio la célula es más excitable; si sigue, los canales de Na⁺ se inactivan. Es una urgencia cardíaca.`:`Hyperkalaemia: E<sub>K</sub> rises to ${fmt(EK)} mV and the resting potential depolarises. At first the cell is more excitable; if it goes on, Na⁺ channels inactivate. It is a cardiac emergency.`;
+ else if(Ko>5.0)n=es?`K⁺ en el límite alto (5,0–5,5 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV: el reposo empieza a ser menos negativo.`:`K⁺ at the upper limit (5.0–5.5 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV: the resting potential starts to become less negative.`;
  else n=es?`K⁺ normal (3,5–5,0 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV, cerca del potencial de reposo.`:`Normal K⁺ (3.5–5.0 mEq/L). E<sub>K</sub> = ${fmt(EK)} mV, close to the resting potential.`;
  if(Nai>20)n+=es?` Con el Na⁺ dentro en ${fmt(Nai)} mEq/L (bomba frenada), E<sub>Na</sub> baja a ${fmt(ENa)} mV: el gradiente que mueve SGLT1 y NCX es menor.`:` With intracellular Na⁺ at ${fmt(Nai)} mEq/L (pump slowed), E<sub>Na</sub> drops to ${fmt(ENa)} mV: the gradient that drives SGLT1 and NCX is smaller.`;
  $('gnote').innerHTML=n;
@@ -624,43 +663,55 @@ function drawV(){
 /* ---------- scenarios ---------- */
 let sc='norm';
 const SC={es:{
- norm:['Normal','La bomba gasta ATP sin parar para mantener poco Na⁺ y mucho K⁺ dentro. En muchas células se lleva una parte importante del ATP en reposo (en las neuronas, todavía más).','El volumen celular es estable: la bomba saca más cargas osmóticas de las que mete (3 frente a 2) y compensa la tendencia a hincharse.'],
+ norm:['Normal','La bomba gasta ATP sin parar para mantener poco Na⁺ y mucho K⁺ dentro. En muchas células se lleva una parte importante del ATP en reposo (en las neuronas, todavía más).','El volumen celular es estable: las proteínas y otros aniones que no pueden salir atraen agua (efecto Donnan). La bomba saca más partículas de las que mete (3 frente a 2) y compensa esa tendencia a hincharse (Guyton y Hall).'],
  isch:['Isquemia (sin ATP)','Sin oxígeno no hay fosforilación oxidativa y el ATP cae. La bomba se para: entra Na⁺ y agua, sale K⁺, y la membrana se despolariza. El NCX deja de sacar Ca²⁺ y el Ca²⁺ sube.','La tumefacción celular es el primer signo, reversible, de lesión celular (Robbins). En el cerebro es el edema citotóxico del ictus. El K⁺ que sale contribuye a la hiperpotasemia de la isquemia y la necrosis.'],
  dig:['Digoxina (dosis terapéutica)','La digoxina inhibe parcialmente la bomba del miocardiocito. Sube un poco el Na⁺ dentro, el NCX saca menos Ca²⁺ y el retículo sarcoplásmico guarda más: cada latido es más fuerte.','Efecto inotrópico positivo en la insuficiencia cardíaca. También aumenta el tono vagal y enlentece la conducción AV, útil en la fibrilación auricular.'],
  digK:['Digoxina e hipopotasemia','El K⁺ extracelular compite con la digoxina por el mismo sitio de la bomba. Con poco K⁺ se une más digoxina: más inhibición, sobrecarga de Ca²⁺ y posdespolarizaciones tardías.','Riesgo de arritmias por toxicidad digitálica (por ejemplo, con diuréticos que bajan el K⁺). En la intoxicación aguda grave, en cambio, aparece hiperpotasemia porque la bomba bloqueada no mete K⁺ en las células.'],
  ins:['Insulina o agonista β₂','La insulina y los agonistas β₂ (salbutamol) estimulan la bomba: entra K⁺ en las células y baja el K⁺ del plasma.','Por eso se usan en la hiperpotasemia (insulina con glucosa, salbutamol nebulizado): desplazan K⁺ dentro de las células mientras se elimina por otras vías. La insulina en la cetoacidosis puede causar hipopotasemia.']},
  en:{
- norm:['Normal','The pump spends ATP nonstop to keep little Na⁺ and lots of K⁺ inside. In many cells it takes a sizeable share of resting ATP (in neurons, even more).','Cell volume stays steady: the pump moves out more osmotic particles than it brings in (3 against 2), which offsets the tendency to swell.'],
+ norm:['Normal','The pump spends ATP nonstop to keep little Na⁺ and lots of K⁺ inside. In many cells it takes a sizeable share of resting ATP (in neurons, even more).','Cell volume stays steady: proteins and other anions that cannot leave pull water in (Donnan effect). The pump moves out more particles than it brings in (3 against 2) and offsets that tendency to swell (Guyton and Hall).'],
  isch:['Ischaemia (no ATP)','Without oxygen there is no oxidative phosphorylation and ATP falls. The pump stops: Na⁺ and water enter, K⁺ leaves, and the membrane depolarises. NCX stops clearing Ca²⁺ and Ca²⁺ rises.','Cell swelling is the first, reversible sign of cell injury (Robbins). In the brain it is the cytotoxic oedema of stroke. The K⁺ that leaks out adds to the hyperkalaemia of ischaemia and necrosis.'],
  dig:['Digoxin (therapeutic dose)','Digoxin partly inhibits the pump in heart muscle cells. Intracellular Na⁺ rises a little, NCX clears less Ca²⁺, and the sarcoplasmic reticulum stores more: each beat is stronger.','Positive inotropic effect in heart failure. It also raises vagal tone and slows AV conduction, useful in atrial fibrillation.'],
  digK:['Digoxin and hypokalaemia','Extracellular K⁺ competes with digoxin for the same site on the pump. With little K⁺, more digoxin binds: more inhibition, Ca²⁺ overload and delayed afterdepolarisations.','Risk of arrhythmias from digoxin toxicity (for example with diuretics that lower K⁺). In severe acute poisoning, by contrast, hyperkalaemia appears because the blocked pump cannot move K⁺ into cells.'],
  ins:['Insulin or β₂ agonist','Insulin and β₂ agonists (salbutamol) stimulate the pump: K⁺ moves into cells and plasma K⁺ falls.','That is why they are used in hyperkalaemia (insulin with glucose, nebulised salbutamol): they shift K⁺ into cells while it is removed by other routes. Insulin in ketoacidosis can cause hypokalaemia.']}};
 // tiles: Na_i, K_i, Ca_i, volume, plasma K, pump activity
 const SV={norm:['=','=','=','=','=','100 %',1],isch:['↑↑','↓','↑↑','↑','↑','0 %',1.22],dig:['↑','≈','↑','=','=','↓',1.03],digK:['↑↑','↓','↑↑','≈','↓','↓↓',1.06],ins:['↓','↑','=','=','↓','↑',1]};
-const TL={es:['Na⁺ dentro','K⁺ dentro','Ca²⁺ dentro','Volumen celular','K⁺ en plasma','Actividad de la bomba'],en:['Na⁺ inside','K⁺ inside','Ca²⁺ inside','Cell volume','Plasma K⁺','Pump activity']};
+const TL={es:['Na⁺ dentro','K⁺ dentro','Ca²⁺ dentro','Volumen celular','K⁺ extracelular','Actividad de la bomba'],en:['Na⁺ inside','K⁺ inside','Ca²⁺ inside','Cell volume','Extracellular K⁺','Pump activity']};
+const VW={es:{'↑↑':'sube mucho','↑':'sube','↓':'baja','↓↓':'baja mucho','=':'sin cambio','≈':'casi igual'},en:{'↑↑':'rises a lot','↑':'rises','↓':'falls','↓↓':'falls a lot','=':'no change','≈':'about the same'}};
+// fixed grid of spots inside the cell, shuffled once, so ions never overlap
+function spots(c,rx,ry){const out=[];for(let y=c[1]-ry*.72;y<=c[1]+ry*.72;y+=22)for(let x=c[0]-rx*.8;x<=c[0]+rx*.8;x+=24){
+  if(((x-c[0])/(rx*.82))**2+((y-c[1])/(ry*.82))**2>1)continue;if(((x-c[0]-34)/52)**2+((y-c[1]-12)/40)**2<1)continue;out.push([x,y]);}
+ let r=7;for(let i=out.length-1;i>0;i--){r=(r*9301+49297)%233280;const j=Math.floor(r/233280*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 function drawCell(){
- const v=SV[sc],s=v[6];
+ const v=SV[sc],sz=v[6],es=L=='es';
  $('scen').innerHTML=Object.keys(SC.es).map(k=>`<button data-s="${k}" aria-pressed="${k==sc}">${SC[L][k][0]}</button>`).join('');
- $('tiles').innerHTML=TL[L].map((t,i)=>`<div class="tile"><b>${v[i]}</b><span>${t}</span></div>`).join('');
+ $('tiles').innerHTML=TL[L].map((t,i)=>{const val=v[i],w=VW[L][val];return `<div class="tile${val!='='&&val!='100 %'?' ch':''}"><b>${val}</b>${w?`<em>${w}</em>`:''}<span>${t}</span></div>`;}).join('');
  $('stext').innerHTML=SC[L][sc][1];$('sclin').innerHTML=SC[L][sc][2];
- const rx=130*s,ry=95*s,c=[200,165];let o='';
- o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="var(--soft)" stroke="var(--mus)" stroke-width="5"/>`;
- if(s>1.1)o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="130" ry="95" fill="none" stroke="var(--mute)" stroke-dasharray="5 5"/><text x="${c[0]}" y="${c[1]-ry-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${L=='es'?'volumen normal (línea discontinua)':'normal volume (dashed line)'}</text>`;
- o+=`<ellipse cx="${c[0]+30}" cy="${c[1]+10}" rx="34" ry="24" fill="var(--bone)"/>`;
- // pump on membrane
- const px=c[0]-rx*.72,py=c[1]-ry*.69;
- o+=`<rect x="${px-14}" y="${py-14}" width="28" height="28" rx="8" fill="var(--mus)" transform="rotate(-38 ${px} ${py})"/>`;
- const act=v[5];const blocked=sc=='isch';
- o+=`<text x="${px-20}" y="${py-24}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${L=='es'?'bomba':'pump'} ${blocked?'×':''}</text>`;
- // ions inside: count scaled
- const nNa={'=':3,'↑':5,'↑↑':8,'↓':2}[v[0]]||3,nCa={'=':1,'↑':3,'↑↑':5}[v[2]]||1,nK={'=':7,'≈':7,'↓':4,'↑':9}[v[1]]||7;
- const pts=(n,seed)=>Array.from({length:n},(_,i)=>{const a=(i*2.39996+seed),r=.25+.55*((i*37+seed*11)%10)/10;return [c[0]-30+Math.cos(a)*rx*r*.8,c[1]-10+Math.sin(a)*ry*r*.8];});
- pts(nNa,1).forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--mus)"/>`);
- pts(nK,2.2).forEach(([x,y])=>o+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="var(--ink)"/>`);
- pts(nCa,4.1).forEach(([x,y])=>o+=`<polygon points="${x},${y-7} ${x+6},${y} ${x},${y+7} ${x-6},${y}" fill="var(--ten)"/>`);
- o+=`<g font-size="12" fill="var(--mute)"><circle cx="20" cy="300" r="5" fill="var(--mus)"/><text x="30" y="304">Na⁺</text><rect x="72" y="295" width="10" height="10" fill="var(--ink)"/><text x="88" y="304">K⁺</text><polygon points="130,293 136,300 130,307 124,300" fill="var(--ten)"/><text x="142" y="304">Ca²⁺</text></g>`;
+ const c=[200,160],rx=128*sz,ry=92*sz;let o=`<defs><marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ten)"/></marker></defs>`;
+ if(sz>1.1)o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="128" ry="92" fill="none" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+ o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="var(--soft)" stroke="var(--mus)" stroke-width="6"/><ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx-6}" ry="${ry-6}" fill="none" stroke="var(--bone)" stroke-width="1.5"/>`;
+ o+=`<ellipse cx="${c[0]+34}" cy="${c[1]+12}" rx="40" ry="28" fill="var(--bone)"/><text x="${c[0]+34}" y="${c[1]+16}" text-anchor="middle" font-size="11" fill="var(--mute)">${es?'núcleo':'nucleus'}</text>`;
+ const nNa={'=':3,'↑':6,'↑↑':9,'↓':2}[v[0]],nK={'=':8,'≈':8,'↓':4,'↑':11}[v[1]],nCa={'=':1,'↑':3,'↑↑':6}[v[2]];
+ const sp=spots(c,rx,ry);let k=0;
+ for(let i=0;i<nNa;i++){const [x,y]=sp[k++];o+=`<circle cx="${x}" cy="${y}" r="6.5" fill="var(--mus)"/>`;}
+ for(let i=0;i<nK;i++){const [x,y]=sp[k++];o+=`<rect x="${x-5.5}" y="${y-5.5}" width="11" height="11" rx="1.5" fill="var(--ink)"/>`;}
+ for(let i=0;i<nCa;i++){const [x,y]=sp[k++];o+=`<polygon points="${x},${y-7.5} ${x+6.5},${y} ${x},${y+7.5} ${x-6.5},${y}" fill="var(--ten)"/>`;}
+ // pump on the membrane (upper left) and NCX (upper right)
+ const pa=-2.35,px=c[0]+rx*Math.cos(pa),py=c[1]+ry*Math.sin(pa),na=-.75,nx=c[0]+rx*Math.cos(na),ny=c[1]+ry*Math.sin(na);
+ o+=`<rect x="${px-15}" y="${py-15}" width="30" height="30" rx="9" fill="var(--mus)" stroke="var(--card)" stroke-width="2"/><text x="${px}" y="${py-24}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Na⁺/K⁺-ATPasa</text>`.replace('ATPasa',es?'ATPasa':'ATPase');
+ o+=`<rect x="${nx-12}" y="${ny-12}" width="24" height="24" rx="12" fill="var(--bone)" stroke="var(--mus)" stroke-width="2"/><text x="${nx+18}" y="${ny-14}" font-size="12" font-weight="600" fill="var(--ink)">NCX</text>`;
+ if(sc=='isch')o+=`<path d="M${px-8} ${py-8}l16 16M${px+8} ${py-8}l-16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+ if(sc=='dig'||sc=='digK')o+=`<rect x="${px-34}" y="${py+18}" width="68" height="20" rx="10" fill="var(--mint)"/><text x="${px}" y="${py+32}" text-anchor="middle" font-size="11" font-weight="600" fill="#12142B">${es?'digoxina':'digoxin'}</text>`;
+ if(sc=='ins')o+=`<text x="${px}" y="${py+5}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">+</text>`;
+ // arrows across the membrane for each scenario
+ const arr=(ang,inward,label,dx,dy)=>{const P=d=>[c[0]+(rx+d)*Math.cos(ang),c[1]+(ry+d)*Math.sin(ang)],[ox,oy]=P(34),[ix,iy]=P(6),[x1,y1,x2,y2]=inward?[ox,oy,ix,iy]:[ix,iy,ox,oy];
+  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--ten)" stroke-width="2.5" marker-end="url(#ca)"/><text x="${ox+dx}" y="${oy+dy}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ten)">${label}</text>`;};
+ if(sc=='isch')o+=arr(2.75,1,'Na⁺',-4,-10)+arr(-1.72,1,'H₂O',0,-6)+arr(-1.25,1,'H₂O',0,-6)+arr(.95,0,'K⁺',16,8);
+ if(sc=='dig'||sc=='digK')o+=arr(-.3,0,es?'menos Ca²⁺':'less Ca²⁺',-10,-14);
+ if(sc=='ins')o+=arr(2.7,1,'K⁺',-4,-10)+arr(.4,1,'K⁺',4,-10);
+ o+=`<g font-size="12" fill="var(--mute)"><circle cx="20" cy="306" r="5.5" fill="var(--mus)"/><text x="31" y="310">Na⁺</text><rect x="72" y="300" width="11" height="11" rx="1.5" fill="var(--ink)"/><text x="89" y="310">K⁺</text><polygon points="132,298 138,305 132,312 126,305" fill="var(--ten)"/><text x="144" y="310">Ca²⁺</text>${sz>1.1?`<line x1="200" y1="305" x2="222" y2="305" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="228" y="310">${es?'volumen normal':'normal volume'}</text>`:''}</g>`;
  $('csvg').innerHTML=o;
- $('csvg').setAttribute('aria-label',SC[L][sc][0]+'. '+TL[L].map((t,i)=>t+' '+v[i]).join(', '));
+ $('csvg').setAttribute('aria-label',SC[L][sc][0]+'. '+TL[L].map((t,i)=>t+': '+(VW[L][v[i]]||v[i])).join(', '));
 }
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc=b.dataset.s;drawCell();});
 
@@ -681,10 +732,12 @@ const Q={es:[
  ['A patient on digoxin starts a diuretic that lowers K⁺. What do you expect?',['Less digoxin effect','Higher risk of digoxin toxicity','No change','Hyperkalaemia'],1,'Extracellular K⁺ competes with digoxin for the pump. In hypokalaemia more digoxin binds and the risk of arrhythmias rises.'],
  ['What is the first, reversible change in a hypoxic cell?',['Membrane rupture','Cell swelling from Na⁺/K⁺ pump failure','Karyolysis','Calcification'],1,'Without ATP the pump stops, Na⁺ and water enter and the cell swells. If oxygen returns in time, it is reversible.'],
  ['In severe hyperkalaemia you give insulin with glucose. What does the insulin do?',['Removes K⁺ in the urine','Stimulates the Na⁺/K⁺ pump and moves K⁺ into cells','Stabilises the heart muscle membrane','Blocks K⁺ channels'],1,'It shifts K⁺ into cells. The glucose prevents hypoglycaemia. Intravenous calcium is what stabilises the heart muscle membrane.']]};
-function quiz(){$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
+let qOk=0,qDone=0;
+function score(){$('score').textContent=(L=='es'?'Aciertos: ':'Correct: ')+qOk+' / '+qDone+(qDone==Q[L].length?(L=='es'?' · completado':' · done'):'');}
+function quiz(){qOk=0;qDone=0;score();$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),q=Q[L][+d.dataset.q];
  d.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok');});
- if(+b.dataset.a!=q[2])b.classList.add('no');d.querySelector('.ex').hidden=false;});
+ qDone++;if(+b.dataset.a!=q[2])b.classList.add('no');else qOk++;score();d.querySelector('.ex').hidden=false;});
 
 /* ---------- language ---------- */
 function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dataset.l=l;
