@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circulación coronaria y territorios · Simulario</title>
+<meta name="description" content="Ocluye una arteria coronaria y mira qué segmentos del ventrículo izquierdo, qué derivaciones del ECG y qué estructuras se afectan. Estenosis, reserva coronaria y FFR.">
+<link rel="alternate" hreflang="es" href="https://simulario.es/circulacion-coronaria/">
+<link rel="alternate" hreflang="en" href="https://simulario.es/en/coronary-circulation/">
+<link rel="alternate" hreflang="x-default" href="https://simulario.es/circulacion-coronaria/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Simulario: clear, curious, a classmate who explains well (brand guidelines v1.2).
+   IDEA: a catheter lab bench: close one coronary and see the muscle, the ECG and the conduction system it feeds.
+   PICTURE: coronary tree on the heart, AHA 17-segment polar map and a 12-lead ECG that respond together.
+   COLOUR and TYPE: Surface ground, Indigo primary, Night ink, one Mint accent per view; red only for errors. Space Grotesk + Inter + JetBrains Mono for live values.
+   LAYOUT: occlusion bench, then stenosis and flow reserve, systole vs diastole, what to notice, clinical links, self-test. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F6FB,#12142B);--card:light-dark(#ffffff,#1B1E3D);--ink:light-dark(#12142B,#F5F6FB);--mute:light-dark(#5A5F7A,#A9ADC8);--line:light-dark(#E1E3EE,#2C3058);--ten:light-dark(#3127B8,#B9B3FF);--soft:light-dark(#ECEAFE,#2A2C5A);--myo:light-dark(#F0EEFB,#24274B);--myo2:light-dark(#E4E1F7,#2E3260);
+ --lad:light-dark(#4B3FE0,#9A92FF);--lcx:light-dark(#5A5F7A,#C9CCE0);--rca:light-dark(#12142B,#F5F6FB);--onrca:light-dark(#ffffff,#12142B);--onlcx:light-dark(#ffffff,#12142B);--onlad:light-dark(#ffffff,#12142B);
+ --mint:#3DDCB0;--mintsoft:light-dark(#DDF8EF,#1F4A44);--warn:light-dark(#9A5B00,#F2B25C);--danger:#C42B3B;--indigo:#4B3FE0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:500}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 1px 3px rgba(18,20,43,.06)}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.chips button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips button[aria-pressed=true]{border-color:var(--ten);box-shadow:inset 4px 0 0 var(--ten);background:var(--soft)}
+.chips button small{display:block;color:var(--mute);font-size:12px}
+.note{font-size:15px;color:var(--ink);border-left:3px solid var(--ten);padding:4px 0 4px 12px;margin:14px 0 0}
+.fine{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.03em}.brand svg{width:29px;height:29px}.brand small{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 16px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--indigo);color:#fff}
+</style>
+<header>
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#4B3FE0"/><path d="M20 63L50 49L80 63L50 77Z" fill="#fff" opacity=".35"/><path d="M20 50L50 36L80 50L50 64Z" fill="#fff" opacity=".6"/><path d="M20 37L50 23L80 37L50 51Z" fill="#3DDCB0"/><path d="M31 37H42L45.5 31L50 44L53.5 33L56 37H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Simulario<small lang="es">Anatomía de aparatos y sistemas</small><small lang="en">Systems anatomy</small></div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<!-- 1 · Occlusion bench -->
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.heart svg{width:100%;height:auto;display:block}
+.heart .hit{stroke:transparent;stroke-width:18;fill:none;cursor:pointer;pointer-events:stroke}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:4px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
+.out{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,32px);margin-top:clamp(16px,3vw,32px)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.read div{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.read b{display:block;font:500 clamp(18px,2.2vw,24px)/1.3 "JetBrains Mono",monospace;white-space:nowrap}
+.read span{font-size:13px;color:var(--mute)}
+.bull svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ecg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ecg .ld{border:1px solid var(--line);border-radius:8px;padding:2px 4px 0;background:var(--bg)}
+.ecg .ld.up{border-color:var(--lad);background:var(--soft)}
+.ecg .ld.dn{border-color:var(--lcx)}
+.ecg .ld b{font:600 12px/16px Inter,sans-serif;display:flex;justify-content:space-between}
+.ecg .ld b em{font:500 11px/16px "JetBrains Mono",monospace;font-style:normal;color:var(--ten)}
+.ecg svg{width:100%;height:auto;display:block}
+.ecg.extra{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;max-width:50%}
+ul.flags{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ul.flags li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;background:var(--bg)}
+ul.flags li.on{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+ul.flags li b{color:var(--warn)}
+@media(max-width:900px){.bench,.out{grid-template-columns:1fr}}
+@media(max-width:420px){.chips{grid-template-columns:1fr}.ecg{gap:4px}.ecg .ld{padding:2px 2px 0}.ecg .ld b{font-size:11px}.ecg .ld b em{font-size:10px}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 lang="es">Ocluye una coronaria y mira qué se apaga</h1><h1 lang="en">Block a coronary artery and see what goes dark</h1>
+  <p class="lead" lang="es">Toca una arteria del dibujo o elige una de la lista. Verás los segmentos del ventrículo izquierdo que pierden riego, las derivaciones del ECG que cambian y las estructuras en riesgo. Cambia la dominancia y repite.</p>
+  <p class="lead" lang="en">Tap an artery on the drawing or pick one from the list. You will see which left-ventricular segments lose their supply, which ECG leads change and which structures are at risk. Change the dominance and try again.</p>
+  <div class="bench">
+    <div class="card heart">
+      <svg id="heart" viewBox="0 0 420 440" role="img" aria-labelledby="heartT"><title id="heartT">Árbol coronario, vista anterior</title></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div>
+      <p class="lab" lang="es">Dominancia</p><p class="lab" lang="en">Dominance</p>
+      <div class="seg" id="dom" role="group" aria-label="Dominancia / Dominance"></div>
+      <p class="fine" id="domNote" style="margin:8px 0 18px"></p>
+      <p class="lab" lang="es">Punto de oclusión</p><p class="lab" lang="en">Occlusion site</p>
+      <div class="chips" id="sites" role="group" aria-label="Oclusión / Occlusion"></div>
+      <p class="note" id="siteNote" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="out">
+    <div class="card bull">
+      <h3 lang="es">Mapa polar del VI (17 segmentos)</h3><h3 lang="en">LV polar map (17 segments)</h3>
+      <svg id="bull" viewBox="0 0 340 340" role="img" aria-labelledby="bullT"><title id="bullT">Mapa polar</title></svg>
+      <div class="legend" id="bullLeg"></div>
+      <div class="read">
+        <div style="background:var(--mintsoft);border-color:var(--mint)"><b id="rSeg">—</b><span lang="es">segmentos sin riego</span><span lang="en">segments without supply</span></div>
+        <div><b id="rVar">—</b><span lang="es">segmentos variables</span><span lang="en">variable segments</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 lang="es">ECG de 12 derivaciones</h3><h3 lang="en">12-lead ECG</h3>
+      <div class="ecg" id="ecg"></div>
+      <p class="fine" style="margin:10px 0 2px" lang="es">Derivaciones adicionales</p><p class="fine" style="margin:10px 0 2px" lang="en">Extra leads</p>
+      <div class="ecg extra" id="ecgx"></div>
+      <ul class="flags" id="flags" aria-live="polite"></ul>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px" lang="es">Territorios según el modelo de 17 segmentos de la AHA (Cerqueira, 2002). La anatomía real varía de una persona a otra; los segmentos «variables» reciben ramas de más de una arteria. ECG esquemático: solo muestra la dirección del segmento ST.</p>
+  <p class="fine" style="margin-top:16px" lang="en">Territories follow the AHA 17-segment model (Cerqueira, 2002). Real anatomy varies between people; "variable" segments receive branches from more than one artery. Schematic ECG: it only shows the direction of the ST segment.</p>
+</div></section>
+
+<!-- 2 · Stenosis and flow reserve -->
+<style>
+.sten{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.ctl label{display:block;font-weight:600;margin:14px 0 4px}
+.ctl output{float:right;font:500 14px/20px "JetBrains Mono",monospace;color:var(--ten)}
+input[type=range]{width:100%;height:44px;accent-color:var(--indigo)}
+.plot svg{width:100%;height:auto;display:block}
+.state{margin-top:14px;border-radius:12px;padding:10px 12px;border:1px solid var(--line);font-size:15px}
+.state.isq{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.state b{font-weight:600}
+.state.isq b{color:var(--warn)}
+@media(max-width:900px){.sten{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 lang="es">Estenosis, reserva coronaria y FFR</h2><h2 lang="en">Stenosis, coronary flow reserve and FFR</h2>
+  <p class="lead" lang="es">En reposo, las arteriolas se dilatan y compensan casi cualquier estenosis. El problema aparece cuando el corazón pide más: la reserva ya está gastada. Sube la estenosis y la demanda y busca el punto donde empieza la isquemia.</p>
+  <p class="lead" lang="en">At rest the arterioles dilate and make up for almost any stenosis. The trouble starts when the heart asks for more: the reserve is already spent. Raise the stenosis and the demand and find the point where ischaemia begins.</p>
+  <div class="sten">
+    <div class="plot">
+      <svg id="flow" viewBox="0 0 640 380" role="img" aria-labelledby="flowT"><title id="flowT">Flujo frente a estenosis</title></svg>
+      <div class="legend" id="flowLeg"></div>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="presets" role="group" aria-label="Casos / Cases"></div>
+      <label for="st"><span lang="es">Estenosis (diámetro)</span><span lang="en">Stenosis (diameter)</span><output id="oSt"></output></label>
+      <input type="range" id="st" min="0" max="95" value="0">
+      <label for="dm"><span lang="es">Demanda de O₂ (× reposo)</span><span lang="en">O₂ demand (× rest)</span><output id="oDm"></output></label>
+      <input type="range" id="dm" min="1" max="4" step="0.1" value="1">
+      <label for="pa"><span lang="es">Presión aórtica media</span><span lang="en">Mean aortic pressure</span><output id="oPa"></output></label>
+      <input type="range" id="pa" min="60" max="130" value="93">
+      <div class="read">
+        <div><b id="rQ"></b><span lang="es">flujo actual (× reposo)</span><span lang="en">current flow (× rest)</span></div>
+        <div><b id="rQm"></b><span lang="es">flujo máximo posible</span><span lang="en">maximum possible flow</span></div>
+        <div><b id="rFFR"></b><span lang="es">FFR (Pd/Pa en hiperemia)</span><span lang="en">FFR (Pd/Pa at hyperaemia)</span></div>
+        <div><b id="rPd"></b><span lang="es">presión distal ahora</span><span lang="en">distal pressure now</span></div>
+      </div>
+      <div class="state" id="state" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px" lang="es">Modelo de una lesión focal ideal: la caída de presión en la estenosis es ΔP = f·Q + s·Q² (pérdidas viscosas y por separación del flujo, Gould 1974) y la microcirculación puede dilatarse hasta multiplicar por 4 el flujo de reposo. Coeficientes ajustados para reproducir la curva clásica de Gould: el flujo máximo cae desde ≈50 % y el de reposo se mantiene hasta ≈85 %. En pacientes reales el % de estenosis predice mal la FFR; por eso se mide.</p>
+  <p class="fine" style="margin-top:16px" lang="en">Model of an ideal focal lesion: the pressure drop across the stenosis is ΔP = f·Q + s·Q² (viscous and flow-separation losses, Gould 1974) and the microcirculation can dilate to 4 times its resting flow. Coefficients tuned to reproduce Gould's classic curve: maximum flow falls from ≈50 % and resting flow holds until ≈85 %. In real patients the % stenosis predicts FFR poorly, which is why it is measured.</p>
+</div></section>
+
+<!-- 3 · Systole vs diastole -->
+<style>
+.dia{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:900px){.dia{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2 lang="es">El VI se riega en diástole</h2><h2 lang="en">The left ventricle fills its arteries in diastole</h2>
+  <p class="lead" lang="es">En sístole el miocardio comprime sus propias arterias, sobre todo las del subendocardio del VI. Casi todo el flujo de la coronaria izquierda entra en diástole. Sube la frecuencia cardíaca: la diástole se acorta mucho más que la sístole.</p>
+  <p class="lead" lang="en">In systole the myocardium squeezes its own arteries, above all in the left-ventricular subendocardium. Most left coronary flow enters in diastole. Raise the heart rate: diastole shortens far more than systole.</p>
+  <div class="dia">
+    <div class="card plot"><svg id="phase" viewBox="0 0 640 300" role="img" aria-labelledby="phaseT"><title id="phaseT">Flujo coronario fásico</title></svg><div class="legend" id="phaseLeg"></div></div>
+    <div class="ctl">
+      <label for="hr"><span lang="es">Frecuencia cardíaca</span><span lang="en">Heart rate</span><output id="oHr"></output></label>
+      <input type="range" id="hr" min="40" max="200" value="72">
+      <div class="read">
+        <div style="background:var(--mintsoft);border-color:var(--mint)"><b id="rDia"></b><span lang="es">de diástole por minuto</span><span lang="en">of diastole per minute</span></div>
+        <div><b id="rDiaB"></b><span lang="es">diástole por latido</span><span lang="en">diastole per beat</span></div>
+        <div><b id="rSysB"></b><span lang="es">sístole por latido</span><span lang="en">systole per beat</span></div>
+        <div><b id="rFr"></b><span lang="es">del ciclo en diástole</span><span lang="en">of the cycle in diastole</span></div>
+      </div>
+      <p class="note" lang="es">Por eso la taquicardia empeora la isquemia por dos lados: aumenta la demanda de O₂ y recorta el tiempo de perfusión. Los betabloqueantes alivian la angina haciendo lo contrario.</p>
+      <p class="note" lang="en">That is why tachycardia worsens ischaemia twice over: it raises O₂ demand and cuts perfusion time. Beta-blockers relieve angina by doing the opposite.</p>
+    </div>
+  </div>
+  <p class="fine" style="margin-top:16px" lang="es">Fracción sistólica interpolada entre 0,40 del ciclo a 72 lpm y 0,65 al triple de esa frecuencia (Guyton). Las curvas de flujo son un esquema cualitativo, en unidades relativas.</p>
+  <p class="fine" style="margin-top:16px" lang="en">Systolic fraction interpolated between 0.40 of the cycle at 72 bpm and 0.65 at three times that rate (Guyton). The flow traces are a qualitative sketch in relative units.</p>
+</div></section>
+
+<!-- 4 · What to notice + clinical links -->
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cg .card h3{font-size:17px}
+.cg .card p{margin:0;color:var(--mute);font-size:15px}
+ol.obs{margin:0 0 24px;padding-left:22px;max-width:80ch}ol.obs li{margin:6px 0}
+</style>
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 lang="es">Qué observar</h2><h2 lang="en">What to notice</h2>
+  <ol class="obs" lang="es">
+    <li>La dominancia la decide quién da la descendente posterior. Cambia a dominancia izquierda y ocluye la Cx proximal: la cara inferior se suma al infarto.</li>
+    <li>Ocluye la DA proximal y luego la DA media. Compara I y aVL: la pared lateral alta depende de la 1.ª diagonal.</li>
+    <li>Ocluye la CD proximal y la CD media. Solo la proximal afecta al ventrículo derecho y eleva el ST en V4R.</li>
+    <li>Prueba la Cx proximal: el ECG de 12 derivaciones puede engañar. El espejo está en V1–V3 y la elevación, en V7–V9.</li>
+    <li>En la gráfica de estenosis, deja la demanda en 1 y sube la estenosis: el flujo de reposo apenas cambia hasta ≈85 %. Ahora sube la demanda a 2,5.</li>
+    <li>Baja la presión aórtica con una estenosis del 70 %: la reserva disminuye aunque la lesión sea la misma.</li>
+  </ol>
+  <ol class="obs" lang="en">
+    <li>Dominance is decided by which artery gives the posterior descending branch. Switch to left dominance and block the proximal LCx: the inferior wall joins the infarct.</li>
+    <li>Block the proximal LAD, then the mid LAD. Compare I and aVL: the high lateral wall depends on the first diagonal.</li>
+    <li>Block the proximal RCA, then the mid RCA. Only the proximal one hits the right ventricle and raises the ST in V4R.</li>
+    <li>Try the proximal LCx: the 12-lead ECG can mislead. The mirror image is in V1–V3 and the elevation in V7–V9.</li>
+    <li>On the stenosis chart, keep demand at 1 and raise the stenosis: resting flow barely changes until ≈85 %. Now raise demand to 2.5.</li>
+    <li>Lower the aortic pressure with a 70 % stenosis: the reserve shrinks although the lesion is the same.</li>
+  </ol>
+  <h2 lang="es">Correlaciones clínicas</h2><h2 lang="en">Clinical links</h2>
+  <div class="cg" id="clin"></div>
+</div></section>
+
+<!-- 5 · Self-test -->
+<style>
+.q{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button.ok{border-color:var(--mint);background:var(--mintsoft)}
+.q button.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.q .ex{font-size:15px;color:var(--mute);margin-top:8px}
+footer{font-size:13px;color:var(--mute);padding:24px max(5vw,16px) 40px;border-top:1px solid var(--line)}
+</style>
+<section class="band"><div class="wrap" style="max-width:760px">
+  <h2 lang="es">Autoevaluación</h2><h2 lang="en">Self-test</h2>
+  <div id="quiz"></div>
+</div></section>
+<footer><div class="wrap">
+  <span lang="es">Fuentes: Moore, Dalley y Agur, <i>Anatomía con orientación clínica</i>; Guyton y Hall, <i>Tratado de fisiología médica</i>; Cerqueira et al., <i>Circulation</i> 2002 (modelo de 17 segmentos); Gould et al., <i>Am J Cardiol</i> 1974; Thygesen et al., Cuarta definición universal del infarto (2018); guías ESC de síndromes coronarios agudos (2023) y crónicos (2024). Modelo docente simplificado, no para uso clínico. Simulario · El futuro de aprender · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/02-anatomia-aparatos-sistemas/circulacion-coronaria" style="color:var(--ten)">Ver el código</a></span>
+  <span lang="en">Sources: Moore, Dalley &amp; Agur, <i>Clinically Oriented Anatomy</i>; Guyton &amp; Hall, <i>Textbook of Medical Physiology</i>; Cerqueira et al., <i>Circulation</i> 2002 (17-segment model); Gould et al., <i>Am J Cardiol</i> 1974; Thygesen et al., Fourth Universal Definition of Myocardial Infarction (2018); ESC guidelines on acute (2023) and chronic (2024) coronary syndromes. Simplified teaching model, not for clinical use. Simulario · The future of learning · <a href="https://github.com/ferasmed-dev/simulario-daily/tree/main/02-anatomia-aparatos-sistemas/circulacion-coronaria" style="color:var(--ten)">View the code</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='es',DOM='R',SITE='none';
+const tx=o=>o[L];
+const fmt=(x,d=0)=>x.toLocaleString(L,{maximumFractionDigits:d,minimumFractionDigits:d});
+
+/* ---------- Anatomy: vessel pieces on an anterior view (posterior vessels dashed) ---------- */
+const PIECES={
+ lm:{d:'M212 122 L246 138',t:'lad'},
+ ladP:{d:'M246 138 C246 160 245 172 245 190',t:'lad'},
+ ladM:{d:'M245 190 C245 225 248 255 254 285',t:'lad'},
+ ladD:{d:'M254 285 C262 330 274 370 282 408 C285 418 279 424 271 419',t:'lad'},
+ d1:{d:'M245 178 C268 192 292 205 318 226',t:'lad'},
+ d2:{d:'M250 258 C272 270 295 290 314 318',t:'lad'},
+ lcxP:{d:'M246 138 C275 138 305 148 326 168',t:'lcx'},
+ om1:{d:'M322 164 C338 195 346 228 342 264',t:'lcx'},
+ lcxD:{d:'M326 168 C352 205 346 262 320 292',t:'lcx',post:1},
+ lcxCrux:{d:'M320 292 C300 318 270 335 238 340',t:'lcx',post:1},
+ rcaP:{d:'M198 124 C175 135 150 160 130 190',t:'rca'},
+ san:{d:'M182 131 C172 120 160 108 148 96',t:'rca'},
+ rv:{d:'M152 158 C172 182 186 205 196 230',t:'rca'},
+ rcaM:{d:'M130 190 C105 225 95 260 110 300',t:'rca'},
+ am:{d:'M101 262 C130 300 165 330 200 352',t:'rca'},
+ rcaD:{d:'M110 300 C140 330 190 345 238 340',t:'rca',post:1},
+ pda:{d:'M238 340 C252 365 266 390 276 412',t:'pda',post:1}
+};
+const CLICK={lm:'lm',ladP:'ladP',ladM:'ladM',ladD:'ladD',d1:'d1',d2:'ladM',lcxP:'lcxP',om1:'om1',lcxD:'lcxP',lcxCrux:'lcxP',rcaP:'rcaP',san:'rcaP',rv:'rcaP',rcaM:'rcaM',am:'rcaM',rcaD:'rcaM',pda:'pda'};
+const MARK={lm:[229,130],ladP:[246,152],ladM:[245,204],ladD:[258,305],d1:[262,188],lcxP:[272,140],om1:[333,190],rcaP:[191,127],rcaM:[124,205],pda:[247,356]};
+const pdaOwner=()=>DOM==='L'?'lcx':'rca';
+function down(site){const P=pdaOwner();const R={
+ none:[],
+ lm:['lm','ladP','ladM','ladD','d1','d2','lcxP','om1','lcxD','lcxCrux'].concat(P==='lcx'?['pda']:[]),
+ ladP:['ladP','ladM','ladD','d1','d2'],ladM:['ladM','ladD','d2'],ladD:['ladD'],d1:['d1'],
+ lcxP:['lcxP','om1','lcxD','lcxCrux'].concat(P==='lcx'?['pda']:[]),om1:['om1'],
+ rcaP:['rcaP','san','rv','rcaM','am','rcaD'].concat(P==='rca'?['pda']:[]),
+ rcaM:['rcaM','am','rcaD'].concat(P==='rca'?['pda']:[]),pda:['pda']};return R[site];}
+
+/* ---------- Territories (AHA 17 segments, Cerqueira 2002) ---------- */
+const INF=[3,4,9,10,15];
+const LADT=[1,2,7,8,13,14,17],LCXT=[5,6,11,12,16];
+function owner(n){ // usual territory for the "none" view
+ if(LADT.includes(n))return 'lad';
+ if(INF.includes(n))return DOM==='L'?'lcx':'rca';
+ return 'lcx';}
+function terr(site){const uniq=a=>[...new Set(a)];let c=[],v=[];
+ const lcxC=LCXT.concat(DOM==='L'?INF:[]),lcxV=DOM==='C'?[4,10]:[];
+ const rcaC=DOM==='L'?[]:INF;
+ switch(site){
+  case 'lm':c=LADT.concat(lcxC);v=[6,12,16].concat(lcxV);break;
+  case 'ladP':c=LADT;v=[6,12,16];break;
+  case 'ladM':c=[7,8,13,14,17];v=[15,16];break;
+  case 'ladD':c=[13,14,17];v=[15,16];break;
+  case 'd1':c=[];v=[6,12];break;
+  case 'lcxP':c=lcxC;v=lcxV;break;
+  case 'om1':c=[11,12];v=[5,6,16];break;
+  case 'rcaP':case 'rcaM':c=rcaC;v=DOM==='L'?[]:[];break;
+  case 'pda':c=[3,4,9,10];v=[15];break;}
+ c=uniq(c);v=uniq(v).filter(x=>!c.includes(x));return {c,v};}
+
+/* ---------- ECG (ST direction only) ---------- */
+const LEADS=['I','aVR','V1','V4','II','aVL','V2','V5','III','aVF','V3','V6'];
+const XLEADS=['V4R','V7–V9'];
+function ecgOf(site){const R=DOM!=='L';let up=[],dn=[];
+ switch(site){
+  case 'lm':up=['aVR','V1'];dn=['I','II','aVF','V4','V5','V6'];break;
+  case 'ladP':up=['V1','V2','V3','V4','V5','V6','I','aVL'];dn=['II','III','aVF'];break;
+  case 'ladM':up=['V2','V3','V4','V5'];break;
+  case 'ladD':up=['V3','V4','V5','V6'];break;
+  case 'd1':up=['I','aVL','V2'];dn=['III','aVF'];break;
+  case 'lcxP':up=['I','aVL','V5','V6','V7–V9'].concat(R?[]:['II','III','aVF']);dn=['V1','V2','V3'];break;
+  case 'om1':up=['I','aVL','V5','V6'];break;
+  case 'rcaP':up=R?['II','III','aVF','V1','V4R']:['V1','V4R'];dn=R?['I','aVL']:[];break;
+  case 'rcaM':up=R?['II','III','aVF']:[];dn=R?['I','aVL']:[];break;
+  case 'pda':up=['II','III','aVF'];dn=['I','aVL'];break;}
+ return {up,dn};}
+
+/* ---------- Structures at risk ---------- */
+function flags(site){const f=[];const P=pdaOwner();
+ const avOwner=DOM==='L'?['lcxP','lm']:['rcaP','rcaM'];
+ const pmLoss=(P==='rca'?['rcaP','rcaM']:['lcxP','lm']).concat(['pda']);
+ if(site==='rcaP')f.push({es:'<b>Ventrículo derecho</b>: pierde sus ramas, que salen de la CD proximal. Infarto de VD.',en:'<b>Right ventricle</b>: loses its branches, which leave the proximal RCA. RV infarction.'});
+ if(site==='rcaP')f.push({es:'<b>Nodo sinusal</b>: en riesgo si su arteria nace de la CD (≈60 %). Bradicardia sinusal.',en:'<b>Sinoatrial node</b>: at risk when its artery arises from the RCA (≈60 %). Sinus bradycardia.'});
+ if(site==='lcxP'||site==='lm')f.push({es:'<b>Nodo sinusal</b>: en riesgo si su arteria nace de la Cx (≈40 %).',en:'<b>Sinoatrial node</b>: at risk when its artery arises from the LCx (≈40 %).'});
+ if(avOwner.includes(site))f.push({es:`<b>Nodo AV</b>: su arteria sale de la arteria dominante, en la cruz (${DOM==='L'?'aquí, la Cx':'aquí, la CD; así ocurre en ≈80 % de las personas'}). Bloqueo AV, a menudo transitorio.`,en:`<b>AV node</b>: its artery leaves the dominant artery at the crux (${DOM==='L'?'here, the LCx':'here, the RCA, as in ≈80 % of people'}). AV block, often transient.`});
+ if(site==='ladP'||site==='lm')f.push({es:'<b>Rama derecha y fascículo anterior izquierdo</b>: los riegan las septales de la DA. Riesgo de BRD o HBAI.',en:'<b>Right bundle branch and left anterior fascicle</b>: fed by the LAD septal branches. Risk of RBBB or LAFB.'});
+ if(pmLoss.includes(site))f.push({es:'<b>Músculo papilar posteromedial</b>: irrigación única, por la descendente posterior. Riesgo de rotura e insuficiencia mitral aguda.',en:'<b>Posteromedial papillary muscle</b>: single supply, from the posterior descending artery. Risk of rupture and acute mitral regurgitation.'});
+ if(site==='lm')f.push({es:'<b>Músculo papilar anterolateral</b>: tiene doble riego (DA y Cx); aquí se pierden los dos.',en:'<b>Anterolateral papillary muscle</b>: it has a dual supply (LAD and LCx); here both are lost.'});
+ return f;}
+
+/* ---------- Text ---------- */
+const SITES=[
+ ['none',{es:'Ninguna',en:'None'},{es:'ver territorios',en:'show territories'}],
+ ['lm',{es:'Tronco común',en:'Left main'},{es:'TCI',en:'LMCA'}],
+ ['ladP',{es:'DA proximal',en:'Proximal LAD'},{es:'antes de D1 y la 1.ª septal',en:'before D1 and the 1st septal'}],
+ ['ladM',{es:'DA media',en:'Mid LAD'},{es:'tras D1',en:'after D1'}],
+ ['ladD',{es:'DA distal',en:'Distal LAD'},{es:'cerca del ápex',en:'near the apex'}],
+ ['d1',{es:'1.ª diagonal',en:'First diagonal'},{es:'D1',en:'D1'}],
+ ['lcxP',{es:'Cx proximal',en:'Proximal LCx'},{es:'circunfleja',en:'circumflex'}],
+ ['om1',{es:'1.ª obtusa marginal',en:'First obtuse marginal'},{es:'OM1',en:'OM1'}],
+ ['rcaP',{es:'CD proximal',en:'Proximal RCA'},{es:'antes de las ramas del VD',en:'before the RV branches'}],
+ ['rcaM',{es:'CD media',en:'Mid RCA'},{es:'tras las ramas del VD',en:'after the RV branches'}],
+ ['pda',{es:'Descendente posterior',en:'Posterior descending'},{es:'DP',en:'PDA'}]];
+const NOTE={
+ none:{es:'Elige una arteria. Sin oclusión, el mapa polar muestra el territorio habitual de cada arteria.',en:'Pick an artery. With no occlusion, the polar map shows the usual territory of each artery.'},
+ lm:{es:'Tronco común: se pierden la DA y la Cx a la vez. Isquemia masiva del VI y shock cardiogénico frecuente. ECG de isquemia subendocárdica difusa: ST↑ en aVR (y V1) con ST↓ en muchas derivaciones.',en:'Left main: the LAD and the LCx are lost together. Massive LV ischaemia, often cardiogenic shock. ECG of diffuse subendocardial ischaemia: ST↑ in aVR (and V1) with ST↓ in many leads.'},
+ ladP:{es:'DA proximal: infarto anterior extenso (cara anterior, septo y ápex). Es la lesión que más miocardio pone en riesgo después del tronco.',en:'Proximal LAD: extensive anterior infarction (anterior wall, septum and apex). After the left main, this lesion puts the most myocardium at risk.'},
+ ladM:{es:'DA media, tras la 1.ª diagonal: infarto anterior y apical sin pared lateral alta. ST↑ en V2–V5, con I y aVL normales.',en:'Mid LAD, after the first diagonal: anterior and apical infarction sparing the high lateral wall. ST↑ in V2–V5, with I and aVL normal.'},
+ ladD:{es:'DA distal: infarto apical pequeño. Si la DA rodea el ápex, también alcanza la cara inferior apical.',en:'Distal LAD: small apical infarction. If the LAD wraps around the apex, it also reaches the apical inferior wall.'},
+ d1:{es:'1.ª diagonal: infarto lateral alto. ST↑ en I, aVL y V2 con ST↓ en III. Esos segmentos también reciben ramas de la Cx, por eso salen como variables.',en:'First diagonal: high lateral infarction. ST↑ in I, aVL and V2 with ST↓ in III. Those segments also get LCx branches, so they show as variable.'},
+ lcxP:{es:'Cx proximal: infarto lateral y posterolateral. El ECG puede parecer casi normal; busca ST↓ en V1–V3 (imagen en espejo) y ST↑ en V7–V9.',en:'Proximal LCx: lateral and posterolateral infarction. The ECG can look almost normal; look for ST↓ in V1–V3 (mirror image) and ST↑ in V7–V9.'},
+ om1:{es:'1.ª obtusa marginal: infarto lateral limitado. Cambios discretos en I, aVL, V5 y V6.',en:'First obtuse marginal: limited lateral infarction. Subtle changes in I, aVL, V5 and V6.'},
+ rcaP:{es:'CD proximal: infarto inferior con extensión al ventrículo derecho. Hipotensión, ingurgitación yugular y pulmones limpios. Evita nitratos y diuréticos; suele necesitar volumen.',en:'Proximal RCA: inferior infarction extending to the right ventricle. Hypotension, raised JVP and clear lungs. Avoid nitrates and diuretics; it usually needs fluid.'},
+ rcaM:{es:'CD media: infarto inferior sin afectar al VD. ST↑ en II, III y aVF, mayor en III que en II, con espejo en I y aVL.',en:'Mid RCA: inferior infarction sparing the RV. ST↑ in II, III and aVF, larger in III than II, mirrored in I and aVL.'},
+ pda:{es:'Descendente posterior: infarto inferior y del septo inferior. Nace de la arteria dominante.',en:'Posterior descending: inferior and inferoseptal infarction. It arises from the dominant artery.'}};
+const LDOM={es:' Con dominancia izquierda la CD es pequeña: riega sobre todo el ventrículo derecho y casi nada del VI.',en:' With left dominance the RCA is small: it mainly supplies the right ventricle and hardly any LV.'};
+const DOMS=[['R',{es:'Derecha',en:'Right'}],['C',{es:'Codominancia',en:'Codominant'}],['L',{es:'Izquierda',en:'Left'}]];
+const DOMNOTE={R:{es:'La DP nace de la CD. Es lo más frecuente (70–85 % según la serie).',en:'The PDA arises from the RCA. The most common pattern (70–85 %, depending on the series).'},
+ C:{es:'La DP nace de la CD y la Cx llega hasta cerca de la cruz (≈5–20 %).',en:'The PDA arises from the RCA and the LCx reaches close to the crux (≈5–20 %).'},
+ L:{es:'La DP nace de la Cx (≈7–15 %). La Cx riega también la cara inferior.',en:'The PDA arises from the LCx (≈7–15 %). The LCx also supplies the inferior wall.'}};
+const AB={es:{lad:'DA',lcx:'Cx',rca:'CD',pda:'DP',lm:'TCI',d1:'D1',om1:'OM1',am:'MA',san:'A. nodo sinusal',rv:'Rama VD',ao:'Aorta',pt:'Tronco pulmonar',ra:'AD',rvc:'VD',lv:'VI',crux:'cruz'},
+ en:{lad:'LAD',lcx:'LCx',rca:'RCA',pda:'PDA',lm:'LMCA',d1:'D1',om1:'OM1',am:'AM',san:'SA nodal a.',rv:'RV branch',ao:'Aorta',pt:'Pulmonary trunk',ra:'RA',rvc:'RV',lv:'LV',crux:'crux'}};
+
+/* ---------- Draw heart ---------- */
+function drawHeart(){const s=$('heart'),a=AB[L],dn=down(SITE),P=pdaOwner();
+ const col=t=>t==='pda'?(P==='lcx'?'var(--lcx)':'var(--rca)'):`var(--${t})`;
+ let o=`<title id="heartT">${L=='es'?'Árbol coronario, vista anterior':'Coronary tree, anterior view'}</title>`;
+ // great vessels and heart silhouette
+ o+=`<rect x="138" y="44" width="30" height="80" rx="12" fill="var(--myo2)" stroke="var(--line)" stroke-width="2"/>`;
+ o+=`<path d="M198 124 L198 80 C198 42 258 40 262 74" fill="none" stroke="var(--line)" stroke-width="38" stroke-linecap="round"/><path d="M198 124 L198 80 C198 42 258 40 262 74" fill="none" stroke="var(--myo2)" stroke-width="34" stroke-linecap="round"/>`;
+ o+=`<path d="M140 118 C95 140 70 200 82 260 C95 320 175 390 280 414 C330 382 362 310 356 235 C350 165 315 118 262 112 C220 106 176 106 140 118 Z" fill="var(--myo)" stroke="var(--line)" stroke-width="2"/>`;
+ o+=`<path d="M240 126 C242 104 252 86 274 66" fill="none" stroke="var(--line)" stroke-width="38" stroke-linecap="round"/><path d="M240 126 C242 104 252 86 274 66" fill="none" stroke="var(--myo)" stroke-width="34" stroke-linecap="round"/>`;
+ // grooves
+ o+=`<path d="M318 140 C262 160 162 200 96 268" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 5"/>`;
+ o+=`<path d="M250 140 C245 220 255 320 282 410" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 5"/>`;
+ o+=`<text x="153" y="64" font-size="11" fill="var(--mute)" text-anchor="middle">${L=='es'?'VCS':'SVC'}</text>`;
+ o+=`<text x="228" y="30" font-size="13" fill="var(--mute)" text-anchor="middle">${a.ao}</text>`;
+ o+=`<text x="296" y="64" font-size="13" fill="var(--mute)">${a.pt}</text>`;
+ o+=`<text x="112" y="150" font-size="15" font-weight="600" fill="var(--mute)">${a.ra}</text>`;
+ o+=`<text x="182" y="300" font-size="15" font-weight="600" fill="var(--mute)">${a.rvc}</text>`;
+ o+=`<text x="306" y="352" font-size="15" font-weight="600" fill="var(--mute)">${a.lv}</text>`;
+ // vessels
+ const show=k=>!((k==='rcaD'&&DOM==='L')||(k==='lcxCrux'&&DOM==='R'));
+ for(const k in PIECES){if(!show(k))continue;const p=PIECES[k],off=dn.includes(k);
+  const w=['lm','ladP','ladM','lcxP','rcaP','rcaM','rcaD','lcxD'].includes(k)?6:4.2;
+  let dash=p.post?'7 6':'';if(off)dash='2 6';
+  o+=`<path d="${p.d}" fill="none" stroke="${col(p.t)}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''} opacity="${off?.35:1}"/>`;
+  o+=`<path class="hit" data-k="${k}" d="${p.d}"/>`;}
+ o+=`<circle cx="238" cy="340" r="4" fill="var(--mute)"/><text x="232" y="330" font-size="11" fill="var(--mute)" text-anchor="end">${a.crux}</text>`;
+ // labels
+ const lab=(x,y,t,c,anc='start')=>`<text x="${x}" y="${y}" font-size="13" font-weight="600" fill="${c}" text-anchor="${anc}">${t}</text>`;
+ o+=lab(258,230,a.lad,'var(--lad)');o+=lab(322,236,a.d1,'var(--lad)');o+=lab(286,132,a.lcx,'var(--lcx)');o+=lab(348,264,a.om1,'var(--lcx)');
+ o+=lab(226,112,a.lm,'var(--lad)','middle');o+=lab(98,196,a.rca,'var(--rca)','end');o+=lab(196,368,a.am,'var(--rca)');
+ o+=lab(196,250,a.rv,'var(--rca)','middle');o+=lab(132,100,a.san,'var(--rca)','end');o+=lab(282,396,a.pda,col('pda'));
+ // occlusion marker (mint accent)
+ if(SITE!=='none'){const [x,y]=MARK[SITE];o+=`<circle cx="${x}" cy="${y}" r="10" fill="#3DDCB0" stroke="#12142B" stroke-width="2"/><path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="#12142B" stroke-width="2.4" stroke-linecap="round"/>`;}
+ s.innerHTML=o;
+ $('legend').innerHTML=`<span><i style="border-color:var(--lad)"></i>${a.lad}</span><span><i style="border-color:var(--lcx)"></i>${a.lcx}</span><span><i style="border-color:var(--rca)"></i>${a.rca}</span><span><i style="border-top-style:dashed;border-color:var(--mute)"></i>${L=='es'?'cara posterior':'posterior surface'}</span>`;}
+
+/* ---------- Draw polar map ---------- */
+function arc(cx,cy,r1,r2,a1,a2){const p=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+ const [x1,y1]=p(r2,a1),[x2,y2]=p(r2,a2),[x3,y3]=p(r1,a2),[x4,y4]=p(r1,a1);
+ return `M${x1} ${y1}A${r2} ${r2} 0 0 0 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 1 ${x4} ${y4}Z`;}
+function segGeom(){const g=[];const R=130;
+ const ring=(n0,cs,r1,r2,half)=>cs.forEach((c,i)=>g.push({n:n0+i,d:arc(170,170,r1*R,r2*R,c-half,c+half),c,r:(r1+r2)/2*R}));
+ ring(1,[90,150,210,270,330,30],.74,1,30);ring(7,[90,150,210,270,330,30],.48,.74,30);ring(13,[90,180,270,0],.22,.48,45);
+ g.push({n:17,circle:.22*R,c:0,r:0});return g;}
+const GEOM=segGeom();
+function drawBull(){const s=$('bull'),T=terr(SITE),a=AB[L];
+ let o=`<title id="bullT">${L=='es'?'Mapa polar del ventrículo izquierdo':'Left ventricular polar map'}</title><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--soft)"/><rect width="3.5" height="8" fill="var(--lad)"/></pattern></defs>`;
+ for(const g of GEOM){let fill,tc;
+  if(SITE==='none'){const w=owner(g.n);fill=`var(--${w})`;tc=`var(--on${w})`;}
+  else if(T.c.includes(g.n)){fill='var(--lad)';tc='var(--onlad)';}
+  else if(T.v.includes(g.n)){fill='url(#hatch)';tc='var(--ink)';}
+  else {fill='var(--bg)';tc='var(--mute)';}
+  const shape=g.circle?`<circle cx="170" cy="170" r="${g.circle}" fill="${fill}" stroke="var(--card)" stroke-width="2.5"/>`:`<path d="${g.d}" fill="${fill}" stroke="var(--card)" stroke-width="2.5"/>`;
+  const lx=170+g.r*Math.cos(g.c*Math.PI/180),ly=170-g.r*Math.sin(g.c*Math.PI/180);
+  const tb=T.v.includes(g.n)&&SITE!=='none'?`<rect x="${lx-11}" y="${ly-10}" width="22" height="18" rx="5" fill="var(--card)" opacity=".9"/>`:'';
+  o+=shape+tb+`<text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="12" font-family="JetBrains Mono,monospace" fill="${tc}">${g.n}</text>`;}
+ const w=L=='es'?['Anterior','Inferior','Septo','Lateral']:['Anterior','Inferior','Septum','Lateral'];
+ o+=`<text x="170" y="32" text-anchor="middle" font-size="12" fill="var(--mute)">${w[0]}</text><text x="170" y="318" text-anchor="middle" font-size="12" fill="var(--mute)">${w[1]}</text><text x="26" y="174" text-anchor="middle" font-size="12" fill="var(--mute)" transform="rotate(-90 26 170)">${w[2]}</text><text x="314" y="174" text-anchor="middle" font-size="12" fill="var(--mute)" transform="rotate(90 314 170)">${w[3]}</text>`;
+ s.innerHTML=o;
+ const sw=c=>`<i style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${c};vertical-align:-2px;margin-right:6px"></i>`;
+ $('bullLeg').innerHTML=SITE==='none'?`<span>${sw('var(--lad)')}${a.lad}</span><span>${sw('var(--lcx)')}${a.lcx}</span><span>${sw('var(--rca)')}${a.rca}</span>`
+  :`<span>${sw('var(--lad)')}${L=='es'?'sin riego':'no supply'}</span><span>${sw('repeating-linear-gradient(45deg,var(--lad) 0 3px,var(--soft) 3px 7px)')}${L=='es'?'variable':'variable'}</span><span>${sw('var(--bg);border:1px solid var(--line)')}${L=='es'?'conservado':'preserved'}</span>`;
+ $('rSeg').textContent=SITE==='none'?'—':`${T.c.length}/17`;$('rVar').textContent=SITE==='none'?'—':String(T.v.length);}
+
+/* ---------- Draw ECG ---------- */
+function beat(st,inv){const b=26,q=inv?-1:1,s=st==='up'?-7:st==='dn'?5:0;
+ const tw=st==='dn'?b+s:(b-7*q+(st==='up'?-3:0));
+ return `M2 ${b}L10 ${b}Q14 ${b-3*q} 18 ${b}L23 ${b}L25 ${b+2*q}L28 ${b-16*q}L31 ${b+6*q}L34 ${b+s}L40 ${b+s}Q47 ${tw} 54 ${b+(st==='dn'?s*.4:0)}L68 ${b}`;}
+function ld(n,E){const st=E.up.includes(n)?'up':E.dn.includes(n)?'dn':'';
+ const tag=st==='up'?'ST↑':st==='dn'?'ST↓':'';
+ return `<div class="ld ${st}" role="img" aria-label="${n}: ${tag||(L=='es'?'sin cambios':'no change')}"><b>${n}<em>${tag}</em></b><svg viewBox="0 0 70 40" aria-hidden="true"><path d="${beat(st,n==='aVR')}" fill="none" stroke="${st==='up'?'var(--lad)':st==='dn'?'var(--ink)':'var(--mute)'}" stroke-width="${st?2.2:1.5}" stroke-linejoin="round" stroke-linecap="round"/></svg></div>`;}
+function drawECG(){const E=ecgOf(SITE);$('ecg').innerHTML=LEADS.map(n=>ld(n,E)).join('');$('ecgx').innerHTML=XLEADS.map(n=>ld(n,E)).join('');
+ const F=flags(SITE);$('flags').innerHTML=F.length?F.map(f=>`<li class="on">${f[L]}</li>`).join(''):`<li>${SITE==='none'?(L=='es'?'Sin oclusión: nada en riesgo.':'No occlusion: nothing at risk.'):(L=='es'?'Sin estructuras especiales en riesgo, aparte del miocardio.':'No special structures at risk beyond the myocardium.')}</li>`;}
+
+function drawSites(){$('dom').innerHTML=DOMS.map(d=>`<button data-d="${d[0]}" aria-pressed="${d[0]===DOM}">${d[1][L]}</button>`).join('');
+ $('domNote').textContent=DOMNOTE[DOM][L];
+ $('sites').innerHTML=SITES.map(s=>`<button data-s="${s[0]}" aria-pressed="${s[0]===SITE}">${s[1][L]}<small>${s[2][L]}</small></button>`).join('');
+ $('siteNote').textContent=NOTE[SITE][L]+((SITE==='rcaP'||SITE==='rcaM')&&DOM==='L'?LDOM[L]:'');}
+function occl(){drawSites();drawHeart();drawBull();drawECG();}
+
+/* ---------- Stenosis model (Gould-type) ---------- */
+const PREF=93,CFR0=4,RMIN=PREF/CFR0,F0=0.008,S0=0.0286;
+function coef(d){const a=(1-d)*(1-d);return {f:F0/(a*a),s:S0*Math.pow(1/a-1,2)};}
+function qmax(d,pa){const {f,s}=coef(d),b=f+RMIN;return s<1e-9?pa/b:(-b+Math.sqrt(b*b+4*s*pa))/(2*s);}
+const PRE=[['n',{es:'Normal',en:'Normal'},0,1,93],['ang',{es:'Angina de esfuerzo',en:'Exertional angina'},75,2.5,93],['crit',{es:'Estenosis crítica',en:'Critical stenosis'},90,1,93],['hypo',{es:'Hipotensión',en:'Hypotension'},70,2.2,65]];
+function drawPresets(){$('presets').innerHTML=PRE.map(p=>`<button data-p="${p[0]}" aria-pressed="false">${p[1][L]}</button>`).join('');}
+function flow(){const d=+$('st').value/100,D=+$('dm').value,pa=+$('pa').value;
+ const Qm=qmax(d,pa),Q=Math.min(D,Qm),{f,s}=coef(d),Pd=pa-f*Q-s*Q*Q,ffr=RMIN*Qm/pa;
+ $('oSt').textContent=fmt(d*100)+' %';$('oDm').textContent=fmt(D,1)+'×';$('oPa').textContent=fmt(pa)+' mmHg';
+ $('rQ').textContent=fmt(Q,2)+'×';$('rQm').textContent=fmt(Qm,2)+'×';$('rFFR').textContent=fmt(ffr,2);$('rPd').textContent=fmt(Pd)+' mmHg';
+ const isq=D>Qm+1e-9,st=$('state');st.className='state'+(isq?' isq':'');
+ st.innerHTML=isq?(L=='es'?`<b>Isquemia.</b> La demanda (${fmt(D,1)}×) supera el flujo máximo (${fmt(Qm,2)}×). ${Qm<1?'Ocurre incluso en reposo: angina de reposo.':'Aparece al aumentar la demanda: angina de esfuerzo.'}`:`<b>Ischaemia.</b> Demand (${fmt(D,1)}×) exceeds maximum flow (${fmt(Qm,2)}×). ${Qm<1?'It happens even at rest: rest angina.':'It appears when demand rises: exertional angina.'}`)
+  :(L=='es'?`<b>Sin isquemia.</b> Queda reserva: el flujo podría subir hasta ${fmt(Qm,2)}×. ${ffr<=0.8?'FFR ≤ 0,80: lesión funcionalmente significativa (guías ESC).':'FFR > 0,80: lesión no significativa.'}`:`<b>No ischaemia.</b> Reserve left: flow could rise to ${fmt(Qm,2)}×. ${ffr<=0.8?'FFR ≤ 0.80: functionally significant lesion (ESC guidelines).':'FFR > 0.80: not significant.'}`);
+ // chart
+ const W=640,H=380,ml=56,mr=20,mt=20,mb=52,pw=W-ml-mr,ph=H-mt-mb,X=v=>ml+v/95*pw,Y=v=>mt+ph-v/4.5*ph;
+ let o=`<title id="flowT">${L=='es'?'Flujo frente a estenosis':'Flow versus stenosis'}</title>`;
+ for(let y=0;y<=4;y++)o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(y)+4}" text-anchor="end" font-size="13" fill="var(--mute)" font-family="JetBrains Mono,monospace">${y}×</text>`;
+ for(let x=0;x<=90;x+=10)o+=`<text x="${X(x)}" y="${H-mb+20}" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="JetBrains Mono,monospace">${x}</text>`;
+ o+=`<text x="${ml+pw/2}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${L=='es'?'Estenosis del diámetro (%)':'Diameter stenosis (%)'}</text>`;
+ o+=`<text x="14" y="${mt+ph/2}" text-anchor="middle" font-size="13" fill="var(--mute)" transform="rotate(-90 14 ${mt+ph/2})">${L=='es'?'Flujo (× reposo)':'Flow (× rest)'}</text>`;
+ let pm='',pr='',area='';const pts=[];
+ for(let p=0;p<=95;p+=0.5){const q=qmax(p/100,pa);pts.push([p,q]);pm+=(p?'L':'M')+X(p)+' '+Y(Math.min(q,4.5));pr+=(p?'L':'M')+X(p)+' '+Y(Math.min(D,q));}
+ // ischaemia shading: where Qmax < D
+ const isqPts=pts.filter(v=>v[1]<D);
+ if(isqPts.length){area='M'+X(isqPts[0][0])+' '+Y(D);isqPts.forEach(v=>area+='L'+X(v[0])+' '+Y(v[1]));area+='L'+X(95)+' '+Y(D)+'Z';
+  o+=`<path d="${area}" fill="var(--warn)" opacity=".14"/>`;}
+ o+=`<line x1="${X(0)}" x2="${X(95)}" y1="${Y(D)}" y2="${Y(D)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+ o+=`<path d="${pm}" fill="none" stroke="var(--lad)" stroke-width="3"/>`;
+ o+=`<path d="${pr}" fill="none" stroke="var(--lcx)" stroke-width="2"/>`;
+ o+=`<line x1="${X(d*100)}" x2="${X(d*100)}" y1="${mt}" y2="${mt+ph}" stroke="var(--line)" stroke-width="1.5"/>`;
+ o+=`<circle cx="${X(d*100)}" cy="${Y(Math.min(Q,4.5))}" r="8" fill="#3DDCB0" stroke="#12142B" stroke-width="2"/>`;
+ $('flow').innerHTML=o;
+ $('flowLeg').innerHTML=`<span><i style="border-color:var(--lad)"></i>${L=='es'?'flujo máximo (vasodilatación máxima)':'maximum flow (full vasodilation)'}</span><span><i style="border-color:var(--lcx)"></i>${L=='es'?'flujo real':'actual flow'}</span><span><i style="border-top-style:dashed;border-color:var(--ink)"></i>${L=='es'?'demanda':'demand'}</span><span><i style="border-color:var(--warn);opacity:.5;border-top-width:10px"></i>${L=='es'?'isquemia':'ischaemia'}</span>`;}
+
+/* ---------- Phasic flow vs heart rate ---------- */
+function sysFrac(hr){const f=0.40+(hr-72)*(0.25/144);return Math.min(0.70,Math.max(0.33,f));}
+// Qualitative phasic traces, continuous across systole/diastole. u: systole fraction (0-1); v: seconds into diastole.
+const TR={lca:{b:0.30,amp:-0.24,pk:0.85,k:1.3},rca:{b:0.40,amp:0.12,pk:0.35,k:1.0}};
+const dia=(c,v)=>c.b+c.pk*(1-Math.exp(-v/0.06))*Math.exp(-c.k*v);
+const sysV=(c,u,td)=>c.b+c.amp*Math.sin(Math.PI*u)+(dia(c,td)-c.b)*Math.exp(-u/0.08);
+function phase(){const hr=+$('hr').value,T=60/hr,fs=sysFrac(hr),ts=fs*T,td=T-ts;
+ $('oHr').textContent=hr+(L=='es'?' lpm':' bpm');
+ $('rDia').textContent=fmt((1-fs)*60,0)+' s';$('rDiaB').textContent=fmt(td,2)+' s';$('rSysB').textContent=fmt(ts,2)+' s';$('rFr').textContent=fmt((1-fs)*100,0)+' %';
+ const W=640,H=300,ml=50,mr=16,mt=16,mb=46,pw=W-ml-mr,ph=H-mt-mb,win=2,X=t=>ml+t/win*pw,Y=v=>mt+ph-v/1.1*ph;
+ let o=`<title id="phaseT">${L=='es'?'Flujo coronario en sístole y diástole':'Coronary flow in systole and diastole'}</title>`;
+ for(let t=0;t<win;t+=T){const x1=X(t),x2=X(Math.min(t+ts,win));o+=`<rect x="${x1}" y="${mt}" width="${Math.max(0,x2-x1)}" height="${ph}" fill="var(--soft)"/>`;}
+ for(let t=0;t<=win+1e-9;t+=0.5)o+=`<text x="${X(t)}" y="${H-mb+20}" text-anchor="${t>=win-1e-9?'end':t<1e-9?'start':'middle'}" font-size="13" fill="var(--mute)" font-family="JetBrains Mono,monospace">${fmt(t,1)} s</text>`;
+ o+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+ o+=`<text x="16" y="${mt+ph/2}" text-anchor="middle" font-size="13" fill="var(--mute)" transform="rotate(-90 16 ${mt+ph/2})">${L=='es'?'Flujo (relativo)':'Flow (relative)'}</text>`;
+ const SY=sysV;let pl='',pr='';for(let i=0;i<=800;i++){const t=i/800*win,tt=t%T,sys=tt<ts,u=sys?tt/ts:(tt-ts)/(td||1),ud=sys?u:(tt-ts);
+  const vl=sys?SY(TR.lca,u,td):dia(TR.lca,ud),vr=sys?SY(TR.rca,u,td):dia(TR.rca,ud);pl+=(i?'L':'M')+X(t)+' '+Y(vl);pr+=(i?'L':'M')+X(t)+' '+Y(vr);}
+ o+=`<path d="${pr}" fill="none" stroke="var(--rca)" stroke-width="2" stroke-dasharray="6 4"/><path d="${pl}" fill="none" stroke="var(--lad)" stroke-width="3"/>`;
+ $('phase').innerHTML=o;
+ $('phaseLeg').innerHTML=`<span><i style="border-color:var(--lad)"></i>${L=='es'?'coronaria izquierda':'left coronary'}</span><span><i style="border-top-style:dashed;border-color:var(--rca)"></i>${L=='es'?'coronaria derecha':'right coronary'}</span><span><i style="border-color:var(--soft);border-top-width:10px"></i>${L=='es'?'sístole':'systole'}</span>`;}
+
+/* ---------- Clinical links ---------- */
+const CL={es:[['Tronco común y DA proximal','Son las lesiones con más miocardio en riesgo. Una estenosis ≥50 % del tronco ya se considera significativa, frente a ≥70 % en las demás arterias.'],
+ ['Infarto inferior y bradicardia','La arteria del nodo AV nace de la arteria dominante, casi siempre la CD. Por eso el infarto inferior se acompaña a menudo de bradicardia y bloqueo AV, que suelen ser transitorios.'],
+ ['Infarto de ventrículo derecho','Hipotensión con pulmones limpios e ingurgitación yugular tras una oclusión proximal de la CD. Registra V4R. El VD depende de la precarga: los nitratos pueden hundir la presión.'],
+ ['Rotura del papilar posteromedial','Tiene un solo aporte, la descendente posterior. Un soplo nuevo de insuficiencia mitral con edema agudo, días después de un infarto inferior, obliga a pensar en ella.'],
+ ['Infarto posterior','No eleva el ST en las 12 derivaciones habituales. Da ST↓ con R alta en V1–V3, la imagen en espejo. Las derivaciones V7–V9 lo confirman.'],
+ ['Angina estable y FFR','Una estenosis puede no dar síntomas en reposo y sí en esfuerzo. La FFR ≤ 0,80 indica que la lesión limita el flujo y que revascularizarla probablemente ayude.']],
+ en:[['Left main and proximal LAD','These lesions put the most myocardium at risk. A ≥50 % left main stenosis already counts as significant, compared with ≥70 % in the other arteries.'],
+ ['Inferior MI and bradycardia','The AV nodal artery arises from the dominant artery, almost always the RCA. That is why inferior MI often comes with bradycardia and AV block, usually transient.'],
+ ['Right ventricular infarction','Hypotension with clear lungs and raised JVP after a proximal RCA occlusion. Record V4R. The RV depends on preload: nitrates can crash the pressure.'],
+ ['Posteromedial papillary rupture','It has a single supply, the posterior descending artery. A new mitral regurgitation murmur with acute pulmonary oedema, days after an inferior MI, should bring it to mind.'],
+ ['Posterior MI','It does not raise the ST in the usual 12 leads. It shows ST↓ with tall R waves in V1–V3, the mirror image. Leads V7–V9 confirm it.'],
+ ['Stable angina and FFR','A stenosis can be silent at rest and cause symptoms on exertion. FFR ≤ 0.80 means the lesion limits flow and that revascularising it is likely to help.']]};
+function clin(){$('clin').innerHTML=CL[L].map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');}
+
+/* ---------- Self-test ---------- */
+const Q={es:[
+ ['Un paciente con infarto inferior desarrolla bloqueo AV de 2.º grado. ¿Qué arteria es la responsable más probable?',['Descendente anterior','Coronaria derecha','Primera diagonal'],1,'La arteria del nodo AV nace en la cruz de la arteria dominante, que es la CD en ≈80 % de las personas.'],
+ ['La dominancia coronaria se define por la arteria que da…',['La rama del nodo sinusal','La primera septal','La descendente posterior'],2,'Dominante es la arteria que llega a la cruz y da la descendente posterior: casi siempre la CD, en ≈10 % la Cx, y ambas en la codominancia.'],
+ ['Infarto inferior con hipotensión, pulmones limpios y ST↑ en V4R. ¿Qué evitas?',['Sueroterapia','Nitratos','Antiagregación'],1,'Es un infarto de VD por oclusión proximal de la CD. El VD depende de la precarga y los nitratos pueden causar hipotensión grave.'],
+ ['¿Qué músculo papilar se rompe con más frecuencia y por qué?',['El posteromedial, porque tiene un solo aporte arterial','El anterolateral, porque es más grande','Los dos por igual'],0,'El posteromedial depende solo de la descendente posterior; el anterolateral recibe ramas de la DA y de la Cx.'],
+ ['ST↓ con R alta en V1–V3 y dolor torácico típico. ¿Qué haces?',['Lo tratas como isquemia subendocárdica anterior sin más','Registras V7–V9 para buscar un infarto posterior','Lo atribuyes a un bloqueo de rama'],1,'Es la imagen en espejo de un infarto posterior (Cx o CD posterolateral). La elevación aparece en V7–V9.'],
+ ['¿Por qué la taquicardia empeora la isquemia del VI?',['Porque acorta sobre todo la diástole, cuando se riega el VI','Porque reduce la presión aórtica','Porque dilata las coronarias'],0,'La sístole cambia poco con la frecuencia y la diástole se acorta mucho. Además sube la demanda de O₂.'],
+ ['Una estenosis del 70 % con flujo de reposo normal y angina al subir escaleras indica…',['Que no hay isquemia','Que la lesión es crítica en reposo','Que la reserva coronaria está reducida'],2,'En reposo las arteriolas compensan; en esfuerzo ya no pueden dilatarse más y la demanda supera el flujo máximo.']],
+ en:[
+ ['A patient with an inferior MI develops second-degree AV block. Which artery is most likely responsible?',['Left anterior descending','Right coronary','First diagonal'],1,'The AV nodal artery arises at the crux from the dominant artery, the RCA in ≈80 % of people.'],
+ ['Coronary dominance is defined by the artery that gives…',['The sinoatrial nodal branch','The first septal branch','The posterior descending artery'],2,'The dominant artery reaches the crux and gives the posterior descending artery: usually the RCA, the LCx in ≈10 %, and both in codominance.'],
+ ['Inferior MI with hypotension, clear lungs and ST↑ in V4R. What do you avoid?',['IV fluids','Nitrates','Antiplatelets'],1,'It is an RV infarction from a proximal RCA occlusion. The RV depends on preload and nitrates can cause severe hypotension.'],
+ ['Which papillary muscle ruptures more often, and why?',['The posteromedial, because it has a single arterial supply','The anterolateral, because it is bigger','Both equally'],0,'The posteromedial muscle depends only on the posterior descending artery; the anterolateral gets branches from both the LAD and the LCx.'],
+ ['ST↓ with tall R waves in V1–V3 and typical chest pain. What do you do?',['Treat it as anterior subendocardial ischaemia and move on','Record V7–V9 to look for a posterior MI','Put it down to a bundle branch block'],1,'It is the mirror image of a posterior MI (LCx or posterolateral RCA). The elevation shows in V7–V9.'],
+ ['Why does tachycardia worsen left-ventricular ischaemia?',['It mainly shortens diastole, when the LV is perfused','It lowers aortic pressure','It dilates the coronaries'],0,'Systole changes little with heart rate while diastole shortens a lot. O₂ demand also rises.'],
+ ['A 70 % stenosis with normal resting flow and angina climbing stairs means…',['There is no ischaemia','The lesion is critical at rest','Coronary flow reserve is reduced'],2,'At rest the arterioles compensate; on exertion they cannot dilate any further and demand outstrips maximum flow.']]};
+function quiz(){$('quiz').innerHTML=Q[L].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}<div class="ex" hidden>${q[3]}</div></div>`).join('');}
+
+function lang(l){L=l;document.documentElement.lang=l;document.documentElement.dataset.l=l;
+ $('bES').setAttribute('aria-pressed',l=='es');$('bEN').setAttribute('aria-pressed',l=='en');
+ document.title=l=='es'?'Circulación coronaria y territorios · Simulario':'Coronary circulation and territories · Simulario';
+ occl();drawPresets();flow();phase();clin();quiz();}
+
+// On simulario.es each language has its own address; elsewhere (GitHub, local) switch in place.
+const ADDR={es:'/circulacion-coronaria/',en:'/en/coronary-circulation/'};
+const go=l=>{if(/(^|\.)simulario\.es$/.test(location.hostname)&&location.pathname!==ADDR[l])location.href=ADDR[l]+location.hash;else lang(l);};
+$('bES').onclick=()=>go('es');$('bEN').onclick=()=>go('en');
+$('dom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;DOM=b.dataset.d;occl();});
+$('sites').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SITE=b.dataset.s;occl();});
+$('heart').addEventListener('click',e=>{const p=e.target.closest('.hit');if(!p)return;const s=CLICK[p.dataset.k];SITE=SITE===s?'none':s;occl();});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE.find(x=>x[0]===b.dataset.p);
+ $('st').value=p[2];$('dm').value=p[3];$('pa').value=p[4];$('presets').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));flow();});
+['st','dm','pa'].forEach(id=>$(id).addEventListener('input',()=>{$('presets').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));flow();}));
+$('hr').addEventListener('input',phase);
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.closest('.q'),q=Q[L][+d.dataset.q];
+ d.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok');});
+ if(+b.dataset.a!=q[2])b.classList.add('no');d.querySelector('.ex').hidden=false;});
+lang(new URLSearchParams(location.search).get('lang')==='en'||/(^|\/)en\//.test(location.pathname)?'en':'es');
+}
+</script>
+</body>
+</html>
